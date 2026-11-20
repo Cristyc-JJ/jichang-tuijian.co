@@ -1,0 +1,53 @@
+---
+import type { Provider } from '@/data/providers';
+interface Props { provider: Provider; }
+const { provider } = Astro.props;
+const topRank = provider.rank <= 3;
+---
+
+<article class:list={['provider-review-card', { 'is-top-rank': topRank }]} data-provider={provider.name.toLowerCase()} data-reveal>
+  <header><strong>No.{provider.rank}</strong><span>{provider.status}</span></header>
+  <div class="provider-brand-row">
+    <div class="provider-logo-wrap"><img src={provider.logoUrl} alt={`${provider.name} Logo`} width="58" height="58" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-provider-logo /><b data-logo-fallback hidden>机场</b></div>
+    <div class="provider-brand-copy"><h3><a href={`/reviews/${provider.slug}/`}>{provider.name}</a></h3><p>{provider.suitableFor}</p></div>
+    <div class="provider-price"><strong>{provider.startingPrice ?? '待核验'}</strong>{provider.startingPrice && <span>/ {provider.billingCycle}</span>}{provider.originalPrice && <del>{provider.originalPrice}</del>}</div>
+  </div>
+  <p class="provider-intro">{provider.network ?? provider.summary}</p>
+  <div class="provider-tags" aria-label="公开资料">
+    {(provider.protocols ?? ['协议待核验']).slice(0, 3).map((protocol) => <span>{protocol}</span>)}
+  </div>
+  <div class="provider-facts"><span>已收录服务入口</span><span>已有独立详情页</span><span>联盟关系已披露</span><span>实测数据待补充</span></div>
+  <dl class="provider-metrics">
+    <div><dt>平台</dt><dd>{provider.platforms?.slice(0, 3).join(' / ') ?? '待核验'}</dd></div>
+    <div><dt>节点</dt><dd>{provider.reportedNodes ?? '待核验'}</dd></div>
+    <div><dt>第三方可用率</dt><dd>{provider.reportedAvailability ?? '待核验'}</dd></div>
+  </dl>
+  <p class="provider-source">来源：{provider.sourceName ?? '尚无第三方资料'} · {provider.sourceCheckedAt ?? '待核验'}{provider.promoCode ? ` · 优惠码 ${provider.promoCode}` : ''}</p>
+  <div class="provider-card-actions"><a href={`/reviews/${provider.slug}/`}>查看评测</a><a href={provider.affiliateUrl} target="_blank" rel="sponsored nofollow noopener">访问官网</a></div>
+</article>
+
+<script>
+  const initProviderLogos = () => {
+    document.querySelectorAll<HTMLImageElement>('[data-provider-logo]').forEach((logo) => {
+      if (logo.dataset.ready === 'true') return;
+      logo.dataset.ready = 'true';
+      logo.addEventListener('error', () => { logo.hidden = true; const fallback = logo.parentElement?.querySelector<HTMLElement>('[data-logo-fallback]'); if (fallback) fallback.hidden = false; }, { once: true });
+    });
+  };
+  initProviderLogos(); document.addEventListener('astro:page-load', initProviderLogos);
+</script>
+
+<style>
+  .provider-review-card{min-width:0;min-height:378px;padding:20px 22px;display:flex;flex-direction:column;border-radius:18px;background:var(--rank-paper);color:var(--rank-ink);box-shadow:0 15px 42px -36px rgba(15,39,72,.5);transition:transform .28s ease,box-shadow .28s ease} /* taste-skill-ignore: elevated review card requested from reference */
+  .provider-review-card:hover{transform:translateY(-5px);box-shadow:0 28px 62px -42px rgba(20,80,170,.58)} /* taste-skill-ignore: active hover elevation */
+  .provider-review-card.is-top-rank{box-shadow:inset 0 4px 0 var(--rank-blue),0 18px 50px -40px rgba(15,39,72,.55)} /* taste-skill-ignore: ranking emphasis */
+  .provider-review-card>header{display:flex;align-items:center;justify-content:space-between}.provider-review-card>header strong{color:#8e9caf;font-size:.78rem}.provider-review-card>header span{padding:5px 8px;border-radius:999px;background:#fff1cf;color:#8a5b00;font-size:.68rem;font-weight:800}
+  .provider-brand-row{display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:12px;margin-top:14px}.provider-logo-wrap{width:54px;height:54px;display:grid;place-items:center;overflow:hidden;border-radius:12px;background:#edf3f8}.provider-logo-wrap img{width:100%;height:100%;padding:4px;display:block;object-fit:contain;background:#fff}.provider-logo-wrap b{font-size:.72rem;color:var(--rank-blue)}
+  .provider-brand-copy{min-width:0}.provider-brand-row h3{margin:0;font-size:1.18rem;line-height:1.15;letter-spacing:-.02em}.provider-brand-row h3 a{color:inherit;text-decoration:none}.provider-brand-row p{margin:5px 0 0;color:var(--rank-muted);font-size:.7rem;line-height:1.35}.provider-price{text-align:right}.provider-price strong{display:block;color:var(--rank-blue);font-size:1.45rem;line-height:1;font-variant-numeric:tabular-nums}.provider-price span{display:block;margin-top:4px;color:var(--rank-muted);font-size:.68rem}.provider-price del{display:block;margin-top:3px;color:var(--rank-muted);font-size:.64rem}
+  .provider-intro{min-height:42px;margin:15px 0 0;color:var(--rank-text);font-size:.76rem;line-height:1.55}
+  .provider-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}.provider-tags span{padding:4px 7px;border-radius:6px;background:#eaf3ff;color:#1766cc;font-size:.66rem;font-weight:750}
+  .provider-facts{display:none}
+  .provider-metrics{display:grid;grid-template-columns:1.35fr .65fr 1fr;gap:8px;margin:13px 0 0}.provider-metrics div{min-width:0;padding:8px 9px;border-radius:8px;background:var(--rank-soft)}.provider-metrics dt{color:var(--rank-muted);font-size:.62rem}.provider-metrics dd{margin:3px 0 0;overflow:hidden;color:var(--rank-ink);font-size:.7rem;font-weight:750;text-overflow:ellipsis;white-space:nowrap}.provider-source{margin:10px 0 0;color:var(--rank-muted);font-size:.64rem;line-height:1.35}
+  .provider-card-actions{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:auto;padding-top:13px}.provider-card-actions a{min-height:34px;padding:0 13px;display:grid;place-items:center;border-radius:8px;background:var(--rank-blue);color:#fff;font-size:.78rem;font-weight:800;text-decoration:none}.provider-card-actions a:last-child{background:var(--rank-soft);color:var(--rank-ink)}.provider-card-actions a:hover{background:var(--rank-blue-dark);color:#fff}
+  @media(max-width:600px){.provider-review-card{min-height:370px;padding:18px}.provider-brand-row{grid-template-columns:48px minmax(0,1fr)}.provider-logo-wrap{width:48px;height:48px}.provider-price{grid-column:1/-1;display:flex;align-items:baseline;gap:6px;text-align:left}.provider-price strong{font-size:1.3rem}.provider-price span,.provider-price del{display:inline;margin:0}.provider-metrics{grid-template-columns:1fr 1fr}.provider-metrics div:first-child{grid-column:1/-1}.provider-card-actions{grid-template-columns:1fr 96px}}
+</style>

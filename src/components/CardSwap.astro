@@ -1,0 +1,169 @@
+---
+interface CardItem {
+  title: string;
+  description: string;
+  label: string;
+  href: string;
+  action?: string;
+  image?: string;
+  status?: string;
+  external?: boolean;
+}
+
+interface Props {
+  items: CardItem[];
+  delay?: number;
+  cardDistance?: number;
+  verticalDistance?: number;
+  depth?: number;
+  skewAmount?: number;
+  visibleCards?: number;
+  cardRadius?: number;
+  speed?: number;
+  dim?: number;
+  autoplay?: boolean;
+  pauseOnHover?: boolean;
+  draggable?: boolean;
+}
+
+const {
+  items,
+  delay = 4000,
+  cardDistance = 46,
+  verticalDistance = 34,
+  depth = 80,
+  skewAmount = 4,
+  visibleCards = 4,
+  cardRadius = 18,
+  speed = 0.7,
+  dim = 0.5,
+  autoplay = true,
+  pauseOnHover = true,
+  draggable = true,
+} = Astro.props;
+---
+
+<div
+  class="card-swap"
+  data-card-swap
+  data-delay={delay}
+  data-distance={cardDistance}
+  data-vertical={verticalDistance}
+  data-depth={depth}
+  data-skew={skewAmount}
+  data-visible={visibleCards}
+  data-speed={speed}
+  data-dim={dim}
+  data-autoplay={autoplay}
+  data-pause={pauseOnHover}
+  data-draggable={draggable}
+  style={`--swap-radius:${cardRadius}px`}
+>
+  <div class="card-swap-stage" aria-live="polite">
+    {items.map((item, index) => (
+      <a class={`swap-card swap-card-${index + 1}`} href={item.href} target={item.external ? '_blank' : undefined} rel={item.external ? 'sponsored nofollow noopener' : undefined} data-swap-card>
+        <div class="swap-card-meta"><span>{item.label}</span>{item.status && <em>{item.status}</em>}</div>
+        <div class="swap-card-brand">
+          {item.image && <img src={item.image} alt={`${item.title} Logo`} width="76" height="76" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" referrerpolicy="no-referrer" />}
+          <h3>{item.title}</h3>
+        </div>
+        <p>{item.description}</p>
+        <strong>{item.action ?? '阅读完整内容'} →</strong>
+      </a>
+    ))}
+  </div>
+  <div class="card-swap-controls">
+    <button type="button" data-swap-prev aria-label="查看上一张">←</button>
+    <div aria-label="卡片位置">
+      {items.map((_, index) => <button type="button" data-swap-dot={index} aria-label={`查看第 ${index + 1} 张卡片`}></button>)}
+    </div>
+    <button type="button" data-swap-next aria-label="查看下一张">→</button>
+  </div>
+</div>
+
+<script>
+  const initCardSwaps = () => {
+    document.querySelectorAll<HTMLElement>('[data-card-swap]').forEach((root) => {
+      if (root.dataset.ready === 'true') return;
+      root.dataset.ready = 'true';
+      const cards = [...root.querySelectorAll<HTMLElement>('[data-swap-card]')];
+      const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-swap-dot]')];
+      if (!cards.length) return;
+      const delay = Number(root.dataset.delay || 4000);
+      const distance = Number(root.dataset.distance || 46);
+      const vertical = Number(root.dataset.vertical || 34);
+      const depth = Number(root.dataset.depth || 80);
+      const skew = Number(root.dataset.skew || 4);
+      const visible = Math.min(Number(root.dataset.visible || 4), cards.length);
+      const speed = Number(root.dataset.speed || .7);
+      const dim = Number(root.dataset.dim || .5);
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let active = 0;
+      let timer = 0;
+      let pointerStart = 0;
+
+      const render = () => {
+        cards.forEach((card, cardIndex) => {
+          const order = (cardIndex - active + cards.length) % cards.length;
+          const shown = order < visible;
+          card.hidden = !shown;
+          card.style.zIndex = String(cards.length - order);
+          card.style.opacity = order === 0 ? '1' : String(Math.max(.28, 1 - order * dim * .28));
+          card.style.transitionDuration = reduceMotion ? '0s' : `${speed}s`;
+          card.style.transform = `translate3d(${order * distance}px, ${order * vertical}px, ${-order * depth}px) rotate(${order * skew}deg) scale(${1 - order * .035})`;
+          card.setAttribute('aria-hidden', order === 0 ? 'false' : 'true');
+          card.tabIndex = order === 0 ? 0 : -1;
+        });
+        dots.forEach((dot, index) => {
+          dot.classList.toggle('is-active', index === active);
+          dot.setAttribute('aria-current', index === active ? 'true' : 'false');
+        });
+      };
+      const go = (next: number) => { active = (next + cards.length) % cards.length; render(); };
+      const stop = () => { if (timer) window.clearInterval(timer); timer = 0; };
+      const start = () => {
+        stop();
+        if (root.dataset.autoplay === 'true' && !reduceMotion) timer = window.setInterval(() => go(active + 1), delay);
+      };
+      root.querySelector('[data-swap-prev]')?.addEventListener('click', () => { go(active - 1); start(); });
+      root.querySelector('[data-swap-next]')?.addEventListener('click', () => { go(active + 1); start(); });
+      dots.forEach((dot, index) => dot.addEventListener('click', () => { go(index); start(); }));
+      if (root.dataset.pause === 'true') {
+        root.addEventListener('mouseenter', stop);
+        root.addEventListener('mouseleave', start);
+        root.addEventListener('focusin', stop);
+        root.addEventListener('focusout', start);
+      }
+      if (root.dataset.draggable === 'true') {
+        root.addEventListener('pointerdown', (event) => { pointerStart = event.clientX; });
+        root.addEventListener('pointerup', (event) => {
+          const travel = event.clientX - pointerStart;
+          if (Math.abs(travel) > 45) { go(active + (travel < 0 ? 1 : -1)); start(); }
+        });
+      }
+      render();
+      start();
+    });
+  };
+  initCardSwaps();
+  document.addEventListener('astro:page-load', initCardSwaps);
+</script>
+
+<style>
+  .card-swap{width:min(100%,500px);height:300px;position:relative;perspective:1400px;touch-action:pan-y;user-select:none}
+  .card-swap-stage{position:absolute;inset:0 70px 54px 0;transform-style:preserve-3d}
+  .swap-card{position:absolute;inset:0;padding:20px;display:flex;flex-direction:column;overflow:hidden;border-radius:var(--swap-radius);background:#fff;color:#101828;text-decoration:none;box-shadow:0 22px 54px -36px rgba(11,35,70,.68);transform-origin:50% 90%;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s ease} /* taste-skill-ignore: floating interactive card stack */
+  .swap-card-1{background:#1473e6;color:#fff}.swap-card-2{background:#fff}.swap-card-3{background:#0f2036;color:#fff}.swap-card-4{background:#dfeef7}
+  .swap-card-meta{display:flex;align-items:center;justify-content:space-between;gap:10px}.swap-card-meta span{font-size:.72rem;font-weight:800;color:#00a6a6}.swap-card-meta em{padding:5px 8px;border-radius:999px;background:#fff1cf;color:#8a5b00;font-size:.66rem;font-style:normal;font-weight:800}.swap-card-1 .swap-card-meta span{color:#bfeff0}.swap-card-3 .swap-card-meta span{color:#67d5d2}
+  .swap-card-brand{display:flex;align-items:center;gap:12px;margin-top:17px}.swap-card-brand img{width:50px;height:50px;padding:4px;flex:0 0 50px;border-radius:11px;background:#fff;object-fit:contain}.swap-card h3{max-width:13ch;margin:0;font-size:clamp(1.45rem,2.2vw,2.15rem);line-height:1.08;letter-spacing:-.035em;font-family:"Noto Serif SC","Songti SC",serif}
+  .swap-card p{max-width:38em;margin:auto 0 12px;color:inherit;font-size:.74rem;opacity:.78;line-height:1.5}
+  .swap-card strong{font-size:.78rem}
+  .card-swap-controls{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between}
+  .card-swap-controls>div{display:flex;gap:9px}
+  .card-swap-controls button{width:36px;height:36px;padding:0;border:0;border-radius:50%;background:#fff;color:#101828;cursor:pointer;font:inherit;font-weight:800}
+  .card-swap-controls>div button{width:9px;height:9px;background:#aebdcb;transition:transform .25s ease,background-color .25s ease}
+  .card-swap-controls>div button.is-active{background:#1473e6;transform:scale(1.55)}
+  .card-swap-controls button:focus-visible{outline:3px solid #1473e6;outline-offset:4px}
+  @media(max-width:700px){.card-swap{height:290px}.card-swap-stage{inset:0 34px 52px 0}.swap-card{padding:18px}.swap-card-brand{gap:11px;margin-top:16px}.swap-card-brand img{width:46px;height:46px;flex-basis:46px}.swap-card h3{font-size:1.55rem}}
+  @media(prefers-reduced-motion:reduce){.swap-card,.card-swap-controls button{transition:none}}
+</style>

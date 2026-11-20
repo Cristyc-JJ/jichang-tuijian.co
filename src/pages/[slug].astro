@@ -1,0 +1,17 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { policyPages, type PolicyPage } from '@/data/policyPages';
+
+export function getStaticPaths() {
+  return Object.entries(policyPages).map(([slug, page]) => ({ params: { slug }, props: { page } }));
+}
+const { page } = Astro.props as { page: PolicyPage };
+---
+<BaseLayout title={page.title} description={`${page.description} 本页说明机场推荐网站的运营规则、内容边界、用户责任和相关政策。`}>
+  <article class="article">
+    <nav class="breadcrumb"><a href="/">首页</a> / {page.title}</nav>
+    <h1>{page.title}</h1>
+    <p class="dek">{page.description}</p>
+    {page.body.map((paragraph) => <p>{paragraph}</p>)}
+  </article>
+</BaseLayout>

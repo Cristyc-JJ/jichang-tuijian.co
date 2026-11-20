@@ -1,0 +1,21 @@
+---
+import ArticleLayout from '@/layouts/ArticleLayout.astro';
+import { guides, type Guide } from '@/data/guides';
+import { guideEnhancements } from '@/data/guideEnhancements';
+export function getStaticPaths() {
+  return Object.entries(guides).map(([slug, guide]) => ({ params: { slug }, props: { guide } }));
+}
+const { guide } = Astro.props as { guide: Guide };
+const slug = Astro.params.slug!;
+const enhancement = guideEnhancements[slug];
+const sections = enhancement?.sections ?? guide.sections.map(([title, body]) => [title, [body]] as [string, string[]]);
+const headings = [...sections.map(([title], index) => ({ depth: 2, slug: `section-${index + 1}`, text: title })), ...(enhancement ? [{ depth: 2, slug: 'checklist', text: '实际操作检查清单' }] : [])];
+const title = enhancement?.seoTitle ?? guide.title;
+---
+<ArticleLayout title={title} description={guide.description}
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '机场科普', url: '/guides/' }, { name: guide.title, url: `/guides/${slug}/` }]}
+  headings={headings} faq={enhancement?.faq ?? []}>
+  {enhancement?.intro.map(paragraph => <p class="reading-intro">{paragraph}</p>)}
+  {sections.map(([heading, paragraphs], index) => <section aria-labelledby={`section-${index + 1}`}><h2 id={`section-${index + 1}`}>{heading}</h2>{paragraphs.map(paragraph => <p>{paragraph}</p>)}</section>)}
+  {enhancement && <section class="reading-checklist" aria-labelledby="checklist"><h2 id="checklist">实际操作检查清单</h2><ul>{enhancement.checklist.map(item => <li>{item}</li>)}</ul></section>}
+</ArticleLayout>

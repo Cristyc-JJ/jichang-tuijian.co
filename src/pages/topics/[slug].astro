@@ -1,0 +1,38 @@
+---
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { seoTopics } from '../../data/seoTopics';
+import { guides } from '../../data/guides';
+
+export function getStaticPaths() {
+  return seoTopics.map((topic) => ({ params: { slug: topic.slug }, props: { topic } }));
+}
+
+const { topic } = Astro.props;
+const headings = topic.sections.map((section, index) => ({ depth: 2 as const, slug: `section-${index + 1}`, text: section.title }));
+const guide = guides[topic.relatedGuide];
+const relatedTopics = seoTopics.filter((item) => item.category === topic.category && item.slug !== topic.slug).slice(0, 3);
+---
+
+<ArticleLayout
+  title={topic.title}
+  description={topic.description}
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '机场推荐', url: '/jichang-tuijian/' }, { name: topic.title, url: `/topics/${topic.slug}/` }]}
+  headings={headings}
+  faq={topic.faq}
+  updatedAt="2026-11-16"
+>
+  <p class="reading-intro">{topic.intro}</p>
+  <aside class="article-note" aria-label="选购参考">
+    <p>查看<a href="/#ranking">机场推荐榜单</a>，或在<a href="/compare/">套餐对比页</a>按预算、协议与设备核对候选。</p>
+  </aside>
+  {topic.sections.map((section, index) => (
+    <section aria-labelledby={`section-${index + 1}`}>
+      <h2 id={`section-${index + 1}`}>{section.title}</h2>
+      {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </section>
+  ))}
+  <aside class="article-related" aria-label="继续阅读">
+    <p><strong>继续阅读：</strong><a href={`/guides/${topic.relatedGuide}/`}>{guide.title}</a>，补充操作细节与术语说明。</p>
+    {relatedTopics.length > 0 && <p class="related-topic-links">相关选择：{relatedTopics.map((item, index) => <>{index > 0 && ' · '}<a href={`/topics/${item.slug}/`}>{item.keyword}</a></>)}</p>}
+  </aside>
+</ArticleLayout>

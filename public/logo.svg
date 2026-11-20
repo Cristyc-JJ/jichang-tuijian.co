@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">机场推荐</title>
+  <desc id="desc">由网络节点和连接路径组成的机场推荐标志</desc>
+  <rect width="64" height="64" rx="16" fill="#1473E6"/>
+  <path d="M17 42 29 20l18 9-11 18Z" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="17" cy="42" r="5" fill="#74E0DD"/><circle cx="29" cy="20" r="5" fill="#fff"/>
+  <circle cx="47" cy="29" r="5" fill="#74E0DD"/><circle cx="36" cy="47" r="5" fill="#fff"/>
+</svg>

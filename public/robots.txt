@@ -1,0 +1,25 @@
+User-agent: *
+Allow: /
+
+# 优先抓取机场推荐核心页面
+Crawl-delay: 0
+
+# 禁止抓取搜索和查询结果
+Disallow: /search/
+Disallow: /*?*
+Disallow: /*.json$
+
+# 允许抓取所有机场推荐分类页面
+Allow: /jichang-tuijian/
+Allow: /jichang-tuijian/stable/
+Allow: /jichang-tuijian/cheap/
+Allow: /jichang-tuijian/fast/
+Allow: /jichang-tuijian/v2ray/
+Allow: /jichang-tuijian/trojan/
+Allow: /jichang-tuijian/ios/
+
+# 允许抓取机场推荐FAQ
+Allow: /jichang-faq/
+
+Sitemap: https://jichang-tuijian.co/sitemap-index.xml
+Sitemap: https://jichang-tuijian.co/sitemap-0.xml

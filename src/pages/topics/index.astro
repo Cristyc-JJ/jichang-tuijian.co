@@ -1,0 +1,31 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { seoTopics } from '@/data/seoTopics';
+const categories = [...new Set(seoTopics.map(topic => topic.category))];
+const schema = {
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: '按需求查找机场推荐',
+  mainEntity: { '@type': 'ItemList', numberOfItems: seoTopics.length, itemListElement: seoTopics.map((topic,index) => ({ '@type': 'ListItem', position: index + 1, name: topic.title, url: new URL(`/topics/${topic.slug}/`, Astro.site) })) },
+};
+---
+<BaseLayout title="机场推荐专题：按预算、设备、线路与用途选择" description="按实际需求查找机场推荐：从月付预算、IEPL与IPLC线路、Clash和小火箭客户端，到ChatGPT、Netflix与跨境办公，30个专题分别说明筛选方法与常见问题。" structuredData={schema}>
+  <div class="topic-directory">
+    <header><nav class="breadcrumb" aria-label="面包屑"><a href="/">首页</a> / 需求专题</nav><h1>按需求查找机场推荐</h1><p>先明确预算、设备与用途，再比较候选服务。每个专题解决一个具体问题，给出独立的筛选条件和常见问题。</p><a href="/#ranking">查看机场推荐榜单</a></header>
+    <div class="topic-directory-tools"><label for="topic-search">查找专题</label><input id="topic-search" type="search" placeholder="输入月付、Clash、ChatGPT…" /><span data-topic-count aria-live="polite">共 {seoTopics.length} 个专题</span></div>
+    {categories.map(category => <section class="topic-category" data-topic-category><h2>{category}</h2><div class="topic-directory-list">{seoTopics.filter(topic => topic.category === category).map(topic => <a href={`/topics/${topic.slug}/`} data-topic-text={`${topic.keyword} ${topic.title} ${topic.description}`}><h3>{topic.title}</h3><p>{topic.description}</p></a>)}</div></section>)}
+    <p data-topic-empty hidden>没有匹配的专题，可尝试“专线”“月付”或“客户端”。</p>
+  </div>
+</BaseLayout>
+<script>
+  const input = document.querySelector<HTMLInputElement>('#topic-search');
+  input?.addEventListener('input', () => {
+    const query = input.value.trim().toLowerCase();
+    const links = Array.from(document.querySelectorAll<HTMLElement>('[data-topic-text]'));
+    links.forEach(link => link.hidden = !link.dataset.topicText?.toLowerCase().includes(query));
+    document.querySelectorAll<HTMLElement>('[data-topic-category]').forEach(category => category.hidden = !category.querySelector('[data-topic-text]:not([hidden])'));
+    const count = links.filter(link => !link.hidden).length;
+    const status = document.querySelector('[data-topic-count]');
+    if (status) status.textContent = `找到 ${count} 个专题`;
+    const empty = document.querySelector<HTMLElement>('[data-topic-empty]');
+    if (empty) empty.hidden = count > 0;
+  });
+</script>

@@ -1,0 +1,11 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { guides } from '@/data/guides';
+---
+<BaseLayout title="机场推荐使用教程：Clash客户端、节点与连接排查" description="机场推荐新手教程，覆盖机场节点、订阅、Clash客户端、Windows、macOS、Android、iOS、连接失败、流媒体和跨境办公。">
+  <section class="section">
+    <div class="section-heading"><h1>机场推荐与机场加速器使用教程</h1><p>从机场节点、订阅和客户端入门，到 Clash 配置与连接排障。教程不提供违法用途指导，也不承诺任何服务长期可用。</p></div>
+    <p class="guide-topic-link"><a href="/topics/">按预算、设备与用途，查看 30 个机场推荐专题</a></p>
+    <div class="topic-grid">{Object.entries(guides).map(([slug, guide]) => <article class="topic"><h2>{guide.title}</h2><p>{guide.description}</p><a href={`/guides/${slug}/`}>阅读教程</a></article>)}</div>
+  </section>
+</BaseLayout>

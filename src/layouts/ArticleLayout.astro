@@ -1,0 +1,48 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import TableOfContents from '@/components/TableOfContents.astro';
+interface Props {
+  title: string;
+  description: string;
+  breadcrumbs: Array<{ name: string; url: string }>;
+  headings: Array<{ depth: number; slug: string; text: string }>;
+  faq: Array<[string, string]>;
+  updatedAt?: string;
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+}
+const { title, description, breadcrumbs, headings, faq, updatedAt = '2026-11-16', structuredData } = Astro.props;
+const tocHeadings = [...headings, ...(faq.length ? [{ depth: 2, slug: 'faq-title', text: '常见问题 FAQ' }] : [])];
+const schemas = [
+  {
+    '@context': 'https://schema.org', '@type': 'Article', headline: title, description,
+    inLanguage: 'zh-CN', dateModified: `${updatedAt}T00:00:00+08:00`,
+    mainEntityOfPage: new URL(Astro.url.pathname, Astro.site),
+    author: { '@type': 'Organization', name: '机场推荐编辑部', url: new URL('/authors/editorial-desk/', Astro.site) },
+    publisher: { '@id': `${Astro.site}#organization` },
+  },
+  ...(faq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([question, answer]) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) }] : []),
+  ...(structuredData ? (Array.isArray(structuredData) ? structuredData : [structuredData]) : []),
+];
+---
+<BaseLayout title={title} description={description} structuredData={schemas} breadcrumbs={breadcrumbs} article updatedAt={updatedAt}>
+  <article class="reading-article">
+    <header class="reading-header">
+      <nav class="breadcrumb" aria-label="面包屑">{breadcrumbs.map((crumb, index) => <>{index > 0 && <span aria-hidden="true"> / </span>}{index === breadcrumbs.length - 1 ? <span aria-current="page">{crumb.name}</span> : <a href={crumb.url}>{crumb.name}</a>}</>)}</nav>
+      <h1>{title}</h1>
+      <p class="reading-dek">{description}</p>
+      <p class="reading-meta"><a href="/authors/editorial-desk/">机场推荐编辑部</a><span>更新于 <time datetime={updatedAt}>{updatedAt}</time></span><a href="/methodology/">内容与核验方法</a></p>
+      <slot name="summary" />
+    </header>
+    <div class="reading-grid">
+      <div class="reading-body article-main-content" id="article-content">
+        <slot />
+        {faq.length > 0 && <section class="reading-faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">常见问题 FAQ</h2>
+          {faq.map(([question, answer], index) => <details open={index === 0}><summary>{question}</summary><p>{answer}</p></details>)}
+        </section>}
+        <nav class="reading-next" aria-label="继续阅读"><a href="/#ranking">查看机场推荐榜单</a><a href="/compare/">对比套餐与协议</a><a href="/topics/">按需求查找专题</a></nav>
+      </div>
+      <TableOfContents headings={tocHeadings} />
+    </div>
+  </article>
+</BaseLayout>

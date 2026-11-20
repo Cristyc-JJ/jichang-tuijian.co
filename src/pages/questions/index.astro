@@ -1,0 +1,255 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { faqCategories, faqItems } from '@/data/faqLibrary';
+
+const title = '机场问题库：2026 机场推荐 FAQ 与使用排障';
+const description = '收录 160 个机场推荐 FAQ，围绕 2026 机场推荐、机场推荐2026、套餐价格、线路协议、Clash、设备配置、连接排障、流媒体、隐私与退款风险提供清晰解答。';
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+};
+---
+
+<BaseLayout
+  {title}
+  {description}
+  structuredData={faqSchema}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '机场问题库', url: '/questions/' },
+  ]}
+>
+  <article class="faq-page">
+    <header class="faq-hero">
+      <div class="faq-hero-copy">
+        <p class="faq-label">AIRPORT RECOMMENDATION · FAQ 2026</p>
+        <h1>机场问题库：<br />2026 机场推荐 FAQ</h1>
+        <p class="faq-intro">从“怎么选”到“为什么连不上”，这里用 160 个独立问答梳理机场推荐 2026 的选购、配置、排障与风险。答案以可核对的步骤为主，不把线路标签或宣传承诺当作结论。</p>
+        <nav class="faq-hero-links" aria-label="机场推荐相关入口">
+          <a href="/#ranking">查看机场推荐排行</a>
+          <a href="/compare/">对比机场套餐</a>
+          <a href="/guides/">阅读新手指南</a>
+        </nav>
+      </div>
+      <dl class="faq-stats" aria-label="问题库统计">
+        <div><dt>{faqItems.length}</dt><dd>个独立 FAQ</dd></div>
+        <div><dt>{faqCategories.length}</dt><dd>个问题主题</dd></div>
+        <div><dt>2026</dt><dd>内容核对年份</dd></div>
+      </dl>
+    </header>
+
+    <section class="faq-tools" aria-label="FAQ 筛选工具">
+      <label for="faq-search">
+        <span>搜索机场问题</span>
+        <input id="faq-search" type="search" placeholder="例如：机场推荐、Clash、退款、ChatGPT" autocomplete="off" data-faq-search />
+      </label>
+      <p class="faq-result" aria-live="polite"><strong data-faq-count>{faqItems.length}</strong> 个答案</p>
+      <div class="faq-actions">
+        <button type="button" data-faq-expand>全部展开</button>
+        <button type="button" data-faq-collapse>全部收起</button>
+      </div>
+    </section>
+
+    <details class="faq-mobile-catalog">
+      <summary>查看问题目录</summary>
+      <nav aria-label="移动端 FAQ 目录">
+        {faqCategories.map((category, index) => (
+          <a href={`#${category.slug}`}><span>{index + 1}</span>{category.title}</a>
+        ))}
+      </nav>
+    </details>
+
+    <div class="faq-layout">
+      <aside class="faq-sidebar" aria-label="FAQ 目录">
+        <p>问题目录</p>
+        <nav>
+          {faqCategories.map((category, index) => (
+            <a href={`#${category.slug}`}><span>{index + 1}</span><b>{category.title}</b><small>{category.items.length}</small></a>
+          ))}
+        </nav>
+        <a class="faq-sidebar-route" href="/topics/">查看 30 个机场推荐专题</a>
+      </aside>
+
+      <div class="faq-content" data-faq-content>
+        {faqCategories.map((category, categoryIndex) => (
+          <section id={category.slug} class="faq-group" data-faq-category>
+            <header>
+              <p>{categoryIndex + 1} / {faqCategories.length}</p>
+              <div>
+                <h2>{category.title}</h2>
+                <p>{category.description}</p>
+              </div>
+              <strong>{category.items.length} 问</strong>
+            </header>
+            <div class="faq-list">
+              {category.items.map((item, itemIndex) => (
+                <details data-faq-item data-search-text={`${item.question} ${item.answer}`} open={categoryIndex === 0 && itemIndex === 0}>
+                  <summary><span>{itemIndex + 1}</span><b>{item.question}</b></summary>
+                  <p>{item.answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        ))}
+
+        <p class="faq-empty" data-faq-empty hidden>没有找到匹配的问题。可以缩短关键词，或改搜“订阅”“连接”“退款”等主题。</p>
+      </div>
+    </div>
+
+    <footer class="faq-next">
+      <div>
+        <p>没有停在概念解释</p>
+        <h2>继续核对适合你的机场推荐</h2>
+      </div>
+      <nav aria-label="下一步阅读">
+        <a href="/jichang-tuijian/"><span>按需求选择</span><b>机场推荐分类</b></a>
+        <a href="/topics/"><span>按长尾问题查找</span><b>30 个专题指南</b></a>
+        <a href="/risk-alerts/"><span>付款前检查</span><b>机场跑路预警</b></a>
+      </nav>
+    </footer>
+  </article>
+
+  <script>
+    const input = document.querySelector<HTMLInputElement>('[data-faq-search]');
+    const count = document.querySelector<HTMLElement>('[data-faq-count]');
+    const empty = document.querySelector<HTMLElement>('[data-faq-empty]');
+    const items = [...document.querySelectorAll<HTMLDetailsElement>('[data-faq-item]')];
+    const categories = [...document.querySelectorAll<HTMLElement>('[data-faq-category]')];
+    const normalize = (value: string) => value.toLocaleLowerCase().replace(/\s+/g, ' ').trim();
+
+    const filterFaq = () => {
+      const query = normalize(input?.value ?? '');
+      let matches = 0;
+      items.forEach((item) => {
+        const visible = !query || normalize(item.dataset.searchText ?? '').includes(query);
+        item.hidden = !visible;
+        if (visible) {
+          matches += 1;
+          if (query) item.open = true;
+        }
+      });
+      categories.forEach((category) => {
+        category.hidden = !category.querySelector('[data-faq-item]:not([hidden])');
+      });
+      if (count) count.textContent = String(matches);
+      if (empty) empty.hidden = matches !== 0;
+    };
+
+    input?.addEventListener('input', filterFaq);
+    document.querySelector('[data-faq-expand]')?.addEventListener('click', () => {
+      items.filter((item) => !item.hidden).forEach((item) => item.open = true);
+    });
+    document.querySelector('[data-faq-collapse]')?.addEventListener('click', () => {
+      items.forEach((item) => item.open = false);
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  .faq-page { width: min(calc(100% - 48px), 1320px); margin: 0 auto; padding-bottom: 90px; }
+  .faq-hero { position: relative; isolation: isolate; width: 100vw; min-height: 470px; margin-left: calc(50% - 50vw); padding: 128px max(24px, calc((100vw - 1320px) / 2)) 64px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(330px, .65fr); align-items: end; gap: 72px; overflow: hidden; background: #102033; color: #fff; }
+  .faq-hero::before { content: ''; position: absolute; inset: 0; z-index: -2; background: url('https://i.ibb.co/20wKPN2S/ab39b4e139670150d290ce25ca3f21f6.jpg') center 46% / cover no-repeat; opacity: .48; }
+  .faq-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(6, 21, 38, .76); }
+  .faq-label { margin: 0 0 16px; color: #78ded9; font-size: .78rem; font-weight: 800; letter-spacing: .08em; }
+  .faq-hero h1 { max-width: 15ch; margin: 0; font-family: 'Noto Serif SC', 'Songti SC', serif; font-size: clamp(2.9rem, 5.2vw, 5.5rem); font-weight: 600; line-height: 1.05; letter-spacing: 0; }
+  .faq-intro { max-width: 58em; margin: 24px 0 0; color: #e2ebf3; font-size: 1rem; line-height: 1.8; }
+  .faq-hero-links { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 28px; }
+  .faq-hero-links a { color: #fff; font-weight: 750; text-decoration-color: #78ded9; }
+  .faq-stats { margin: 0; display: grid; grid-template-columns: 1fr 1fr; background: rgba(8, 29, 50, .9); border-top: 3px solid #53c9c8; }
+  .faq-stats div { min-height: 120px; padding: 22px; border-right: 2px solid rgba(255,255,255,.14); border-bottom: 2px solid rgba(255,255,255,.14); }
+  .faq-stats div:first-child { grid-column: 1 / -1; }
+  .faq-stats dt { font-size: 2.6rem; font-weight: 800; line-height: 1; }
+  .faq-stats dd { margin: 9px 0 0; color: #adbdcc; font-size: .8rem; }
+  .faq-tools { position: relative; z-index: 2; min-height: 104px; margin-top: -1px; padding: 22px 26px; display: grid; grid-template-columns: minmax(300px, 1fr) auto auto; align-items: end; gap: 24px; background: var(--rank-paper); border-bottom: 2px solid var(--rank-line); }
+  .faq-tools label span { display: block; margin-bottom: 7px; color: var(--rank-text); font-size: .76rem; font-weight: 800; }
+  .faq-tools input { width: 100%; min-height: 48px; padding: 0 14px; border: 2px solid var(--rank-line); background: var(--rank-bg); color: var(--rank-ink); }
+  .faq-tools input:focus { border-color: var(--rank-blue); outline: 0; }
+  .faq-result { margin: 0 0 11px; color: var(--rank-text); white-space: nowrap; }
+  .faq-result strong { color: var(--rank-blue); font-size: 1.15rem; }
+  .faq-actions { display: flex; gap: 8px; padding-bottom: 4px; }
+  .faq-actions button { min-height: 42px; padding: 0 14px; border: 0; background: var(--rank-soft); color: var(--rank-ink); font-weight: 750; cursor: pointer; }
+  .faq-actions button:first-child { background: var(--rank-blue); color: #fff; }
+  .faq-mobile-catalog { display: none; }
+  .faq-layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 52px; padding-top: 64px; align-items: start; }
+  .faq-sidebar { position: sticky; top: 98px; background: var(--rank-dark); color: #fff; }
+  .faq-sidebar > p { margin: 0; padding: 18px 20px; color: #83deda; font-size: .76rem; font-weight: 800; border-bottom: 2px solid rgba(255,255,255,.13); }
+  .faq-sidebar nav { display: grid; }
+  .faq-sidebar nav a { min-height: 54px; padding: 10px 14px; display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 8px; color: #d7e1ea; text-decoration: none; border-bottom: 2px solid rgba(255,255,255,.1); }
+  .faq-sidebar nav a:hover { background: #193149; color: #fff; }
+  .faq-sidebar nav span, .faq-sidebar nav small { color: #7e94a8; font-size: .7rem; }
+  .faq-sidebar nav b { font-size: .82rem; line-height: 1.35; }
+  .faq-sidebar-route { display: block; padding: 16px 20px; background: var(--rank-blue); color: #fff; font-size: .82rem; font-weight: 800; text-decoration: none; }
+  .faq-content { min-width: 0; }
+  .faq-group { scroll-margin-top: 96px; padding-bottom: 66px; }
+  .faq-group[hidden] { display: none; }
+  .faq-group > header { display: grid; grid-template-columns: 54px 1fr auto; gap: 18px; align-items: start; margin-bottom: 18px; }
+  .faq-group > header > p { margin: 8px 0 0; color: var(--rank-cyan); font-size: .73rem; font-weight: 800; }
+  .faq-group h2 { margin: 0; font-size: clamp(1.75rem, 3vw, 2.65rem); line-height: 1.15; letter-spacing: 0; }
+  .faq-group header div p { margin: 8px 0 0; color: var(--rank-text); }
+  .faq-group header strong { margin-top: 8px; color: var(--rank-blue); font-size: .8rem; white-space: nowrap; }
+  .faq-list { border-top: 2px solid var(--rank-ink); }
+  .faq-list details { background: var(--rank-paper); border-bottom: 2px solid var(--rank-line); }
+  .faq-list details[open] { background: var(--rank-soft); }
+  .faq-list details[hidden] { display: none; }
+  .faq-list summary { min-height: 64px; padding: 14px 18px; display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 10px; cursor: pointer; list-style: none; }
+  .faq-list summary::-webkit-details-marker { display: none; }
+  .faq-list summary::after { content: '+'; color: var(--rank-blue); font-size: 1.45rem; font-weight: 400; }
+  .faq-list details[open] summary::after { content: '−'; }
+  .faq-list summary span { color: var(--rank-muted); font-size: .7rem; }
+  .faq-list summary b { font-size: .98rem; line-height: 1.55; }
+  .faq-list details p { max-width: 70em; margin: 0; padding: 0 54px 19px 62px; color: var(--rank-text); line-height: 1.8; }
+  .faq-empty { padding: 32px; background: var(--rank-paper); color: var(--rank-text); }
+  .faq-next { margin-top: 10px; padding: 44px; display: grid; grid-template-columns: .8fr 1.2fr; gap: 50px; background: var(--rank-dark); color: #fff; }
+  .faq-next > div > p { margin: 0 0 8px; color: #78ded9; font-size: .78rem; font-weight: 800; }
+  .faq-next h2 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.8rem); line-height: 1.2; }
+  .faq-next nav { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .faq-next nav a { min-height: 124px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; color: #fff; text-decoration: none; border-left: 2px solid rgba(255,255,255,.16); }
+  .faq-next nav a:hover { background: #193149; }
+  .faq-next nav span { color: #9eb0c0; font-size: .72rem; }
+  .faq-next nav b { line-height: 1.35; }
+
+  @media (max-width: 980px) {
+    .faq-hero { grid-template-columns: 1fr; min-height: 470px; gap: 34px; }
+    .faq-stats { display: flex; width: min(100%, 620px); }
+    .faq-stats div, .faq-stats div:first-child { min-height: auto; flex: 1; padding: 17px; grid-column: auto; }
+    .faq-stats dt { font-size: 2rem; }
+    .faq-tools { grid-template-columns: 1fr auto; }
+    .faq-result { grid-column: 1; grid-row: 2; margin: 0; }
+    .faq-actions { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+    .faq-layout { grid-template-columns: 220px minmax(0, 1fr); gap: 30px; }
+    .faq-next { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 760px) {
+    .faq-page { width: calc(100% - 28px); padding-bottom: 56px; }
+    .faq-hero { min-height: 420px; padding: 106px 18px 42px; }
+    .faq-hero h1 { font-size: 2.55rem; }
+    .faq-intro { font-size: .9rem; }
+    .faq-stats { display: none; }
+    .faq-tools { margin-inline: -14px; padding: 18px 14px; grid-template-columns: 1fr; gap: 12px; }
+    .faq-result { grid-column: 1; grid-row: auto; }
+    .faq-actions { grid-column: 1; grid-row: auto; }
+    .faq-mobile-catalog { display: block; margin: 18px 0 0; background: var(--rank-dark); color: #fff; }
+    .faq-mobile-catalog summary { padding: 15px 17px; font-weight: 800; cursor: pointer; }
+    .faq-mobile-catalog nav { display: grid; padding: 0 17px 14px; }
+    .faq-mobile-catalog a { padding: 9px 0; display: grid; grid-template-columns: 32px 1fr; gap: 6px; color: #dbe5ee; font-size: .84rem; text-decoration: none; border-top: 2px solid rgba(255,255,255,.1); }
+    .faq-mobile-catalog a span { color: #78ded9; font-size: .7rem; }
+    .faq-layout { display: block; padding-top: 46px; }
+    .faq-sidebar { display: none; }
+    .faq-group { padding-bottom: 50px; }
+    .faq-group > header { grid-template-columns: 38px 1fr; gap: 8px; }
+    .faq-group > header > strong { display: none; }
+    .faq-group h2 { font-size: 1.65rem; }
+    .faq-list summary { min-height: 60px; padding-inline: 13px; grid-template-columns: 28px 1fr auto; }
+    .faq-list summary b { font-size: .9rem; }
+    .faq-list details p { padding: 0 42px 17px 49px; font-size: .9rem; }
+    .faq-next { margin-inline: -14px; padding: 30px 20px; gap: 28px; }
+    .faq-next nav { grid-template-columns: 1fr; }
+    .faq-next nav a { min-height: 82px; border-left: 0; border-top: 2px solid rgba(255,255,255,.16); }
+  }
+</style>

@@ -1,0 +1,55 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { providers } from '@/data/providers';
+import { profileBySlug } from '@/data/reviewProfiles';
+---
+<BaseLayout title="2026 机场推荐评测大全：15 家机场加速器价格、协议与选择指南" description="2026 机场推荐评测大全，汇总 15 家机场加速器的公开价格、协议、平台支持、线路说明与使用门槛。区分第三方资料、编辑分析和尚未验证的信息，帮助新手对比选择。">
+  <article class="review-index">
+    <header class="review-index-hero">
+      <div class="review-hero-copy">
+        <h1>2026 机场推荐评测大全：15 家机场加速器深度分析</h1>
+        <p class="review-hero-lede">从价格、协议、客户端支持、线路说明和信息透明度出发，逐一整理常见机场服务。页面不会把宣传材料包装成实测结论，未取得原始证据的项目会明确标注。</p>
+        <nav class="review-hero-actions" aria-label="机场评测快捷入口">
+          <a href="#all-reviews">查看全部评测</a>
+          <a href="/methodology/">了解评选方法</a>
+        </nav>
+      </div>
+      <aside class="review-hero-summary" aria-label="本页评测范围">
+        <strong>本页覆盖</strong>
+        <dl>
+          <div><dt>收录服务</dt><dd>15 家</dd></div>
+          <div><dt>重点维度</dt><dd>价格 · 协议 · 平台</dd></div>
+          <div><dt>信息原则</dt><dd>来源与判断分开</dd></div>
+        </dl>
+        <p>榜单顺序不等于绝对质量承诺，购买前应再次查看商家当前套餐与退款条款。</p>
+      </aside>
+    </header>
+    <div class="review-method-strip">
+      <div><strong>公开资料</strong><span>用于整理价格、协议和平台等候选信息</span></div>
+      <div><strong>编辑分析</strong><span>用于解释选择门槛、适用场景与潜在风险</span></div>
+      <div><strong>验证边界</strong><span>没有原始记录的速度与稳定性不写成实测结果</span></div>
+    </div>
+    <section class="review-directory" id="all-reviews" aria-labelledby="review-directory-title">
+      <header><div><h2 id="review-directory-title">全部机场评测</h2><p>按本站机场推荐榜单顺序排列，每家服务均有独立分析页面。</p></div><a href="/compare/">打开机场对比</a></header>
+      <div class="review-list">
+        {providers.map((provider) => {
+          const profile = profileBySlug[provider.slug];
+          return <a class="review-list-item" href={`/reviews/${provider.slug}/`}>
+            <span class="review-rank"><small>排名</small>{provider.rank}</span>
+            <span class="review-logo"><img src={provider.logoUrl} alt={`${provider.name} Logo`} width="76" height="76" loading="lazy" /></span>
+            <div class="review-list-copy">
+              <h2>{provider.name} 机场评测</h2>
+              <p>{profile.positioning}</p>
+              <div class="review-list-meta">
+                <span>{provider.startingPrice ? `${provider.startingPrice}${provider.billingCycle ?? ''}` : '价格待核验'}</span>
+                <span>{provider.protocols?.slice(0, 2).join(' / ') ?? '协议待核验'}</span>
+                <span>{provider.status}</span>
+              </div>
+            </div>
+            <span class="review-read">查看深度评测 <b aria-hidden="true">→</b></span>
+          </a>;
+        })}
+      </div>
+    </section>
+  </article>
+</BaseLayout>

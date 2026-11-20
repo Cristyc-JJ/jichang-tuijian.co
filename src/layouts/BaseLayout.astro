@@ -1,0 +1,155 @@
+---
+import '@/styles/global.css';
+import '@/styles/modern.css';
+import '@/styles/typography-fix.css';
+import '@/styles/reading.css';
+import { seoTopics } from '@/data/seoTopics';
+
+interface Props { title: string; description: string; canonical?: string; noindex?: boolean; structuredData?: Record<string, unknown> | Record<string, unknown>[]; breadcrumbs?: Array<{ name: string; url: string }>; article?: boolean; updatedAt?: string; }
+const { title, description, canonical = Astro.url.pathname, noindex = false, structuredData, breadcrumbs, article = false, updatedAt } = Astro.props;
+const canonicalUrl = new URL(canonical, Astro.site);
+const pathname = Astro.url.pathname;
+const fullTitle = title.includes('机场推荐') ? title : `${title}｜机场推荐`;
+const nav = [['/#ranking', '机场推荐排行'], ['/reviews/', '机场推荐评测'], ['/compare/', '机场对比选择'], ['/guides/', '机场推荐科普'], ['/ai-tools/', 'AI 工具'], ['/questions/', '机场问题库'], ['/risk-alerts/', '机场跑路预警'], ['/methodology/', '机场推荐方法']];
+
+// 基础 Schema
+const baseSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${Astro.site}#website`,
+      name: '机场推荐排行榜',
+      alternateName: '机场推荐',
+      url: Astro.site,
+      inLanguage: 'zh-CN',
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: fullTitle,
+      description,
+      isPartOf: { '@id': `${Astro.site}#website` },
+      inLanguage: 'zh-CN',
+      ...(updatedAt ? { dateModified: `${updatedAt}T00:00:00+08:00` } : {})
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${Astro.site}#organization`,
+      name: '机场推荐',
+      url: Astro.site,
+      logo: {
+        '@type': 'ImageObject',
+        url: new URL('/logo.svg', Astro.site)
+      },
+      sameAs: []
+    }
+  ]
+};
+
+// 面包屑 Schema
+if (breadcrumbs && breadcrumbs.length > 0) {
+  const breadcrumbSchema: any = {
+    '@type': 'BreadcrumbList',
+    '@id': `${canonicalUrl}#breadcrumb`,
+    itemListElement: breadcrumbs.map((crumb, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: crumb.name,
+      item: new URL(crumb.url, Astro.site).toString()
+    }))
+  };
+  baseSchema['@graph'].push(breadcrumbSchema);
+}
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="generator" content={Astro.generator} /><title>{fullTitle}</title><meta name="description" content={description} />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="canonical" href={canonicalUrl} />{noindex && <meta name="robots" content="noindex,follow" />}
+  <meta property="og:type" content={article ? 'article' : 'website'} /><meta property="og:locale" content="zh_CN" /><meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} /><meta property="og:url" content={canonicalUrl} /><meta property="og:site_name" content="机场推荐排行榜" />
+  <meta property="og:image" content={new URL('/og-default.svg', Astro.site)} /><meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:image:alt" content="机场推荐：套餐对比、客户端教程与使用指南" />
+  <meta name="twitter:title" content={fullTitle} /><meta name="twitter:description" content={description} /><meta name="twitter:image" content={new URL('/og-default.svg', Astro.site)} />
+  {article && updatedAt && <meta property="article:modified_time" content={`${updatedAt}T00:00:00+08:00`} />}
+  <link rel="alternate" type="application/rss+xml" title="机场推荐 RSS" href="/rss.xml" />
+  <script type="application/ld+json" set:html={JSON.stringify(baseSchema)} />
+  {structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
+</head>
+<body class:list={{ 'reading-page': article }}>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="reading-progress" data-reading-progress aria-hidden="true"></div>
+  <header class="rank-header nimbus-nav-shell">
+    <div class="rank-nav nimbus-nav">
+      <a class="rank-logo nimbus-brand" href="/" aria-label="机场推荐首页"><img src="/logo.svg" alt="" width="32" height="32" aria-hidden="true" /><strong>机场推荐</strong></a>
+      <nav class="rank-links" aria-label="主导航">{nav.map(([href, label]) => <a class:list={{ active: href === '/#ranking' ? pathname === '/' : pathname.startsWith(href) }} href={href}>{label}</a>)}</nav>
+      <div class="rank-tools"><button type="button" data-search-open aria-label="搜索">⌕</button><button type="button" data-theme-toggle aria-label="切换明暗主题">◐</button><button type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav">菜单</button></div>
+    </div>
+    <nav class="rank-mobile" id="mobile-nav" data-mobile-menu hidden>{nav.map(([href, label]) => <a href={href}>{label}</a>)}<a href="/about/">关于本站</a></nav>
+  </header>
+  {!article && breadcrumbs && breadcrumbs.length > 1 && (
+    <nav aria-label="面包屑导航" style="max-width: 1200px; margin: 0 auto; padding: 1rem 1.5rem; font-size: 0.875rem;">
+      <ol style="display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0; padding: 0;">
+        {breadcrumbs.map((crumb, index) => (
+          <li style="display: flex; align-items: center; gap: 0.5rem;">
+            {index > 0 && <span style="color: var(--nimbus-text-tertiary);">›</span>}
+            {index === breadcrumbs.length - 1 ? (
+              <span style="color: var(--nimbus-text-secondary);">{crumb.name}</span>
+            ) : (
+              <a href={crumb.url} style="color: var(--nimbus-primary); text-decoration: none;">
+                {crumb.name}
+              </a>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )}
+  <dialog class="rank-search" data-search-dialog>
+    <form method="dialog"><button aria-label="关闭搜索">关闭</button></form><label for="site-search">搜索本站内容</label>
+    <input id="site-search" data-search-input type="search" placeholder="输入机场推荐、稳定机场、便宜机场、Clash、V2Ray……" autocomplete="off" />
+    <div data-search-results>
+      <a href="/topics/" data-search-item="机场 推荐 需求 专题 长尾">按需求查找机场推荐专题</a>
+      {seoTopics.map(topic => <a href={`/topics/${topic.slug}/`} data-search-item={`${topic.keyword} ${topic.category} ${topic.title}`}>{topic.title}</a>)}
+      <a href="/#ranking" data-search-item="机场 推荐 排行 榜单 加速器 稳定 便宜 高速">机场推荐排行榜</a>
+      <a href="/jichang-tuijian/" data-search-item="机场 推荐 分类 导航 专题">机场推荐分类导航</a>
+      <a href="/jichang-tuijian/stable/" data-search-item="稳定 机场 推荐 IEPL IPLC 专线">稳定机场推荐</a>
+      <a href="/jichang-tuijian/cheap/" data-search-item="便宜 机场 推荐 性价比 低价">便宜机场推荐</a>
+      <a href="/jichang-tuijian/fast/" data-search-item="高速 机场 推荐 低延迟 大带宽">高速机场推荐</a>
+      <a href="/jichang-tuijian/v2ray/" data-search-item="V2Ray 机场 推荐 VMess VLESS">V2Ray 机场推荐</a>
+      <a href="/jichang-tuijian/trojan/" data-search-item="Trojan 机场 推荐 协议">Trojan 机场推荐</a>
+      <a href="/jichang-tuijian/ios/" data-search-item="iOS 机场 推荐 iPhone iPad Shadowrocket">iOS 机场推荐</a>
+      <a href="/reviews/" data-search-item="机场 评测 深度 测评 服务商">机场深度评测</a>
+      <a href="/guides/" data-search-item="机场 科普 教程 新手 入门">机场科普教程</a>
+      <a href="/jichang-faq/" data-search-item="机场 常见问题 FAQ 解答">机场推荐常见问题</a>
+      <a href="/ai-tools/" data-search-item="AI 工具 ChatGPT Claude 节点 地区">AI 工具使用指南</a>
+      <a href="/questions/" data-search-item="机场 问题 常见问题 解答">机场问题库</a>
+      <a href="/risk-alerts/" data-search-item="机场 跑路 风险 预警 退款">机场跑路预警</a>
+      <a href="/guides/jichang-vs-vpn/" data-search-item="机场 VPN 区别 新手 对比">机场和 VPN 有什么区别</a>
+      <a href="/guides/clash-getting-started/" data-search-item="Clash 客户端 订阅 入门 教程">Clash 新手入门</a>
+      <a href="/guides/connection-troubleshooting/" data-search-item="连接失败 排查 故障 问题">机场连接失败排查</a>
+      <a href="/guides/streaming-and-ai/" data-search-item="流媒体 Netflix Disney AI ChatGPT 解锁">流媒体与 AI 解锁</a>
+    </div>
+  </dialog>
+  <main id="main" class="nimbus-main"><slot /></main>
+  <footer class="rank-footer nimbus-footer"><div><a href="/" class="footer-name"><img src="/logo.svg" alt="" width="38" height="38" />机场推荐</a><p>中文机场、VPN 加速器推荐、对比与机场科普。未完成核验的数据明确标为“尚未验证”。</p></div><nav aria-label="页脚导航"><a href="/#ranking">机场排行</a><a href="/reviews/">机场评测</a><a href="/compare/">机场对比</a><a href="/guides/">机场科普</a><a href="/ai-tools/">AI 工具</a><a href="/questions/">机场问题库</a><a href="/risk-alerts/">跑路预警</a><a href="/methodology/">评选方法</a><a href="/affiliate-disclosure/">联盟披露</a><a href="/about/">关于本站</a><a href="/contact/">联系</a><a href="/privacy/">隐私</a><a href="/terms/">条款</a><a href="/disclaimer/">免责声明</a></nav><small>© 2026 jichang-tuijian.co · Interface adapted from Nimbus under MIT</small></footer>
+  <button class="nimbus-totop" type="button" data-to-top aria-label="返回顶部"><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="23"></circle><circle class="nimbus-totop-progress" cx="27" cy="27" r="23"></circle></svg><span>↑</span></button>
+  <script>
+    import { gsap } from 'gsap';
+    const root = document.documentElement; const savedTheme = localStorage.getItem('theme'); if (savedTheme === 'dark') root.dataset.theme = 'dark';
+    document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => { const next = root.dataset.theme === 'dark' ? 'light' : 'dark'; root.dataset.theme = next; localStorage.setItem('theme', next); });
+    const menuButton = document.querySelector<HTMLButtonElement>('[data-menu-toggle]'); const mobileMenu = document.querySelector<HTMLElement>('[data-mobile-menu]');
+    menuButton?.addEventListener('click', () => { const open = menuButton.getAttribute('aria-expanded') === 'true'; menuButton.setAttribute('aria-expanded', String(!open)); if (mobileMenu) mobileMenu.hidden = open; });
+    const dialog = document.querySelector<HTMLDialogElement>('[data-search-dialog]'); const input = document.querySelector<HTMLInputElement>('[data-search-input]');
+    document.querySelector('[data-search-open]')?.addEventListener('click', () => { dialog?.showModal(); requestAnimationFrame(() => input?.focus()); });
+    input?.addEventListener('input', () => { const query = input.value.trim().toLowerCase(); document.querySelectorAll<HTMLElement>('[data-search-item]').forEach((item) => item.hidden = Boolean(query) && !item.dataset.searchItem?.toLowerCase().includes(query)); });
+    const mm = gsap.matchMedia(); mm.add({ reduce: '(prefers-reduced-motion: reduce)', desktop: '(min-width: 821px)' }, ({ conditions }) => { const { reduce, desktop } = conditions as { reduce: boolean; desktop: boolean }; if (reduce) return; gsap.from('[data-hero-reveal]', { y: desktop ? 28 : 16, opacity: 0, duration: .72, stagger: .09, ease: 'power2.out' }); const items = document.querySelectorAll('[data-reveal]'); const observer = new IntersectionObserver((entries) => entries.forEach((entry) => { if (!entry.isIntersecting) return; gsap.from(entry.target, { y: desktop ? 22 : 12, opacity: 0, duration: .58, ease: 'power2.out' }); observer.unobserve(entry.target); }), { threshold: .1 }); items.forEach((item) => observer.observe(item)); return () => observer.disconnect(); });
+    const updateProgress = () => { const bar = document.querySelector<HTMLElement>('[data-reading-progress]'); const ring = document.querySelector<SVGCircleElement>('.nimbus-totop-progress'); const available = document.documentElement.scrollHeight - window.innerHeight; const progress = available > 0 ? Math.min(window.scrollY / available, 1) : 0; if (bar) bar.style.transform = `scaleX(${progress})`; if (ring) ring.style.strokeDashoffset = String(144.5 - 144.5 * progress); };
+    updateProgress(); window.addEventListener('scroll', updateProgress, { passive: true });
+    document.querySelector('[data-to-top]')?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+  </script>
+</body></html>

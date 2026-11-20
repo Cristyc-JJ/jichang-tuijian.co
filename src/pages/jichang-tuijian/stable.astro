@@ -1,0 +1,25 @@
+---
+import ArticleLayout from '@/layouts/ArticleLayout.astro';
+import { providers } from '@/data/providers';
+const candidates = providers.filter(provider => provider.network?.includes('IPLC') || provider.network?.includes('IEPL'));
+const headings = [
+  { depth: 2, slug: 'criteria', text: '稳定性应该看哪些指标' },
+  { depth: 2, slug: 'lines', text: 'IEPL 与 IPLC 能说明什么' },
+  { depth: 2, slug: 'stable-ranking', text: '有专线资料的机场候选' },
+  { depth: 2, slug: 'testing', text: '晚高峰与连续使用怎么测试' },
+  { depth: 2, slug: 'decision', text: '购买前核对与备用方案' },
+];
+const faq: Array<[string,string]> = [
+  ['稳定机场推荐可以只看 IEPL 或 IPLC 吗？','不能。线路名称属于筛选线索，稳定性还受到入口、节点负载、运营商和使用时段影响。应在常用网络下进行连续连接与晚高峰测试。'],
+  ['如何判断晚高峰机场是否稳定？','在相同设备、网络和目标下，对比白天与晚间的连接成功率、延迟波动、丢包和持续传输，并记录多个日期。不要只比较单次下载峰值。'],
+  ['推荐列表中的机场都已经完成实测了吗？','没有。此处按公开线路资料筛选候选；商家和第三方描述不等于本站原始实测。购买前需要核对当前套餐并进行短周期验证。'],
+  ['月付测试多久后适合考虑续费？','至少覆盖自己的主要任务、常用网络与多个高峰时段。是否续费取决于断连记录、故障恢复和支持响应，不能用固定天数保证长期质量。'],
+];
+---
+<ArticleLayout title="稳定机场推荐：专线候选与晚高峰检查方法" description="围绕连接成功率、延迟波动、丢包和故障恢复筛选稳定机场，解释 IEPL、IPLC 线路资料的边界，并提供晚高峰测试与购买检查方法。" headings={headings} faq={faq} breadcrumbs={[{name:'首页',url:'/'},{name:'机场推荐',url:'/jichang-tuijian/'},{name:'稳定机场推荐',url:'/jichang-tuijian/stable/'}]}>
+  <section><h2 id="criteria">稳定性应该看哪些指标</h2><p>稳定机场的判断应从任务能否连续完成开始：视频会议是否频繁重连，远程操作是否突然失去响应，下载是否中途失败。一次高带宽测速无法回答这些问题。</p><p>优先记录连接成功率、延迟波动、丢包以及故障后的恢复时间。同一个节点在家庭宽带和移动网络上可能表现不同，应分别记录，避免把个别环境的结果当作普遍结论。</p></section>
+  <section><h2 id="lines">IEPL 与 IPLC 能说明什么</h2><p>IEPL 与 IPLC 通常用于描述跨境专线或以太网专线。消费级机场中的标签只是服务商对线路的说明，不能据此确认独享带宽、企业合同或 SLA，也不能保证晚高峰不拥堵。</p><p>比较候选时，查看是否有明确入口地区、出口地区、协议与维护公告。无法独立确认的底层架构继续作为商家声称，实际体验仍需要自己的网络测试。可结合<a href="/guides/airport-lines-guide/">机场线路术语说明</a>阅读。</p></section>
+  <section><h2 id="stable-ranking">有专线资料的机场候选</h2><p>下面仅按现有 IEPL/IPLC 线路资料筛选，排序沿用本站编辑顺序。页面价格与参数有各自来源和核对日期，不代表稳定性实测排名。</p>{candidates.length > 0 ? <table><thead><tr><th scope="col">服务</th><th scope="col">已收录线路描述</th><th scope="col">资料状态</th></tr></thead><tbody>{candidates.map(provider => <tr><th scope="row"><a href={`/reviews/${provider.slug}/`}>{provider.name}</a></th><td>{provider.network}</td><td>{provider.status}</td></tr>)}</tbody></table> : <p>当前没有足够线路资料的候选，可返回完整榜单核对。</p>}</section>
+  <section><h2 id="testing">晚高峰与连续使用怎么测试</h2><ol><li>固定设备、客户端、本地网络和目标节点，保存初始配置。</li><li>在白天与自己的晚间高峰完成同一任务，记录开始时间、断连次数与恢复方式。</li><li>跨多个日期复测；将延迟、抖动与丢包一起看，排除本地带宽被其他设备占满的情况。</li><li>模拟一次节点或网络切换，确认备用入口和客服渠道是否可用。</li></ol><p>测速工具连接的服务器未必与目标业务走相同路径。游戏、会议和流媒体应分别在实际应用中验证，详细记录方式见<a href="/guides/speed-and-latency/">速度与延迟测试指南</a>。</p></section>
+  <section><h2 id="decision">购买前核对与备用方案</h2><p>首次购买优先选择可承受的短周期，核对流量倍率、到期规则、设备限制和退款窗口。不要仅凭“永久稳定”或年付折扣延长预付周期。</p><p>重要任务应准备独立备用连接。需要合同、固定出口和可追责 SLA 的企业业务，应核对服务主体及书面约定，普通机场的宣传文字不能替代企业保障。</p></section>
+</ArticleLayout>

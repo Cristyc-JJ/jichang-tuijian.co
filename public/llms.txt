@@ -1,0 +1,15 @@
+# 机场推荐
+
+> 中文机场推荐、资料对比与使用教程。商家宣传与本站核验状态分开呈现；没有原始记录的性能数据不作为实测结论。
+
+## 核心入口
+- [机场推荐榜单](https://jichang-tuijian.co/): 候选服务、来源和套餐资料。
+- [机场对比](https://jichang-tuijian.co/compare/): 价格、协议与平台筛选。
+- [需求专题](https://jichang-tuijian.co/topics/): 按预算、设备、线路、流媒体、AI 与办公用途阅读。
+- [使用教程](https://jichang-tuijian.co/guides/): 客户端、订阅、测速与连接排障。
+- [机场评测](https://jichang-tuijian.co/reviews/): 各候选服务的资料分析。
+- [评选方法](https://jichang-tuijian.co/methodology/): 信息来源、证据状态与内容边界。
+- [联盟披露](https://jichang-tuijian.co/affiliate-disclosure/): 外链佣金关系说明。
+
+## 使用说明
+文章内容与 FAQ 以各页面当前正文为准。编辑更新时间不代表服务商价格或性能核验日期。本站不保证某个服务永久稳定、匿名或持续支持特定平台。

@@ -1,0 +1,36 @@
+---
+import ArticleLayout from '@/layouts/ArticleLayout.astro';
+const title = '机场推荐分类：按预算、线路、协议与设备选择';
+const description = '从稳定性、月付预算、测速方法、V2Ray、Trojan 和 iOS 六个角度查找机场推荐，分清资料支持与实际体验，再按自己的网络条件筛选。';
+const categories = [
+  ['stable', '稳定机场推荐', '关注晚高峰断连、丢包与线路证据，了解 IEPL / IPLC 标签的实际边界。'],
+  ['cheap', '便宜机场推荐', '按已收录起价筛选候选，比较月付成本、流量倍率、重置和退款条款。'],
+  ['fast', '高速机场推荐', '用同一设备、运营商和时段比较吞吐、延迟与抖动，避免把广告带宽当实测。'],
+  ['v2ray', 'V2Ray 机场推荐', '区分 V2Ray 软件、VMess 与 VLESS 协议，再核对订阅格式和客户端核心。'],
+  ['trojan', 'Trojan 机场推荐', '核对 Trojan、TLS 与客户端兼容性，按证书、时间和网络逐项排查连接。'],
+  ['ios', 'iOS 机场推荐', '从 iPhone / iPad 客户端、App Store 地区、订阅导入和移动网络切换入手。'],
+];
+const headings = [{ depth: 2, slug: 'categories', text: '六类机场推荐专题' }, { depth: 2, slug: 'choose', text: '按实际约束确定阅读顺序' }, { depth: 2, slug: 'next', text: '继续比较与查阅专题' }];
+const faq: Array<[string, string]> = [
+  ['机场推荐应该先看价格还是线路？', '先确定预算、设备与目标用途，再核对流量、协议和线路资料。价格与线路标签都无法单独证明稳定性，最后应在自己的网络下短期测试。'],
+  ['六个分类中的服务会有重叠吗？', '会。同一服务可能同时符合价格和协议条件，但每个分类解决的问题不同。分类收录只代表相关字段匹配，不代表所有性能都已实测。'],
+  ['应该去哪里看具体服务的资料来源？', '首页榜单与各服务详情页标注了资料状态和待核验项目。第三方页面描述与商家当前套餐可能不同，购买前请再核对当前条款。'],
+];
+---
+<ArticleLayout {title} {description} {headings} {faq} breadcrumbs={[{ name: '首页', url: '/' }, { name: '机场推荐分类', url: '/jichang-tuijian/' }]}>
+  <h2 id="categories">六类机场推荐专题</h2>
+  <p>分类页用于缩小选择范围。预算页回答费用怎么算，协议页回答能否导入，稳定性与速度页回答该如何验证体验。</p>
+  <div class="topic-directory-list">
+    {categories.map(([slug, name, detail]) => <a href={`/jichang-tuijian/${slug}/`}><h3>{name}</h3><p>{detail}</p></a>)}
+  </div>
+  <h2 id="choose">按实际约束确定阅读顺序</h2>
+  <table><thead><tr><th>你遇到的问题</th><th>先读什么</th><th>再确认什么</th></tr></thead><tbody>
+    <tr><td>希望控制月度开支</td><td><a href="/jichang-tuijian/cheap/">便宜机场推荐</a></td><td>流量倍率、账期与续费价</td></tr>
+    <tr><td>晚上卡顿或会议断连</td><td><a href="/jichang-tuijian/stable/">稳定机场推荐</a></td><td>高峰时段丢包与备用节点</td></tr>
+    <tr><td>下载慢但网页能打开</td><td><a href="/jichang-tuijian/fast/">高速机场推荐</a></td><td>本地带宽、目标站点与持续吞吐</td></tr>
+    <tr><td>订阅无法导入</td><td><a href="/jichang-tuijian/v2ray/">V2Ray</a> / <a href="/jichang-tuijian/trojan/">Trojan</a> 分类</td><td>协议、传输层与客户端版本</td></tr>
+    <tr><td>主要在 iPhone 上使用</td><td><a href="/jichang-tuijian/ios/">iOS 机场推荐</a></td><td>应用来源、购买地区与配置格式</td></tr>
+  </tbody></table>
+  <h2 id="next">继续比较与查阅专题</h2>
+  <p><a href="/#ranking">首页机场推荐榜单</a>用于查找服务资料；<a href="/compare/">套餐对比工具</a>用于并排查看已收录字段。需要按更具体的预算、设备或用途阅读，可前往<a href="/topics/">机场推荐长尾专题目录</a>。遇到概念问题可查阅<a href="/jichang-faq/">常见问题中心</a>。</p>
+</ArticleLayout>

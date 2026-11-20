@@ -1,0 +1,16 @@
+---
+import ArticleLayout from '@/layouts/ArticleLayout.astro';
+const headings = [{depth:2,slug:'ranking',text:'当前榜单如何排序'},{depth:2,slug:'sources',text:'信息来源与使用方式'},{depth:2,slug:'status',text:'核验状态分别代表什么'},{depth:2,slug:'testing',text:'性能与可用性的证据要求'},{depth:2,slug:'updates',text:'更新、纠错与联盟关系'}];
+const faq: Array<[string,string]> = [
+  ['机场推荐排名是否代表速度实测名次？','不是。当前采用编辑展示顺序，主要用于比较公开资料和选择下一轮核对对象。没有相同条件的原始记录时，不发布速度冠军或综合分数。'],
+  ['资料已核对代表服务稳定吗？','不代表。价格、协议与平台资料的核对不能代替实际连接、晚高峰、退款执行或长期运营的验证。每个字段应独立说明证据状态。'],
+  ['文章更新日期是否就是价格复核日期？','不是。文章编辑日期反映内容修改；服务商资料需要看页面中单独标明的来源和核对日期，最终价格应在结算前重新确认。'],
+];
+---
+<ArticleLayout title="机场推荐方法：资料、核验与榜单排序规则" description="说明机场推荐榜单的编辑顺序、公开资料来源、验证状态、测速证据要求、更新方式与联盟关系，帮助判断每项结论的依据。" headings={headings} faq={faq} breadcrumbs={[{name:'首页',url:'/'},{name:'推荐与核验方法',url:'/methodology/'}]}>
+  <section><h2 id="ranking">当前榜单如何排序</h2><p>当前榜单按照编辑展示顺序排列，不代表速度、稳定性、安全性或综合评分名次。部分候选已有第三方公开套餐与协议资料，但仍缺少足够的同条件原始测试。</p><p>排序用于帮助读者缩小核对范围。不同需求应使用不同判断条件，例如游戏关注延迟与抖动，低频使用关注流量有效期，而不是把所有候选压成一个看似精确的总分。</p></section>
+  <section><h2 id="sources">信息来源与使用方式</h2><table><thead><tr><th scope="col">类型</th><th scope="col">使用方式</th></tr></thead><tbody><tr><th scope="row">商家公开信息</th><td>套餐、帮助中心和公告，标明来源与核对日期。</td></tr><tr><th scope="row">第三方资料</th><td>标明转载或引用关系，不转换成本站实测。</td></tr><tr><th scope="row">原始测试</th><td>必须附设备、网络、日期、地点和方法，仅支持该条件下的结果。</td></tr><tr><th scope="row">用户反馈</th><td>作为调查线索，需核对范围和日期。</td></tr><tr><th scope="row">编辑观点</th><td>说明依据与适用场景，不与公开事实混写。</td></tr></tbody></table></section>
+  <section><h2 id="status">核验状态分别代表什么</h2><ul><li><strong>已核验：</strong>相应字段有当前可追溯证据，不延伸到其他字段。</li><li><strong>部分核验：</strong>仅部分关键资料得到确认，其余继续标明未知。</li><li><strong>尚未验证：</strong>没有足够证据，不推测或补写数字。</li><li><strong>信息过期：</strong>原证据已不适合代表当前情况，需要复核。</li></ul><p>公开节点数、所谓可用率与宣传线路均需追问统计方法。无法查到原始条件时，只能说明是谁作出的声称。</p></section>
+  <section><h2 id="testing">性能与可用性的证据要求</h2><p>速度需要记录下载、上传、延迟、抖动和丢包；稳定性需要覆盖多个日期、晚高峰、连接成功率与持续传输；流媒体和 AI 需要记录平台、账户地区、节点、设备和日期。</p><p>在这些证据不足时不显示总分。未知数据不会按零分处理，也不会用商家宣传补齐；一次成功连接不构成长期可用保证。</p></section>
+  <section><h2 id="updates">更新、纠错与联盟关系</h2><p>价格、套餐、域名、退款条件与客户端兼容性属于高频变化资料，应优先复核。提交纠错时请附页面地址、具体字段和可公开验证的来源，联系说明见<a href="/contact/">联系页面</a>。</p><p>部分外链可能产生佣金，并使用 sponsored 与 nofollow 标记。佣金不改变验证状态或风险结论，相关说明见<a href="/affiliate-disclosure/">联盟披露</a>。</p></section>
+</ArticleLayout>

@@ -1,0 +1,86 @@
+---
+import ArticleLayout from '@/layouts/ArticleLayout.astro';
+import { providers } from '@/data/providers';
+
+export function getStaticPaths() {
+  const pages = [
+    {
+      slug: 'cheap', title: '便宜机场推荐：20 元内月付候选与套餐成本核对',
+      description: '按已收录起步价格筛选 20 元内的机场推荐候选，区分月付起价、流量倍率、优惠条件和实际可用量，控制首次试用成本。',
+      sections: [
+        { slug: 'budget', title: '先定义预算，再比较可用流量', paragraphs: ['本页将已收录起价不超过 20 元的服务列为预算候选。价格来自第三方资料，不代表当前仍可购买；优惠码、最低账期与续费价格需要在商家页面重新核对。', '低起价未必对应低总成本。应把每月费用、客户端购买费用、流量追加费用和超出设备数量后的限制一起计算。若只偶尔使用，按量包也可以参与比较，但不要把不同有效期的费用直接并排。'] },
+        { slug: 'quota', title: '流量倍率与重置方式决定实际成本', paragraphs: ['套餐标注 100GB，不一定能传输 100GB 实际数据。若某节点按 2 倍率计费，传输 10GB 可能扣除 20GB 配额；是否统计上下行、哪些节点有额外倍率，也应检查。', '比较前记下流量额度、节点倍率、重置日、过期规则与是否结转。无法确认这些字段时，不计算“每 GB 最低价”，也不要仅因套餐数字较大就判断更划算。'] },
+        { slug: 'trial', title: '月付试用：把购买风险限制在可接受范围', paragraphs: ['先核对退款窗口、已用流量门槛、支付手续费与退款方式，再决定是否付款。支持退款是一项条款，不能直接证明服务质量。', '第一次测试可覆盖自己常用的两个时段和目标应用，记录是否断连、流量扣费是否符合说明。达到自己的使用标准后再评估续费；年付折扣应与剩余预付款风险一并考虑。'] },
+      ],
+      candidateTitle: '按已收录起价筛选的预算候选',
+      candidateNote: '以下只按 startingPrice 不超过 ¥20 筛选并按起价排序；费用为第三方资料，未核验当前套餐，不构成低价或质量保证。',
+      faq: [['20 元内机场推荐就是当前最低价吗？', '不是。这里是本站已收录资料的筛选范围，不覆盖所有商家，也没有实时抓取结算价格。应确认当前套餐、优惠条件与续费价。'], ['月付还是年付更适合第一次购买？', '第一次购买可优先考虑较短账期，以减少预付款。年付可能有折扣，但需要承担更长的服务变化和退款限制风险。'], ['流量多的便宜机场一定更划算吗？', '不一定。节点倍率、有效期、上下行统计和重置方式都会影响可用量，需结合真实使用量计算成本。']],
+    },
+    {
+      slug: 'fast', title: '高速机场推荐怎么选：吞吐、延迟与晚高峰测速方法',
+      description: '高速机场推荐先看可复现的测试条件：区分下载吞吐、延迟、抖动和丢包，用自己的运营商、设备与时段验证性能，避免把带宽宣传当结论。',
+      sections: [
+        { slug: 'metrics', title: '下载速度、延迟与抖动分别回答什么', paragraphs: ['下载吞吐表示单位时间传输的数据量，适合评估大文件和视频缓冲；延迟反映一次往返所需时间，关系到交互响应；抖动和丢包则会影响语音会议与持续连接。一个节点的下载快，不能推导出游戏或会议体验也好。', '测速数值还要区分 Mbps 与 MB/s：8Mbps 理论上约为 1MB/s，实际传输还存在协议开销。不要把套餐端口带宽、共享带宽与单个用户实际速率视为同一项指标。'] },
+        { slug: 'method', title: '用相同条件做一组可复查的测试', paragraphs: ['固定设备、客户端、运营商、测速目标与代理规则；先测不经过代理的本地基线，再逐个测试候选节点。每轮记录时间、节点地区、延迟、吞吐、断连与实际任务完成情况。', '在工作时段与自己的使用高峰分别重复，观察持续表现而非取单次最高值。测速本身会消耗套餐流量，流量紧张时可以缩短测试，辅以实际网页、会议或下载任务。'] },
+        { slug: 'bottleneck', title: '按链路寻找瓶颈，再决定是否换服务', paragraphs: ['先排除 Wi-Fi 干扰、设备性能、并发下载和本地带宽限制。随后比较不同入口或地区，判断问题来自某个节点、运营商路径，还是目标站点本身的速率限制。', '切换协议可能改变表现，但不能自动解决入口拥堵或服务器负载。IEPL、IPLC、BGP 和 Gbps 标签也不是当前速率证明；缺少测试时间、线路与样本条件的截图只能作为待验证线索。'] },
+      ],
+      candidateTitle: '从资料候选进入自己的测速记录',
+      candidateNote: '本站目前没有覆盖所有服务、同条件可复现的速度数据，因此本页不发布“最快”服务排名。先从首页榜单核对套餐与协议，再用上述方法验证适合自己的候选。',
+      faq: [['高速机场推荐可以只看测速截图吗？', '截图需要同时提供时间、运营商、地区、节点、客户端与测试目标才有比较意义。单张最高速截图不能代表日常或晚高峰表现。'], ['延迟越低，下载速度就越快吗？', '不是。延迟与吞吐衡量不同特征；低延迟连接也可能受到限速、丢包或目标服务器带宽限制。'], ['专线机场一定比中转机场快吗？', '不能仅凭线路名称判断。接入路径、容量分配、节点负载和目标地区都会影响实际表现，需要在相同条件下测试。']],
+    },
+    {
+      slug: 'v2ray', title: 'V2Ray 机场推荐：VMess、VLESS 与客户端订阅兼容性',
+      description: '筛选资料标注 V2Ray、VMess 或 VLESS 的机场推荐候选，理解软件与协议的区别，核对客户端核心、传输方式、TLS 和订阅格式。',
+      sections: [
+        { slug: 'terms', title: 'V2Ray 是软件项目，不能代替具体协议名', paragraphs: ['V2Ray 是代理软件项目，VMess 是相关生态使用的协议；VLESS 是另一种协议，具体支持范围还取决于客户端核心与版本。商家只写“支持 V2Ray”时，仍需要追问节点究竟使用什么协议和传输组合。', '协议名称不能单独决定速度、隐私或可用性。比较机场推荐时，应把协议兼容性作为能否连接的门槛，再评估套餐、目标应用与自己的网络体验。'] },
+        { slug: 'compatibility', title: '兼容性要核对协议、传输与安全层三个层次', paragraphs: ['即使客户端能识别 VLESS，也未必支持该节点所有传输或安全扩展。核对客户端的具体版本、维护状态与核心文档，逐项确认节点协议、传输方式、TLS 等设置。', '导入后节点为空，可能是订阅格式或解析不兼容；节点存在却无法连接，则需继续看日志、证书、时间和网络。不要把导入成功当作所有功能均可用的证明。'] },
+        { slug: 'subscription', title: '选择客户端专用订阅，保护订阅凭据', paragraphs: ['优先使用商家为该客户端提供的订阅格式，先导入一个配置并检查节点和规则，再测试连接。订阅转换会经过额外服务，使用前应确认转换服务是否由自己或可信主体控制。', '订阅 URL 通常携带访问凭据，不应公开粘贴到社区、截图或不明转换站。排查时隐藏 token；若已泄露，到商家后台重置链接并更新客户端。'] },
+      ],
+      candidateTitle: '资料标注 V2Ray / VMess / VLESS 的候选',
+      candidateNote: '按已收录协议字段匹配 V2Ray、VMess 或 VLESS。笼统的 V2Ray 标签不等于已确认支持每种协议或扩展，付款前请向商家核实具体配置。',
+      faq: [['V2Ray 机场和 VLESS 机场是一回事吗？', '不是完全相同的概念。V2Ray 是软件项目名称，VLESS 是协议名。商家使用的泛称需要进一步核对到具体节点协议与客户端核心。'], ['所有 Clash 客户端都支持 VLESS 吗？', '不能一概而论。不同客户端、核心与版本支持范围不同，还需确认传输层和安全扩展。应查阅当前维护版本的文档。'], ['为什么订阅导入后没有节点？', '先核对订阅是否过期、是否选对客户端格式，再查看解析错误和版本兼容性。分享排查信息时隐藏订阅 URL 中的凭据。']],
+    },
+    {
+      slug: 'trojan', title: 'Trojan 机场推荐：协议筛选、TLS 检查与连接排查',
+      description: '按已收录协议字段查找 Trojan 机场推荐候选，了解 TLS、证书验证和客户端配置的关系，分清协议兼容与实际性能。',
+      sections: [
+        { slug: 'protocol', title: 'Trojan 的 TLS 特征与选择边界', paragraphs: ['Trojan 将代理通信放在 TLS 连接中，但协议名不能证明匿名性，也不能保证不会被识别或阻断。服务端配置、客户端实现和运营方的数据处理方式仍然重要。', '选购时确认套餐是否实际提供 Trojan 节点，是否有对应客户端的订阅，以及所需地区是否包含在套餐中。支持多协议不代表同一地区或同一套餐都能任意切换。'] },
+        { slug: 'tls', title: '证书、域名和系统时间要一致', paragraphs: ['TLS 连接需要正确的证书校验与服务器名称设置。证书错误时，先核对系统时间、客户端版本、节点配置和商家公告，避免通过关闭证书验证掩盖真正的问题。', '不明来源的配置、根证书或客户端会引入额外信任。只使用可信发布渠道；若商家要求安装额外证书，应理解其权限和用途后再决定。'] },
+        { slug: 'diagnosis', title: '从错误类型判断下一步操作', paragraphs: ['连接超时可先检查本地网络与入口是否可达，再尝试同一服务的其他节点。TLS 握手错误应重点检查证书、时间与域名；认证失败则核对订阅是否更新、账户是否有效。', '排查过程中一次只改一个设置，记录结果。不同节点可能使用不同协议或端口，不要把其他节点的参数直接复制过来；无法确认时向商家提供已脱敏的错误日志。'] },
+      ],
+      candidateTitle: '资料标注 Trojan 的候选服务',
+      candidateNote: '仅按已收录协议明确包含 Trojan 的字段筛选，不推断速度、隐私政策或抗识别能力。当前节点与套餐兼容性仍需在商家页面确认。',
+      faq: [['Trojan 一定比 Shadowsocks 快吗？', '没有通用结论。性能受网络路径、实现、硬件、负载与参数影响，应在同一网络和目标下测试。'], ['Trojan 的证书错误可以直接忽略吗？', '不建议。先检查时间、域名、客户端版本和配置来源，确认商家是否更换证书或节点；关闭验证会削弱连接身份校验。'], ['写着 Trojan 就能在所有 iOS 客户端使用吗？', '不能。需要同时核对应用版本、具体传输方式与订阅格式，使用商家为该客户端提供的配置。']],
+    },
+    {
+      slug: 'ios', title: 'iOS 机场推荐：iPhone 客户端、订阅与移动网络检查',
+      description: '按平台资料筛选 iOS 机场推荐候选，核对 Shadowrocket、Surge 等客户端的协议支持、App Store 可用性与订阅配置，测试 Wi-Fi 和蜂窝网络切换。',
+      sections: [
+        { slug: 'app', title: '先选可信客户端，再核对节点兼容性', paragraphs: ['iPhone 和 iPad 通常需要兼容的客户端导入机场订阅。Shadowrocket、Surge、Quantumult X 与 Loon 的功能、协议和授权方式不同，购买前查看各自当前官方文档与 App Store 页面。', '应用是否在你的账户地区上架、当前售价及设备要求可能变化，本页不承诺固定价格或特定地区一定可购买。不要使用陌生人提供的共享 Apple 账户，也不要把商家订阅与客户端授权费用混在一起比较。'] },
+        { slug: 'import', title: '订阅导入后，检查规则与系统授权', paragraphs: ['在商家后台选择匹配该应用的订阅格式；导入后检查节点数量、规则来源与默认策略，再允许客户端创建系统所需的网络配置。系统界面的 VPN 标记不表示所有应用流量都已按预期分流。', '先访问自己常用的目标站点，并核对 DNS、规则模式和直连例外。发生连接问题时，可先暂停其他 VPN 或网络扩展，避免多个配置同时接管流量。'] },
+        { slug: 'mobile', title: '在 Wi-Fi、蜂窝网络与锁屏后分别验证', paragraphs: ['同一订阅在家庭 Wi-Fi 可用，不代表切换蜂窝网络后体验相同。分别检查两种网络下的连接、应用响应和节点切换，记录运营商、时间与节点地区。', '锁屏恢复、切换网络或更换节点后若中断，先看客户端状态与日志，再核对后台策略和商家连接数量限制。持续大流量或自动测速还会增加电量与套餐消耗，应按需启用。'] },
+      ],
+      candidateTitle: '平台资料明确包含 iOS 的候选',
+      candidateNote: '按已收录平台明确包含 iOS 的字段筛选；“移动端友好”这类泛称不自动算作 iOS 支持。收录平台资料不能代替具体应用和节点的兼容性验证。',
+      faq: [['iOS 机场套餐包含 Shadowrocket 费用吗？', '通常应把服务订阅与客户端授权分开核对。是否包含授权以商家和应用官方条款为准，不要默认购买套餐后就能免费使用付费应用。'], ['系统显示 VPN 图标，是否说明全部流量都走机场？', '不一定。实际流量路径取决于应用的规则、DNS 和工作模式，应结合配置与目标访问结果验证。'], ['iPhone 在 Wi-Fi 可用，蜂窝网络不可用怎么办？', '先确认蜂窝数据权限和本地网络，再比较其他节点，查看客户端日志。不同运营商路径与网络限制会影响表现，不能仅凭 Wi-Fi 的测试下结论。']],
+    },
+  ];
+  return pages.map(page => ({ params: { category: page.slug }, props: { page } }));
+}
+
+const { page } = Astro.props;
+const price = (value?: string) => Number.parseFloat((value ?? '').replace(/[^\d.]/g, ''));
+const candidates = page.slug === 'cheap' ? providers.filter(provider => Number.isFinite(price(provider.startingPrice)) && price(provider.startingPrice) <= 20).sort((a, b) => price(a.startingPrice) - price(b.startingPrice))
+  : page.slug === 'v2ray' ? providers.filter(provider => provider.protocols?.some(protocol => /V2Ray|VMess|VLESS/i.test(protocol)))
+  : page.slug === 'trojan' ? providers.filter(provider => provider.protocols?.includes('Trojan'))
+  : page.slug === 'ios' ? providers.filter(provider => provider.platforms?.includes('iOS')) : [];
+const headings = [...page.sections.map(section => ({ depth: 2, slug: section.slug, text: section.title })), { depth: 2, slug: 'candidates', text: page.candidateTitle }];
+const faq = page.faq as Array<[string, string]>;
+---
+<ArticleLayout title={page.title} description={page.description} {headings} {faq} breadcrumbs={[{ name: '首页', url: '/' }, { name: '机场推荐分类', url: '/jichang-tuijian/' }, { name: page.title.split('：')[0], url: `/jichang-tuijian/${page.slug}/` }]}>
+  {page.sections.map(section => <section aria-labelledby={section.slug}><h2 id={section.slug}>{section.title}</h2>{section.paragraphs.map(paragraph => <p>{paragraph}</p>)}</section>)}
+  <h2 id="candidates">{page.candidateTitle}</h2>
+  <p>{page.candidateNote}</p>
+  {candidates.length > 0 ? <table><thead><tr><th>服务资料</th><th>已收录起价</th><th>已收录协议</th></tr></thead><tbody>{candidates.map(provider => <tr><td><a href={`/reviews/${provider.slug}/`}>{provider.name}</a></td><td>{provider.startingPrice ?? '待核验'} {provider.billingCycle ?? ''}</td><td>{provider.protocols?.join(' / ') ?? '待核验'}</td></tr>)}</tbody></table> : <p>前往<a href="/#ranking">首页机场推荐榜单</a>查找资料候选，或通过<a href="/compare/">对比工具</a>核对套餐与协议。本页不根据名称或宣传语推断服务速度。</p>}
+  <p>继续阅读<a href="/topics/">机场推荐长尾专题</a>，或返回<a href="/jichang-tuijian/">分类目录</a>切换预算、设备与协议视角。</p>
+</ArticleLayout>

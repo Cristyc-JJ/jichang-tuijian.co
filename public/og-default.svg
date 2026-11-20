@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#edf3f1"/>
+  <circle cx="1050" cy="90" r="220" fill="#d5e6e1"/>
+  <path d="M80 470 C260 170 430 520 610 250 S900 120 1120 350" fill="none" stroke="#69a097" stroke-width="5" stroke-dasharray="16 20"/>
+  <circle cx="80" cy="470" r="14" fill="#195c52"/><circle cx="610" cy="250" r="14" fill="#195c52"/><circle cx="1120" cy="350" r="14" fill="#ec6a32"/>
+  <text x="80" y="185" font-family="Arial, Microsoft YaHei, sans-serif" font-size="88" font-weight="800" fill="#17211f">机场推荐</text>
+  <text x="80" y="275" font-family="Arial, Microsoft YaHei, sans-serif" font-size="42" font-weight="700" fill="#195c52">机场 · VPN · 加速器评测与教程</text>
+  <text x="80" y="560" font-family="Arial, Microsoft YaHei, sans-serif" font-size="28" fill="#526763">jichang-tuijian.co</text>
+</svg>

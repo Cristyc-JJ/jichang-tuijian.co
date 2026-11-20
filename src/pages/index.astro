@@ -1,0 +1,135 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProviderList from '@/components/ProviderList.astro';
+import CardSwap from '@/components/CardSwap.astro';
+import { providers } from '@/data/providers';
+import { guides } from '@/data/guides';
+const guideEntries = Object.entries(guides);
+const startCards = providers.slice(0, 3).map((provider) => ({
+  label: `榜单第 ${provider.rank} 名`,
+  title: provider.name,
+  description: provider.summary,
+  href: provider.affiliateUrl,
+  action: '访问机场官网',
+  image: provider.logoUrl,
+  status: provider.status,
+  external: true,
+}));
+const topics = [
+  ['/guides/jichang-vs-vpn/', '机场与 VPN 区别', '先理解服务形态、客户端和信任模型。'],
+  ['/guides/clash-getting-started/', 'Clash 新手入门', '从订阅导入到基础连接的完整步骤。'],
+  ['/guides/connection-troubleshooting/', '连接失败排查', '按客户端、订阅、节点和网络逐层定位。'],
+  ['/guides/streaming-and-ai/', '流媒体与 AI', '了解地区、账号、节点与持续可用性。'],
+  ['/guides/speed-and-latency/', '速度与延迟', '读懂带宽、延迟、抖动和丢包。'],
+  ['/guides/refund-and-risk/', '退款与跑路风险', '识别长期套餐、退款和运营中断风险。']
+];
+
+// FAQ 结构化数据
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: '什么是机场推荐？',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: '机场推荐是指对提供代理服务的机场加速器进行评测和推荐。我们对比15款机场的价格、协议（V2Ray、Trojan、Shadowsocks等）、线路类型（IEPL、IPLC专线）和平台支持，帮助用户选择稳定、便宜、高速的机场服务。'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: '如何选择稳定的机场？',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: '优先检查常用网络下的连接成功率、延迟波动、丢包和故障恢复。IEPL/IPLC 只是线路资料，不能自动证明稳定。建议短周期购买并在多个晚高峰验证。'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: '便宜机场推荐有哪些？',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: '可以在机场对比页按公开起价筛选，再核对有效流量、节点倍率、客户端费用和计费周期。历史起价不等于当前结算价格，首次购买宜用短周期验证。'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: '机场和VPN有什么区别？',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: '机场通常提供节点订阅，需要兼容的代理客户端；传统 VPN 通常由服务商提供统一应用与隧道连接。速度和隐私取决于具体线路、协议、客户端与运营方，不能按产品类别直接判定。'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: '机场推荐排行榜如何排序？',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: '我们的机场推荐排行榜综合考虑：价格性价比、线路类型（IEPL/IPLC）、支持协议、平台兼容性、节点数量、第三方口碑等因素。排序基于编辑判断，不等于速度实测排名。所有数据来源均标注清楚。'
+      }
+    }
+  ]
+};
+
+// 首页面包屑
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '机场推荐排行榜', url: '/#ranking' }
+];
+---
+<BaseLayout
+  title="2026机场推荐｜机场推荐排行榜：稳定机场、便宜机场、高速机场怎么选（11月更新）"
+  description="2026年11月最新机场推荐排行榜，精选15款稳定机场加速器推荐，对比机场价格、协议、IEPL/IPLC专线和平台支持。提供机场推荐指南、Clash教程与机场连接排查，帮助选择适合的稳定便宜机场。"
+  structuredData={faqSchema}
+  breadcrumbs={breadcrumbs}
+>
+  <section class="nimbus-cover">
+    <img
+      class="nimbus-cover-photo"
+      src="https://i.ibb.co/20wKPN2S/ab39b4e139670150d290ce25ca3f21f6.jpg"
+      alt="2026机场推荐排行榜 - 稳定机场、便宜机场、高速机场加速器推荐"
+      width="1920"
+      height="1080"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <div class="nimbus-cover-bg" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="nimbus-cover-inner">
+      <div class="nimbus-cover-copy">
+        <p data-hero-reveal><span></span>2026 年 11 月更新</p>
+        <h1 data-hero-reveal><span>2026 机场推荐排行榜：</span><span>稳定机场、便宜机场、高速机场怎么选</span></h1>
+        <div class="nimbus-cover-answer" data-hero-reveal>2026年11月更新的机场推荐排行榜，精选15款机场加速器推荐。对比稳定机场的价格、IEPL/IPLC专线、V2Ray/Trojan协议与平台支持，帮助判断便宜机场和高速机场应如何选择。</div>
+        <div class="rank-hero-actions" data-hero-reveal><a class="rank-primary" href="#ranking">开始查看榜单</a><a href="/guides/jichang-vs-vpn/">第一次使用</a></div>
+        <dl class="nimbus-stats" data-hero-reveal><div><dt>{providers.length}</dt><dd>款服务</dd></div><div><dt>{guideEntries.length}</dt><dd>篇教程</dd></div><div><dt>0</dt><dd>条虚构实测</dd></div></dl>
+      </div>
+    </div>
+  </section>
+  <section class="start-section swap-section">
+    <div class="swap-section-copy" data-reveal>
+      <p>机场推荐 · 重点候选</p>
+      <h2>2026 稳定机场推荐前三名</h2>
+      <div class="swap-section-lead">
+        <p>EdgeNova、光年梯与极连云是当前机场推荐榜单中的三款重点稳定机场推荐候选。右侧集中展示这些机场推荐的公开起价、支持协议、适用平台与 IEPL/IPLC 专线信息，便于先筛选，再进入完整机场推荐排行榜逐项比较。</p>
+        <p>机场推荐顺序属于编辑整理，不等于速度实测排名。价格和服务参数来自第三方公开资料，购买前仍应在商家页面确认当前套餐。建议优先选择月付等短周期试用，验证稳定性后再考虑长期套餐。</p>
+      </div>
+      <dl class="swap-section-facts">
+        <div><dt>3 款</dt><dd>重点机场推荐</dd></div>
+        <div><dt>15 款</dt><dd>完整机场收录</dd></div>
+        <div><dt>2026-11-03</dt><dd>资料核对</dd></div>
+      </dl>
+      <div class="swap-section-actions"><a class="rank-primary" href="#ranking">查看完整机场推荐榜单</a><a href="/methodology/">了解机场推荐排序说明</a></div>
+    </div>
+    <CardSwap items={startCards} delay={4000} cardDistance={52} verticalDistance={38} depth={80} skewAmount={4} visibleCards={3} cardRadius={18} speed={0.7} dim={0.5} autoplay pauseOnHover draggable />
+  </section>
+  <section class="rank-section" id="ranking">
+    <header class="rank-section-head">
+      <div><p>2026 年 11 月更新</p><h2>2026 机场推荐排行榜 - 稳定机场加速器推荐</h2><span class="rank-section-summary">完整收录 15 款稳定机场加速器推荐，集中比较机场公开价格、V2Ray/Trojan/Shadowsocks 支持协议、IEPL/IPLC 专线类型和适用平台。帮助查找稳定机场推荐、便宜机场推荐、高速机场推荐的候选服务。榜单不把第三方宣传数据当作本站实测。</span></div>
+    </header>
+    <ProviderList providers={providers} /><p class="no-results" data-no-results hidden>没有找到对应机场服务。</p>
+  </section>
+  <section class="choice-section" id="choose"><header data-reveal><p>机场推荐选择逻辑</p><h2>选择稳定机场不只看价格，先看使用条件</h2></header><div class="choice-grid"><article data-reveal><strong>新手机场推荐</strong><h3>先确认客户端支持</h3><p>检查 Windows、macOS、Android 或 iOS 是否有可理解的机场教程，再购买短周期套餐测试。</p><a href="/guides/clash-getting-started/">查看 Clash 机场入门</a></article><article data-reveal><strong>流媒体机场推荐</strong><h3>按日期验证解锁可用性</h3><p>流媒体解锁状态会变化。一次成功不能证明长期可用，也不能代表所有机场节点。</p><a href="/guides/streaming-and-ai/">查看机场解锁验证方法</a></article><article data-reveal><strong>游戏机场推荐</strong><h3>关注延迟和丢包率</h3><p>带宽数字不能替代延迟、抖动、路由和晚高峰稳定性测试。选择低延迟 IEPL 专线机场。</p><a href="/guides/speed-and-latency/">理解机场速度指标</a></article><article data-reveal><strong>办公机场推荐</strong><h3>评估中断风险</h3><p>普通机场不等于企业专线。关键业务需要备用连接和合规评估。</p><a href="/guides/cross-border-work/">阅读机场办公指南</a></article></div></section>
+  <section class="rank-section topic-section" id="topics"><header class="rank-section-head"><div><p>机场推荐教程中心</p><h2>从机场选购前判断，到机场连接失败排查</h2></div><a href="/guides/">浏览全部机场教程</a></header><div class="topic-list">{topics.map(([href, title, description]) => <a href={href} data-reveal><div><h3>{title}</h3><p>{description}</p></div><b>阅读</b></a>)}</div></section>
+  <section class="trust-section"><div data-reveal><p>机场推荐编辑原则</p><h2>商家信息、编辑判断与机场实测结果分开写</h2></div><div class="trust-points"><p data-reveal><strong>尚未验证标注</strong>缺少可靠证据的机场价格、节点、速度、退款或解锁信息，不推测、不补写。</p><p data-reveal><strong>联盟关系透明</strong>机场推荐的联盟关系在页面和按钮附近说明，外链使用 sponsored 与 nofollow 属性。</p><p data-reveal><strong>风险明确说明</strong>不承诺机场绝对安全、永久稳定、100% 匿名或永不跑路。</p></div></section>
+  <section class="rank-section homepage-faq" aria-labelledby="home-faq"><h2 id="home-faq">机场推荐常见问题</h2><div class="reading-faq">{faqSchema.mainEntity.map(item => <details><summary>{item.name}</summary><p>{item.acceptedAnswer.text}</p></details>)}</div><p><a href="/topics/">按预算、设备与用途查找 30 个机场推荐专题</a></p></section>
+</BaseLayout>

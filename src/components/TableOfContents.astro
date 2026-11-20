@@ -1,0 +1,38 @@
+---
+interface Props { headings?: Array<{ depth: number; slug: string; text: string }>; }
+const tocHeadings = (Astro.props.headings ?? []).filter(h => h.depth === 2 || h.depth === 3);
+---
+{tocHeadings.length > 0 && <aside class="article-toc-sidebar" data-toc-sidebar aria-label="文章目录">
+  <details class="toc-disclosure" open>
+    <summary class="article-toc-title">本文目录 <span aria-hidden="true">⌄</span></summary>
+    <nav class="article-toc-nav" aria-label="文章章节">
+      {tocHeadings.map(heading => <a href={`#${heading.slug}`} class="article-toc-link" data-level={heading.depth} data-toc-link>{heading.text}</a>)}
+    </nav>
+  </details>
+  <a class="toc-back" href="/#ranking">返回机场推荐榜单</a>
+</aside>}
+<script>
+  document.querySelectorAll<HTMLElement>('[data-toc-sidebar]').forEach(sidebar => {
+    const disclosure = sidebar.querySelector<HTMLDetailsElement>('details');
+    const links = Array.from(sidebar.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
+    const headings = links.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1)))).filter((node): node is HTMLElement => Boolean(node));
+    const compact = matchMedia('(max-width: 1024px)');
+    const syncDisclosure = () => { if (disclosure) disclosure.open = !compact.matches; };
+    syncDisclosure();
+    compact.addEventListener('change', syncDisclosure);
+    let scheduled = false;
+    const update = () => {
+      let active = headings[0];
+      for (const heading of headings) { if (heading.getBoundingClientRect().top <= 150) active = heading; }
+      links.forEach(link => {
+        const current = link.hash.slice(1) === active?.id;
+        link.classList.toggle('active', current);
+        if (current) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');
+      });
+      scheduled = false;
+    };
+    addEventListener('scroll', () => { if (!scheduled) { scheduled = true; requestAnimationFrame(update); } }, { passive: true });
+    links.forEach(link => link.addEventListener('click', () => { if (compact.matches && disclosure) disclosure.open = false; }));
+    update();
+  });
+</script>
