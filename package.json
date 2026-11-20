@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build",
+    "postbuild": "node scripts/generate-sitemaps.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "audit:site": "node scripts/audit-built-site.mjs",
