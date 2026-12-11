@@ -39,7 +39,7 @@ const { port } = server.address();
 const baseUrl = `http://127.0.0.1:${port}`;
 
 const widths = [320, 360, 375, 390, 414, 430, 768, 1024, 1280, 1440];
-const routes = ['/', '/jichang/', '/compare/', '/reviews/edgenova/', '/reviews/yunjiexian/', '/reviews/shunyun/', '/guides/2026-2027-airport-guide/'];
+const routes = ['/', '/jichang/', '/compare/', '/ai-tools/', '/ai-tools/chatgpt/', '/reviews/edgenova/', '/reviews/yunjiexian/', '/reviews/shunyun/', '/guides/2026-2027-airport-guide/'];
 
 const browser = await chromium.launch({ headless: true });
 const report = { baseUrl, widths, routes, issues: [], checks: [] };

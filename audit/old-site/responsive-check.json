@@ -1,5 +1,5 @@
 {
-  "baseUrl": "http://127.0.0.1:49278",
+  "baseUrl": "http://127.0.0.1:60423",
   "widths": [
     320,
     360,
@@ -16,6 +16,8 @@
     "/",
     "/jichang/",
     "/compare/",
+    "/ai-tools/",
+    "/ai-tools/chatgpt/",
     "/reviews/edgenova/",
     "/reviews/yunjiexian/",
     "/reviews/shunyun/",
@@ -52,6 +54,24 @@
     },
     {
       "width": 320,
+      "route": "/ai-tools/",
+      "overflow": 0,
+      "scrollW": 320,
+      "innerW": 320,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 320,
+      "route": "/ai-tools/chatgpt/",
+      "overflow": 0,
+      "scrollW": 320,
+      "innerW": 320,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 320,
       "route": "/reviews/edgenova/",
       "overflow": 0,
       "scrollW": 320,
@@ -115,6 +135,24 @@
     },
     {
       "width": 360,
+      "route": "/ai-tools/",
+      "overflow": 0,
+      "scrollW": 360,
+      "innerW": 360,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 360,
+      "route": "/ai-tools/chatgpt/",
+      "overflow": 0,
+      "scrollW": 360,
+      "innerW": 360,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 360,
       "route": "/reviews/edgenova/",
       "overflow": 0,
       "scrollW": 360,
@@ -170,6 +208,24 @@
     {
       "width": 375,
       "route": "/compare/",
+      "overflow": 0,
+      "scrollW": 375,
+      "innerW": 375,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 375,
+      "route": "/ai-tools/",
+      "overflow": 0,
+      "scrollW": 375,
+      "innerW": 375,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 375,
+      "route": "/ai-tools/chatgpt/",
       "overflow": 0,
       "scrollW": 375,
       "innerW": 375,
@@ -233,6 +289,24 @@
     {
       "width": 390,
       "route": "/compare/",
+      "overflow": 0,
+      "scrollW": 390,
+      "innerW": 390,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 390,
+      "route": "/ai-tools/",
+      "overflow": 0,
+      "scrollW": 390,
+      "innerW": 390,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 390,
+      "route": "/ai-tools/chatgpt/",
       "overflow": 0,
       "scrollW": 390,
       "innerW": 390,
@@ -296,6 +370,24 @@
     {
       "width": 414,
       "route": "/compare/",
+      "overflow": 0,
+      "scrollW": 414,
+      "innerW": 414,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 414,
+      "route": "/ai-tools/",
+      "overflow": 0,
+      "scrollW": 414,
+      "innerW": 414,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 414,
+      "route": "/ai-tools/chatgpt/",
       "overflow": 0,
       "scrollW": 414,
       "innerW": 414,
@@ -359,6 +451,24 @@
     {
       "width": 430,
       "route": "/compare/",
+      "overflow": 0,
+      "scrollW": 430,
+      "innerW": 430,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 430,
+      "route": "/ai-tools/",
+      "overflow": 0,
+      "scrollW": 430,
+      "innerW": 430,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 430,
+      "route": "/ai-tools/chatgpt/",
       "overflow": 0,
       "scrollW": 430,
       "innerW": 430,
@@ -422,6 +532,24 @@
     {
       "width": 768,
       "route": "/compare/",
+      "overflow": 0,
+      "scrollW": 768,
+      "innerW": 768,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 768,
+      "route": "/ai-tools/",
+      "overflow": 0,
+      "scrollW": 768,
+      "innerW": 768,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 768,
+      "route": "/ai-tools/chatgpt/",
       "overflow": 0,
       "scrollW": 768,
       "innerW": 768,
@@ -485,6 +613,24 @@
     {
       "width": 1024,
       "route": "/compare/",
+      "overflow": 0,
+      "scrollW": 1024,
+      "innerW": 1024,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 1024,
+      "route": "/ai-tools/",
+      "overflow": 0,
+      "scrollW": 1024,
+      "innerW": 1024,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 1024,
+      "route": "/ai-tools/chatgpt/",
       "overflow": 0,
       "scrollW": 1024,
       "innerW": 1024,
@@ -548,6 +694,24 @@
     {
       "width": 1280,
       "route": "/compare/",
+      "overflow": 0,
+      "scrollW": 1280,
+      "innerW": 1280,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 1280,
+      "route": "/ai-tools/",
+      "overflow": 0,
+      "scrollW": 1280,
+      "innerW": 1280,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 1280,
+      "route": "/ai-tools/chatgpt/",
       "overflow": 0,
       "scrollW": 1280,
       "innerW": 1280,
@@ -611,6 +775,24 @@
     {
       "width": 1440,
       "route": "/compare/",
+      "overflow": 0,
+      "scrollW": 1440,
+      "innerW": 1440,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 1440,
+      "route": "/ai-tools/",
+      "overflow": 0,
+      "scrollW": 1440,
+      "innerW": 1440,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 1440,
+      "route": "/ai-tools/chatgpt/",
       "overflow": 0,
       "scrollW": 1440,
       "innerW": 1440,

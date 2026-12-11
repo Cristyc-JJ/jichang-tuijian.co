@@ -1,0 +1,99 @@
+---
+import ArticleLayout from '@/layouts/ArticleLayout.astro';
+import { AI_TOOLS, type AiToolEntity } from '@/data/ai-tools';
+import { featuredProvider } from '@/data/providers';
+
+export function getStaticPaths() {
+  return AI_TOOLS.map((tool) => ({ params: { slug: tool.slug }, props: { tool } }));
+}
+
+const { tool } = Astro.props as { tool: AiToolEntity };
+const related = AI_TOOLS.filter((item) => tool.relatedTools.includes(item.slug));
+
+const headings = [
+  { depth: 2, slug: 'overview', text: `${tool.name} 产品概况与支持平台` },
+  { depth: 2, slug: 'network', text: '代理连接与地区敏感度分析' },
+  { depth: 2, slug: 'checklist', text: '机场选择与使用核对建议' },
+];
+
+const faq: Array<[string, string]> = [
+  [`使用 ${tool.name} 需要什么样的机场节点？`, `${tool.name} 地区敏感度为「${tool.networkProfile.regionSensitivity}」，协议与连接重点为「${tool.networkProfile.protocolFocus}」。${tool.networkProfile.note}`],
+  [`使用 ${tool.name} 时可以频繁切换节点国家吗？`, tool.networkProfile.longConnection ? '不建议在会话进行中频繁切换地区。保持单一稳定出口有助于减少长连接中断和账号风控验证。' : '建议保持与账户地区一致的常用节点，避免短时间内跨多国切换。'],
+  [`${tool.name} 出现连接超时如何排查？`, '先检查订阅是否过期、客户端规则模式是否覆盖目标域名（或开启 TUN 模式），并避免在同一设备同时开启其他 VPN。'],
+];
+---
+<ArticleLayout
+  title={`${tool.name} 网络与机场配置指南：地区要求、长连接与稳定节点`}
+  description={`${tool.name}（${tool.developer}）产品档案与代理网络连接说明，涵盖${tool.networkProfile.protocolFocus}特征、地区敏感度（${tool.networkProfile.regionSensitivity}）与客户端排查建议。`}
+  headings={headings}
+  faq={faq}
+  updatedAt={tool.verifiedAt}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: 'AI 工具图鉴', url: '/ai-tools/' },
+    { name: tool.name, url: `/ai-tools/${tool.slug}/` },
+  ]}
+>
+  <div slot="summary" class="ai-detail-summary">
+    <img src={tool.logo} alt={`${tool.name} Logo`} width="56" height="56" />
+    <div>
+      <strong>{tool.name}（{tool.developer}）</strong>
+      <p>{tool.categoryLabel} · 地区敏感度：{tool.networkProfile.regionSensitivity} · {tool.networkProfile.longConnection ? '需要稳定长连接' : '常规请求连接'}</p>
+    </div>
+    <a href={tool.officialWebsite} target="_blank" rel="nofollow noopener">访问官方网站</a>
+  </div>
+
+  <section aria-labelledby="overview">
+    <h2 id="overview">{headings[0].text}</h2>
+    <p>{tool.description}</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">档案字段</th><th scope="col">详细信息</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">产品名称</th><td>{tool.name}{tool.aliases.length ? `（别名：${tool.aliases.join(' / ')}）` : ''}</td></tr>
+          <tr><th scope="row">开发商</th><td>{tool.developer}</td></tr>
+          <tr><th scope="row">主要用途</th><td>{tool.primaryUse}</td></tr>
+          <tr><th scope="row">支持平台</th><td>{tool.platforms.join('、')}</td></tr>
+          <tr><th scope="row">核心特性</th><td>{tool.features.join('；')}</td></tr>
+          <tr><th scope="row">Logo 来源</th><td>{tool.logoSource}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="network">
+    <h2 id="network">{headings[1].text}</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">网络指标</th><th scope="col">要求与说明</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">地区敏感度</th><td>{tool.networkProfile.regionSensitivity}</td></tr>
+          <tr><th scope="row">长连接需求</th><td>{tool.networkProfile.longConnection ? '是（建议低丢包、低抖动专线）' : '否（常规连接即可）'}</td></tr>
+          <tr><th scope="row">协议与传输重点</th><td>{tool.networkProfile.protocolFocus}</td></tr>
+          <tr><th scope="row">节点与风控备注</th><td>{tool.networkProfile.note}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="checklist">
+    <h2 id="checklist">{headings[2].text}</h2>
+    <p>为 {tool.name} 选择机场时，建议先通过<a href="/compare/">机场对比表</a>核对美、日、新、台等常见可用节点与倍率规则，再使用月付套餐在自己的本地网络下测试完整任务。</p>
+    <p>围绕 {tool.name}（{tool.categoryLabel}）的「{tool.networkProfile.protocolFocus}」需求，当前可参考本站主推品牌 <a href={`/reviews/${featuredProvider.slug}/`}>{featuredProvider.name}</a>（访问主流海外 AI 工具建议避开香港节点）；桌面端可参考 <a href="/guides/clash-verge-rev-guide/">Clash Verge Rev 教程</a>，订阅异常可查看 <a href="/guides/subscription-expired-fix/">订阅失效排查</a>。</p>
+    {related.length > 0 && (
+      <p><strong>同类或相关 AI 工具：</strong>{related.map((item, idx) => <>{idx > 0 && ' · '}<a href={`/ai-tools/${item.slug}/`}>{item.name}</a></>)}</p>
+    )}
+  </section>
+</ArticleLayout>
+
+<style>
+  .ai-detail-summary { display: flex; align-items: center; gap: 1rem; padding: 1.15rem; background: var(--surface-soft, #f1f5f9); border-radius: 12px; }
+  .ai-detail-summary img { flex: 0 0 56px; object-fit: contain; background: #fff; border-radius: 10px; padding: 6px; }
+  .ai-detail-summary strong { font-size: 1.1rem; }
+  .ai-detail-summary p { margin: 0.25rem 0 0; font-size: 0.88rem; }
+  .ai-detail-summary a { margin-left: auto; white-space: nowrap; font-weight: 700; padding: 0.55rem 0.95rem; border-radius: 8px; background: var(--rank-blue, #1766cc); color: #fff; text-decoration: none; }
+  @media (max-width: 600px) {
+    .ai-detail-summary { flex-wrap: wrap; }
+    .ai-detail-summary a { margin-left: 0; }
+  }
+</style>
