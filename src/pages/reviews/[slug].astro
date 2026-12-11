@@ -1,10 +1,13 @@
 ---
 import ArticleLayout from '@/layouts/ArticleLayout.astro';
-import { providers, updatedAt, type Provider } from '@/data/providers';
+import { allProviders, updatedAt, type Provider } from '@/data/providers';
 import { profileBySlug, type ReviewProfile } from '@/data/reviewProfiles';
 
 export function getStaticPaths() {
-  return providers.map((provider) => ({ params: { slug: provider.slug }, props: { provider, profile: profileBySlug[provider.slug] } }));
+  return allProviders.map((provider) => ({
+    params: { slug: provider.slug },
+    props: { provider, profile: profileBySlug[provider.slug] },
+  }));
 }
 
 interface ReviewDetail {
@@ -17,109 +20,109 @@ interface ReviewDetail {
 
 const details: Record<string, ReviewDetail> = {
   edgenova: {
-    title: 'EdgeNova机场评测：专线与多端怎么选',
-    focusTitle: 'IPLC与多端支持要一起看',
-    focus: '电脑与手机同时使用时，维护体验比节点总数更直接：两台设备能否使用同一份订阅、规则是否一致、切换后是否要重新导入，都会影响每天的操作成本。公开资料中的 IPLC 应作为路由核对线索，而不是预先认定的性能优势。',
-    checks: ['选固定节点分别记录白天和晚高峰的成功连接次数，分开统计超时与主动断开。', '四个平台各完成一次从安装到打开目标网站的流程，记录客户端名称、版本和订阅格式。', '保留原始时间与节点标签；如果每天都要手动换节点，应把维护频率写进判断。'],
-    faq: [['EdgeNova的IPLC描述能证明晚高峰稳定吗？', '不能。目前是第三方页面的线路描述，仍需核对入口、实际路由与多个晚高峰的连接记录。'], ['EdgeNova适合电脑和手机一起使用吗？', '公开平台资料包含 Windows、macOS、iOS 与 Android，但设备数量限制和每端的订阅导入方式仍需在商家当前文档中确认。'], ['为什么EdgeNova排在前面仍要验证？', '榜单顺序是编辑候选顺序，不是测试冠军。本站没有可复现的速度记录，目前只能把它作为优先核对的候选。']],
+    title: '边缘节点 EdgeNova 深度评测：IPLC 专线、套餐梯度与多端使用核对',
+    focusTitle: 'IPLC 专线与多计费周期的实付核对',
+    focus: '边缘节点 EdgeNova 同时提供 ¥15 体验月付、¥22 标准月付、¥98 限时年付以及 100GB/450GB 永久不限时流量包。电脑与手机同时使用时，需关注两台设备能否共用同一份订阅、1x 倍率是否覆盖所有地区节点，以及 AI 工具访问为何需避开香港节点。',
+    checks: ['选固定节点分别记录白天和晚高峰的成功连接次数，分开统计超时与主动断开。', '在 Windows、macOS、iOS 与 Android 各完成一次从安装到打开目标网站的流程，记录客户端名称、版本和订阅格式。', '对比限时年付（档案 ¥98 vs 参考站 ¥89）与不限时流量包（100GB ¥100 / 450GB ¥399 / 参考 200GB ¥168）的官网实时结账价。'],
+    faq: [['边缘节点 EdgeNova 的 IPLC 描述能证明晚高峰稳定吗？', '不能。IPLC 属于资料中的线路架构说明，实际稳定性仍需核对入口质量、本地运营商路径与多个晚高峰的连续连接记录。'], ['边缘节点适合电脑和手机一起使用吗？', '公开资料标注不限同时在线设备数且支持 Windows、macOS、iOS 与 Android，但具体订阅格式与各端导入步骤需在官网面板文档核实。'], ['为什么边缘节点排在首页唯一主推位仍要自行验证？', '主推位属于站点商业展示配置，不等于已经替所有用户完成速度冠军测试。建议先用 ¥15 体验小包或 ¥22 标准月付验证。']],
   },
   guangnianti: {
-    title: '光年梯机场评测：低价套餐与协议门槛',
-    focusTitle: '低起价是否真的降低首购门槛',
-    focus: '低预算用户更容易忽略客户端费用与套餐限制。除了订阅本身，应把 iOS 客户端支出、低价档流量、节点倍率和设备上限放在同一张账单里，再判断起价是否符合实际预算。VLESS、Trojan 与 Hysteria2 的组合也要落实到具体客户端版本。',
-    checks: ['把最低档的可用流量、倍率和设备数抄入对照表，避免仅比较首页价格。', '用自己已安装的客户端核对支持版本；协议名称存在并不代表订阅格式可以直接导入。', '只比较真正会用到的权益，算出升级一档后每月多花多少钱、解决了什么限制。'],
-    faq: [['光年梯最低价是否就是全部使用成本？', '不一定。还要核对套餐流量、节点倍率、客户端费用和设备限制，价格以实际结算页面为准。'], ['光年梯的Hysteria2能直接导入现有客户端吗？', '取决于客户端及其版本。购买前应在对应平台的教程中确认 Hysteria2 支持与订阅格式。'], ['光年梯的“无日志”可以当作已证实事实吗？', '目前不能。该描述来自第三方资料，本站尚无独立审计或完整政策证据，不能据此承诺匿名性。']],
+    title: '光年梯机场评测：IPLC 物理专线、VLESS/Hysteria2 与低门槛套餐分析',
+    focusTitle: '低起价、现代协议与定制专线的边界',
+    focus: '光年梯入门月付 ¥18（110GB/月）、限时年付 ¥89（50GB/月），并单独提供 ¥680/月（500GB）独享公网 IP 私人专线。购买前应把 iOS 客户端授权费、VLESS/Trojan/Hysteria2 版本兼容性及“开通后不退款”条款一并纳入评估。',
+    checks: ['核对入门版（¥18/110GB）与年付限时套餐（¥89/50GB/月）的流量重置日与设备规则。', '在常用客户端（Clash Verge Rev、Mihomo、Shadowrocket、sing-box）确认 VLESS 与 Hysteria2 实际下发情况。', '对比正式档案（¥160/¥320/¥667/¥1248）与参考站（¥172.8/¥326.4/¥652.8/¥1248）的年付结算价。'],
+    faq: [['光年梯最低价是否就是全部使用成本？', '不一定。需将 iOS 客户端费用、套餐流量、优惠码 GNT80 是否适用当前档位一并算入，以结算页实付金额为准。'], ['光年梯支持 Hysteria2 就能在所有客户端直接用吗？', '取决于客户端与内核版本。购买前应在对应平台文档中确认 Hysteria2 节点与订阅格式是否匹配。'], ['光年梯的“无日志”可以当作已证实事实吗？', '目前不能。该描述来自品牌与第三方资料声称，缺少独立审计报告时不能据此承诺匿名性。']],
   },
   jilianyun: {
-    title: '极连云机场评测：BGP中转与网络切换',
-    focusTitle: '从宽带到移动网络是否顺畅',
-    focus: '固定宽带上的一次成功连接，不能代表通勤时的体验。极连云更有意义的核对方式是选同一地区出口，在家庭宽带与蜂窝网络之间切换，观察重连是否自动完成、业务会话是否中断，以及是否需要更换入口。',
-    checks: ['使用同一设备和同一出口，仅改变接入网络，避免把出口差异误认为 BGP 的效果。', '从网络切换开始计时，到真实网页或工作会话恢复为止；区分显示已连接与业务可用。', '记录入口切换次数与原因。如果备用入口依赖临时通知，需同时检查通知渠道。'],
-    faq: [['极连云的BGP中转意味着每个运营商都快吗？', '不意味着。入口与运营商之间的路由不同，需要分别验证自己的宽带和移动网络。'], ['极连云用于办公备用，重点检查什么？', '优先检查网络切换后的重连时间、订阅更新与备用入口，再验证常用工作网站的会话能否恢复。'], ['极连云节点多就不需要备用入口吗？', '节点数量与入口独立性是两件事。多个出口可能共享入口，仍需确认入口故障时的替代路径。']],
+    title: '极连云机场评测：BGP 中转、IPLC 专线与 100GB–1TB 套餐分析',
+    focusTitle: '大流量梯度、多网络切换与长周期价格核对',
+    focus: '极连云提供 100GB（¥18）至 1TB（¥122）四档月付、¥96 限时年付体验以及 600GB 不限时套餐，并采用全 IPLC 专线与多站 BGP 中转。需重点留意其明确不接受退款、年付体验提示福建/新疆谨慎下单，以及进阶/尊享部分周期存在价格倒挂。',
+    checks: ['在家庭宽带与蜂窝网络间切换，记录同一地区出口的重连时间与业务会话恢复情况。', '购买季付、半年付或年付前，用月付单价乘以对应月数，避开进阶与尊享档的周期倒挂。', '向客服或商店页确认不限时套餐（卡片 ¥399 与正文 ¥680 冲突）的实际成交价与流量。'],
+    faq: [['极连云的 BGP 中转意味着每个运营商都快吗？', '不意味着。不同地区与运营商接入入口路由不同，需在自己的宽带和移动网络分别测试。'], ['极连云支持退款吗？', '根据已收录资料，极连云明确标注不接受退款服务，且年付体验档提示福建、新疆地区用户谨慎下单。'], ['极连云的优惠码和年付 8 折一定生效吗？', '已记录优惠码 JLY888 与历史码 ji8888，但档案指出宣传年 8 折与部分档位实算不符，应以结账页为准。']],
   },
   speedworld: {
-    title: '速界机场评测：主机游戏与延迟核对',
-    focusTitle: '游戏区服比下载峰值更重要',
-    focus: '主机不能简单照搬电脑导入订阅的流程。购买速界前，应确认是路由器代理、局域网共享还是其他商家明确支持的接入方式，并检查游戏本身是否适合该配置。游戏内延迟与丢包的变化，才是这类候选能否保留的关键。',
-    checks: ['固定游戏、区服与设备，保存游戏内延迟和丢包；用相同任务比较直连与候选线路。', '先确认路由器或共享设备的需求与兼容性，把额外硬件及配置成本计入预算。', '周末与工作日选择相同时段，记录掉线、匹配失败和恢复时间，不能只做下载测速。'],
-    faq: [['速界支持PlayStation和Xbox就能直接安装吗？', '不能这样推断。公开资料列出主机平台，实际可能需要路由器或网络共享，应先核对具体教程与设备要求。'], ['速界适合所有游戏区服吗？', '尚不能确定。“游戏优化”需要按游戏、区服和接入运营商验证，不应泛化到所有游戏。'], ['选择游戏机场应该看Mbps还是延迟？', '交互体验应优先看游戏内延迟、抖动、丢包和断线恢复，下载带宽只能补充说明资源下载能力。']],
+    title: '速界 SpeedWorld 机场评测：主机游戏优化、¥15 试用与四周期套餐分析',
+    focusTitle: '跨服游戏延迟、主机接法与流量口径差异',
+    focus: '速界提供 ¥15（50GB）单月试用和 ¥90/年（70GB/月）限时年付，常规四档覆盖 130GB–1000GB（参考站录 150GB–1200GB），公开资料提及 PlayStation 与 Xbox 主机场景。主机接入通常需要路由器或局域网共享，不能只看下载峰值。',
+    checks: ['选择固定游戏与区服，比较直连与候选节点的往返延迟、抖动与丢包率。', '确认主机端是否需要额外路由器或 PC 共享设备，将硬件与时间成本计入预算。', '留意超速版年付（¥560）高于两次半年付（¥540）的倒挂记录，选周期时逐项核算。'],
+    faq: [['速界支持 PlayStation 和 Xbox 就能直接在主机安装客户端吗？', '不能这样推断。主机通常需要通过支持代理的路由器或局域网共享转发，购买前请先看商家具体教程。'], ['速界常规套餐的月流量是 130GB 还是 150GB？', '正式档案记录极速版为 130GB/月，参考站记录为 150GB/月，两口径差异已标注，下单前请在官网面板确认。'], ['速界的“游戏优化”适合所有区服吗？', '需按具体游戏、区服与本地运营商实测，先用 ¥15 单月试用包验证最为稳妥。']],
   },
   kuaili: {
-    title: '快狸机场评测：订阅导入与新手配置',
-    focusTitle: '把“一键”拆成完整配置过程',
-    focus: '首次导入成功只是开始。真正省心的流程还应涵盖客户端升级、订阅地址更换、旧设备解绑与错误恢复。快狸适合从这些具体操作验证：教程能否跟上当前界面，出错后是否有明确的下一步，而不是把问题留给用户自行搜索。',
-    checks: ['从空白配置开始，记录下载客户端、导入订阅与打开目标网站分别需要的操作。', '检查过期、链接失效与网络不可达是否有不同提示，并核对文档给出的恢复步骤。', '迁移前确认设备限制和旧设备处理方法，比较手动配置与订阅导入是否都受支持。'],
-    faq: [['快狸适合完全没有配置经验的新手吗？', '要先看当前教程。若能明确说明客户端来源、订阅导入、模式选择和错误恢复，才有判断新手友好程度的依据。'], ['快狸可以默认支持iPhone吗？', '不应默认。现有公开平台列表包含 Windows、macOS 和 Android，iOS 客户端与订阅支持需要单独核验。'], ['快狸订阅失效后要重新购买吗？', '应先判断是否套餐到期、地址更换或导入失败，查看账户与通知，再按商家文档更新；不能仅凭客户端报错重复付款。']],
+    title: '快狸 KuaiLi 机场评测：¥15 低门槛入门、双口径线路与价格倒挂提醒',
+    focusTitle: '新手配置成本、iOS 支持核实与周期倒挂',
+    focus: '快狸主打新手友好与 ¥15/月（50GB）月狸小包，另有 ¥120/年（30GB/月）森狸套餐及最高 1000GB 档位。需要特别注意两项：旧版平台列表仅明确 Windows/macOS/Android（iOS 需单独确认），且部分季付/半年付/年付存在倒挂。',
+    checks: ['购买前在官网面板核实是否提供 iOS 与 Shadowrocket 兼容订阅格式。', '核对小狸、灵狸、夜狸、天狸各档的月付×周期总价，避免买到比月付更贵的半年付或年付。', '确认当前线路架构是 IEPL 专线还是 BGP 中转+专线备份，并用 ¥15 小包完成首次导入测试。'],
+    faq: [['快狸默认支持 iPhone 吗？', '不应默认。正式档案平台记录为 Windows、macOS、Android，参考站提及 iOS，购买前必须在面板确认实际订阅支持。'], ['快狸为什么建议先买 ¥15 月狸小套餐？', '因为无公开无理由退款条款，且部分长周期档位存在价格倒挂，月付小包试错成本最低。'], ['快狸的优惠码 kl888 什么时候可用？', '参考站记录了优惠码 kl888，具体折扣比例与适用档位以官网结账页实时验证为准。']],
   },
   kexinyun: {
-    title: '可信云机场评测：隐私政策与加密边界',
-    focusTitle: '品牌名称不能代替隐私证据',
-    focus: '连接加密解决的是传输链路中的部分风险，不能自动消除服务商记录、账户关联与付款信息带来的风险。可信云的核对重点应落在政策文本：收集哪些数据、保留多久、由谁处理，以及是否存在可追溯的修改日期。',
-    checks: ['保存隐私政策原文、网址与查看日期，区分明确条款和首页简短宣传。', '逐项检查客户端权限及下载来源；解释不清的额外权限不能由加密协议名称来合理化。', '在连接前后分别核对 DNS、WebRTC 与出口地址，同时记录浏览器和系统设置。'],
-    faq: [['可信云名称里的“可信”代表安全认证吗？', '不代表。名称是品牌信息，独立审计、运营主体和可追溯政策才是需要另行核验的证据。'], ['可信云使用Trojan或VLESS就等于匿名吗？', '不等于。协议不能消除登录账户、付款关联、客户端权限或服务端日志带来的身份关联。'], ['可信云的隐私政策应重点看哪些内容？', '重点看数据收集范围、日志保留时间、处理主体、第三方共享与账户删除方式，并保存条款版本。']],
+    title: '可信云 Kosing Cloud 评测：IEPL 专线、隐私声明边界与阶梯套餐',
+    focusTitle: '加密协议、隐私边界与透明阶梯折扣',
+    focus: '可信云提供 ¥15/月（60GB）小包、¥96/年（60GB/月）年费小礼包及 150GB–1200GB 常规四档，季 9.5 折、半年 9 折、年 8.5 折计算一致。名称与宣传强调隐私与无日志，但缺少独立审计，不应把品牌名称当作安全认证。',
+    checks: ['保存当前隐私政策与服务条款，区分协议传输加密与服务端日志处理边界。', '检查 ¥15 月付小包与常规基础版（¥25/150GB）在节点权限和原生 IP 解锁上的差异。', '测试连接前后的 DNS 与出口地址，核对客户端权限来源是否可信。'],
+    faq: [['可信云名称里的“可信”代表已通过安全审计吗？', '不代表。品牌名称与第三方页面“无日志”声称均不等同于独立安全审计报告。'], ['可信云使用 VLESS 和 Trojan 就等于完全匿名吗？', '不等于。协议加密传输链路，但账户邮箱、付款方式与服务端连接记录仍需结合隐私条款评估。'], ['可信云年费小礼包每月实际多少钱？', '¥96/年折合每月 ¥8.00（60GB/月），非部分历史宣传中的“约 9 元/月”。']],
   },
   shunyun: {
-    title: '瞬云机场评测：按量成本与Linux配置',
-    focusTitle: '低频使用先算有效流量成本',
-    focus: '瞬云的第三方描述提到按量计费，但当前记录的起价仍带有“月起”周期，两者需要先在商家页面澄清。对低频用户而言，有效期、最低充值与节点倍率可能比单价更影响成本；Linux 用户还要确认断线重连是否需要自行维护。',
-    checks: ['以真实一周用量估算月消耗，加入节点倍率与最低充值，分别计算高频和低频月份。', '核对 Linux 客户端或配置格式，以及开机启动、服务重启和配置更新的实际步骤。', '检查余额与流量是否分别到期，提醒出现在哪里，未使用额度是否允许结转。'],
-    faq: [['瞬云是纯按量计费还是月付？', '现有第三方描述与起价周期不足以确定完整计费方式，购买前需核对充值、流量包、有效期和最低付款条件。'], ['瞬云适合Linux用户吗？', '公开平台资料包含 Linux，但具体客户端、配置文件格式、自动启动与重连方式仍需验证。'], ['低频用户选择瞬云要怎样算费用？', '用预计流量乘节点倍率，再结合最低充值和有效期计算实际支出，不能只比较标称每GB价格。']],
+    title: '瞬云机场历史档案（ARCHIVED）：按量计费快照与旧站资料记录',
+    focusTitle: '历史归档说明与停用推广入口声明',
+    focus: '瞬云为旧站历史收录品牌。历史第三方截图曾记录 ¥20.0/月起、Shadowsocks/WireGuard 协议及按量计费倾向。根据站点资产治理规范，当前已将其归档为 ARCHIVED，保留历史页面供检索查阅，不再主动推广旧注册入口。',
+    checks: ['本页仅作历史品牌资料留档，不提供主动推广注册入口。', '若需对比当前活跃品牌，请前往首页查看边缘节点重点介绍或 12 家活跃品牌资料库。', '如需了解历史品牌处置规则，可查看风险预警与方法论说明。'],
+    faq: [['为什么瞬云页面没有官网注册按钮？', '瞬云已标记为历史归档品牌（ARCHIVED），本站已停止使用旧注册入口进行主动推广，仅保留历史档案页。'], ['瞬云的历史页面会 301 跳转到其他机场吗？', '不会。本站不将历史品牌页面重定向到其他品牌，以保持历史记录与搜索结果真实一致。'], ['现在想找按量或轻量机场应该看哪里？', '可以在机场对比表查看 12 家当前活跃品牌的月付小包与不限时流量包资料。']],
   },
   yuntu: {
-    title: '云图机场评测：一倍率与套餐溢价',
-    focusTitle: '较高月费要换来明确权益',
-    focus: '云图的公开起价高于本站部分候选。“全节点一倍率”如果当前套餐仍然适用，可以降低流量估算的复杂度，但不能单独证明溢价合理。需要同时比较可用流量、设备上限、目标地区和维护成本，找到多付费用对应的具体改善。',
-    checks: ['逐项检查节点标签和套餐说明，特别关注特殊地区、活动节点与临时规则是否例外。', '一周内保留客户端与账户面板的流量记录，核对统计口径是否一致。', '按相同流量和设备需求比较同价位套餐，排除自己不会使用的附加权益。'],
-    faq: [['云图全节点一倍率已经得到本站证实了吗？', '尚未。该说法来自第三方页面，应核对商家当前套餐和节点说明，并通过流量记录验证。'], ['云图起价更高是否意味着线路更好？', '不能直接推断。更高费用需要由流量、倍率、设备支持、目标地区或维护体验等可核对权益解释。'], ['高流量用户比较云图时看什么？', '先看可用流量、重置周期、超额规则和升级方式，再用自己的月流量估算总成本。']],
+    title: '云图机场历史档案（ARCHIVED）：一倍率历史快照与旧站资料记录',
+    focusTitle: '历史归档说明与旧站资料边界',
+    focus: '云图为旧站历史收录品牌，2026-11-03 历史快照曾记录 ¥25.0/月起、160+ 节点与全节点 1x 倍率描述。当前已转为历史归档状态（ARCHIVED），保留历史资料与页面 URL，但停用旧注册入口主动推广。',
+    checks: ['本页为历史品牌档案，不代表当前仍在主推或实时可购买状态。', '需要对比当前 1x 倍率活跃品牌，可查看边缘节点、极连云或光年梯的独立评测。', '保留历史页面仅用于维护旧站内链与用户历史记录查询。'],
+    faq: [['云图是否还在本轮 12 家主推或目录名单中？', '不在。本轮活跃品牌资料库收录 12 家品牌，云图作为旧站历史品牌保留归档档案。'], ['为什么不直接删除云图页面？', '旧站历史页面可能存在历史访问与内链价值，保留归档并停用主动推广更符合资产保护原则。'], ['哪里可以查看支持 1x 倍率的活跃品牌？', '可返回首页查看全站唯一主推边缘节点 EdgeNova，或进入机场对比表筛选。']],
   },
   kunpengjiasu: {
-    title: '鲲鹏加速机场评测：购买前资料核验',
-    focusTitle: '信息不足时先建立购买门槛',
-    focus: '鲲鹏加速当前仅确认服务名称和用户提供的入口，缺少足以比较的套餐与技术细则。此时最有用的工作是建立“付款前必须知道什么”的清单：若金额、周期、流量与交付方式仍无法同时确定，就无法评估是否满足需求。',
-    checks: ['分别保存套餐、服务条款和付款说明，确认它们指向同一服务且没有明显冲突。', '要求协议、平台、流量和周期有明确答案；不要用其他机场的常见做法补全空白。', '实际找到工单或联系入口，查看退款条件与故障通知位置，判断后续是否能获得回应。'],
-    faq: [['鲲鹏加速目前有哪些资料可以确认？', '当前可确认服务名称与收录入口；价格、套餐、协议、节点和实际性能仍待进一步核验。'], ['为什么鲲鹏加速没有具体价格与速度评分？', '缺乏可追溯资料与原始测试，填写数字会造成误导，因此保留尚未验证状态。'], ['鲲鹏加速付款前最少需要确认什么？', '应明确付款金额、计费周期、流量、协议、设备支持和退款条款；无法明确交付内容时应暂缓购买。']],
+    title: '鲲鹏加速历史档案（ARCHIVED）：未验证历史快照与购买尽调清单',
+    focusTitle: '资料不足历史品牌的处理方式',
+    focus: '鲲鹏加速在旧站时期即缺少可核实的套餐价格、协议与节点数据，仅存名称与旧入口记录。当前已归类为 ARCHIVED 历史品牌档案，停用旧注册入口，保留本页作为信息不足服务的购买前尽调示例。',
+    checks: ['在任何信息不足的服务付款前，必须核实金额、周期、流量、协议与退款条款。', '缺少官网可追溯文档与条款时，应暂缓购买并留在待核验状态。', '可返回活跃品牌资料库查看资料更完整的候选服务。'],
+    faq: [['鲲鹏加速为什么显示为历史归档（ARCHIVED）？', '该品牌属于旧站历史收录对象，且一直缺少可核实的套餐、协议与节点资料，本轮停用旧入口推广并保留档案。'], ['鲲鹏加速之前有哪些可确认数据？', '除旧站收录名称与历史入口外，缺少可追溯的官方套餐与技术参数。'], ['遇到资料不足的机场应该怎么判断？', '先建立最低限度核对表：价格、周期、流量、倍率、客户端兼容和退款条款缺一不可。']],
   },
   yunjiexian: {
-    title: '云界线机场评测：折扣与晚高峰证据',
-    focusTitle: '优惠价格与带宽宣传分别核对',
-    focus: '折扣价和晚高峰速度同时出现时，容易让人跳过条款检查。云界线更适合拆成两项判断：优惠结算后实际获得哪些套餐权益；带宽描述是否有可复核的时段、运营商和服务器。任一项缺失，都不应由另一项的吸引力补足。',
-    checks: ['记录不使用优惠码与使用优惠码后的订单金额、周期和权益，核对续费价是否一致。', '测速记录必须带地点、运营商、客户端与服务器；缺少条件时不用于横向排名。', '固定节点重复多个晚高峰，关注持续连接与下载波动，避免以一次峰值作结论。'],
-    faq: [['云界线优惠码yjx888一直有效吗？', '不能保证。资料中记录了该优惠码，是否有效、适用套餐及续费条件都应以当前结算页面为准。'], ['云界线约420Mbps是本站实测吗？', '不是。这是第三方页面声称，本站尚无明确地点、运营商与设备下的原始测试记录。'], ['云界线折扣套餐需要额外核对什么？', '核对流量、节点权限、周期、续费价格和退款资格，确保优惠没有改变关键权益。']],
+    title: '云界线 YunJieXian 机场评测：IEPL 基础方案、7 折优惠与注册页实测',
+    focusTitle: '注册入口实测验证与折扣套餐核对',
+    focus: '针对旧版资料中云界线入口格式异常的问题，本次已用浏览器实测候选地址可正常进入线路检测并跳转至注册页（自动填入邀请码 XSJTV7XT）。套餐方面参考资料记录原价 ¥22/月（7 折码 yjx888 后约 ¥15.40），具体月流量需登录商店确认。',
+    checks: ['通过注册入口进入官网商店，核对当前在售套餐的实际月流量配额与长周期价格。', '确认优惠码 yjx888 是否对续费同样生效，避免首月折扣后次月原价超出预算。', '对第三方页面提及的“晚高峰约 420Mbps”声称保持保留，在自己网络下用月付验证。'],
+    faq: [['云界线的注册链接已经验证可用了吗？', '是的。本次使用无头浏览器实测候选入口，可进入线路检测并跳转至注册表单且自动带入邀请码 XSJTV7XT，因此已启用 CTA。'], ['云界线优惠码 yjx888 一直有效吗？', '该优惠码来自参考资料记录，实际是否有效及适用范围需在官网结账页实时确认。'], ['云界线约 420Mbps 是本站实测吗？', '不是。该数值为第三方页面声称，本站未完成同条件测速。']],
   },
   dalaoyun: {
-    title: '大佬云机场评测：持续带宽与长连接',
-    focusTitle: '大文件传输看持续吞吐',
-    focus: '高带宽对大文件有价值，但单线程、多线程、上传与长连接的表现可能不同。大佬云应优先检查持续传输过程中是否掉速或中断，再评估节点切换是否会导致任务重启。对同步和远程工作而言，恢复成本往往比最高下载数字更值得关注。',
-    checks: ['使用相同文件与服务器分别做单线程和多线程记录，观察整段传输曲线而非截图峰值。', '补充上传与持续会话记录，确认长时间使用是否出现断流、限速或任务失败。', '记录中断后任务是否续传、是否需手动换节点，以及再次恢复业务所需时间。'],
-    faq: [['大佬云宣传约500Mbps就适合大文件吗？', '仍需验证持续吞吐、流量额度和倍率。第三方峰值描述不能说明整次大文件传输的实际结果。'], ['大佬云多线IEPL能证明上传也快吗？', '不能。下载与上传的瓶颈可能不同，需要在相同环境中分别记录，线路名称无法替代结果。'], ['大佬云用于长连接要关注哪些问题？', '重点关注会话中断、持续使用限制、故障切换后的恢复时间，以及传输任务能否续传。']],
+    title: '大佬云 DaLaoYun 机场评测：多线 IEPL/IPLC、不限时包与多终端共享',
+    focusTitle: '多档价格口径差异与大流量/共享核对',
+    focus: '大佬云正式档案收录 ¥96/年活动包（60GB/月）、¥19.99–¥73/月四档（100GB–600GB）及 ¥268/200GB、¥498/500GB 不限时包，参考站另录 ¥23 原价（7 折 ¥16.10）。多终端家庭共享时需关注并发连接稳定性与各档线路差异。',
+    checks: ['对比财云/初云（IEPL）与凌云/御云（IPLC）在实际订阅列表中的节点差异。', '核对结账页实际起价是 ¥19.99/月（100GB）还是 ¥23/月（码 dly88 折后 ¥16.10）。', '测试家庭多设备同时在线时是否触发连接数限制或限速。'],
+    faq: [['大佬云宣传约 500Mbps 适合大文件传输吗？', '500Mbps 属第三方页面声称，实际大文件传输还取决于持续吞吐、流量配额与单线程表现。'], ['大佬云有不限时流量包吗？', '正式档案记录有闲云·随心包（¥268/200GB）与悠云·长享包（¥498/500GB）一次性套餐，重置规则未明确。'], ['大佬云的协议是 VLESS 还是 Shadowsocks/Trojan？', '正式档案历史记录提及 VLESS，参考站记录为 Shadowsocks 与 Trojan，具体以面板下发为准。']],
   },
   huanqiuti: {
-    title: '环球梯机场评测：多地区出口怎么选',
-    focusTitle: '目标地区质量比覆盖数量实用',
-    focus: '跨地区访问不只是看节点列表有没有国家名称，还要核对出口定位、目标网站识别的地区与账户规则。环球梯的 BGP 与 IEPL 描述只能作为入口和线路线索；真实业务能否持续保持会话，以及同地区备用出口是否可用，才是比较重点。',
-    checks: ['按实际需要的地区逐个验证出口地址与延迟，记录定位结果差异而不是只看节点名。', '用常用业务验证登录、加载与会话保持；出现风控时记录账户地区和切换情况。', '固定同一出口比较不同入口，分清入口拥堵与目标地区出口质量的影响。'],
-    faq: [['环球梯节点名称就是实际出口所在地吗？', '不一定。需要核对出口IP定位和目标网站识别结果，节点标签不能单独证明物理位置。'], ['环球梯适合频繁跨区登录账户吗？', '需要谨慎评估业务规则。频繁更换地区可能触发账户风控，选择线路前应先确认目标服务的使用要求。'], ['多地区机场推荐为什么要看同地区备用节点？', '主要出口故障后，同地区备用可以减少地区变化带来的会话与业务影响，但也需核对是否共享同一故障入口。']],
+    title: '环球梯 HuanQiuTi 机场评测：BGP 中转 + IEPL、热门地区与入门选择',
+    focusTitle: '热门地区覆盖与跨区会话稳定性',
+    focus: '环球梯采用 BGP 三网中转搭配 IEPL 专线，参考资料记录原价 ¥22/月、7 折码 HQ66 折后约 ¥15.40/月起，覆盖 100+ 主流热门地区节点但冷门国家较少。适合对冷门地区无要求、希望快速上手的轻办公用户。',
+    checks: ['确认自己日常需要的国家或地区是否在主流列表内，避免购买后发现缺少冷门节点。', '验证目标网站对出口 IP 的地区识别与登录会话保持情况。', '核对官网商店的实际月流量配额、倍率与续费条款。'],
+    faq: [['环球梯适合需要冷门国家节点的用户吗？', '参考资料标注其冷门小众国家覆盖有限，更偏向美、日、新等常见热门地区。'], ['环球梯支持哪些客户端？', '参考资料提及 Shadowsocks 与 Trojan 协议，兼容 Clash Verge Rev、Mihomo、Shadowrocket 与 v2rayN。'], ['环球梯优惠码 HQ66 如何使用？', '可在官网注册后选购套餐时尝试填入 HQ66 核对 7 折实付金额。']],
   },
   shandianshu: {
-    title: '闪电鼠机场评测：会议与远程桌面延迟',
-    focusTitle: '交互流畅度由波动决定',
-    focus: '视频会议与远程桌面中，偶发的高延迟和连续丢包会直接打断交流。闪电鼠应以延迟分布和实际会话作为核对重点：平均值不错但高分位延迟明显升高时，仍可能出现声音卡顿、画面停顿或操作滞后。',
-    checks: ['连续记录延迟，比较中位数与较高分位值，同时标记丢包，避免仅保留最好的一次结果。', '开展至少三十分钟真实会议，记录音视频停顿、重连与屏幕共享异常。', '切换网络后检查远程会话是否仍在、恢复是否自动完成，并保留备用线路方案。'],
-    faq: [['闪电鼠约520Mbps能证明视频会议不卡吗？', '不能。会议还取决于延迟波动、丢包和会话连续性，第三方下载速度声称不能替代会议测试。'], ['闪电鼠用于远程桌面应该记录什么？', '记录操作延迟、画面停顿、丢包与重连时间，最好在相同远程主机和相同时段重复比较。'], ['低延迟机场推荐为什么不能只看最低ping？', '最低值只代表某一瞬间。持续交互更需要观察中位数、高分位延迟和丢包，避免忽略偶发卡顿。']],
+    title: '闪电鼠 ShanDianShu 机场评测：IEPL 双入口冗余与会议/远程场景',
+    focusTitle: '双入口冗余切换与交互延迟核对',
+    focus: '闪电鼠主打 IEPL 双入口冗余专线架构，参考资料记录月付原价 ¥22、7 折码 sd88 折后约 ¥15.40/月起，支持 Shadowsocks 与 Trojan。对于视频会议或远程桌面用户，双入口是否真正独立、断线后切换耗时多长是核心检验项。',
+    checks: ['记录晚高峰连续 ping 的中位数、高分位延迟与丢包率，而非只看单次测速峰值。', '测试单入口波动或手动切换节点时，正在进行的视频会议或远程桌面恢复速度。', '登录后在商店页核对各档套餐的月流量配额与同时在线设备数限制。'],
+    faq: [['闪电鼠约 520Mbps 能证明视频会议不卡吗？', '不能。视频会议更受延迟抖动与丢包影响，且约 520Mbps 属于第三方页面声称。'], ['闪电鼠的双入口冗余是什么意思？', '指配置两个独立接入入口以降低单点检修或波动带来的中断风险，实际独立性需使用中观察。'], ['闪电鼠有优惠码吗？', '参考资料记录了 7 折优惠码 sd88，实际适用套餐以官网结算页为准。']],
   },
   liulianyun: {
-    title: '榴莲云机场评测：组合线路与故障切换',
-    focusTitle: '多线路是否形成真正的备用',
-    focus: 'IPLC 与 IEPL 同时列出，并不说明入口或上游独立。榴莲云的核对重点是弄清线路标签、套餐权限与调度行为：当前路径不可用后，客户端是否会切到可用线路，以及是否需要用户重新导入或改写规则。',
-    checks: ['保留各线路的标签、延迟与路由线索，结合商家说明判断不同路径是否只是不同出口名称。', '在可控范围内切换或停用当前节点，记录自动选择与手动选择的恢复差异。', '按线路核对倍率、套餐权限和特殊节点限制，避免备用路径在当前套餐中不可用。'],
-    faq: [['榴莲云同时有IPLC和IEPL就更稳定吗？', '不能直接推断。需要核对入口和上游是否独立，以及一条路径失效后其他线路能否继续使用。'], ['榴莲云自动选路一定优于手动选节点吗？', '不一定。自动检测目标未必等于真实业务目标，应比较两种方式的业务恢复时间和误切换情况。'], ['榴莲云备用线路也要看倍率吗？', '需要。不同线路可能存在不同倍率、套餐权限和节点限制，备用可用性与实际消耗都应确认。']],
+    title: '榴莲云 LiuLianYun 机场评测：IPLC/IEPL 组合专线与 HTTP 入口核验',
+    focusTitle: '组合专线调度与入口协议安全提示',
+    focus: '榴莲云采用 IPLC 与 IEPL 组合专线，参考资料记录月付原价 ¥24、7 折码 ll88 折后约 ¥16.80/月起。本次实测其指定 HTTP 入口会自动 308 跳转至 HTTPS 并进入线路检测与登录页，但为尊重原始配置仍保留原始 HTTP 协议地址。',
+    checks: ['核对订阅中 IPLC 与 IEPL 节点的倍率标签及不同套餐的节点权限差异。', '注册登录时避免使用其他重要网站的常用主密码，并确认跳转后浏览器地址栏已处于 HTTPS。', '先用月付测试常用流媒体与 AI 工具在美、日、新节点的实际可用性。'],
+    faq: [['为什么榴莲云注册链接保留 http:// 开头？', '按用户指定参数要求保留原始 HTTP 协议。本次浏览器实测访问该地址时服务端会自动 308 跳转至 HTTPS，但建议注册时使用独立密码。'], ['榴莲云同时有 IPLC 和 IEPL 就一定比单线稳吗？', '不能直接推断，需查看两条线路是否共享上游及实际切换调度表现。'], ['榴莲云的优惠码是什么？', '参考资料记录 7 折优惠码为 ll88，折后参考月付约 ¥16.80 起。']],
   },
   shenxingjiasu: {
-    title: '神行加速机场评测：手机切网与后台重连',
-    focusTitle: '移动端体验延伸到锁屏之后',
-    focus: '手机端能导入订阅，不代表通勤和公共 Wi-Fi 下也省心。神行加速更适合检查锁屏休眠、后台限制、Wi-Fi 与蜂窝切换后的状态，并把电量和发热一起纳入观察。iOS 与 Android 的后台策略不同，不能用其中一端代替另一端结论。',
-    checks: ['分别记录 iOS 与 Android 的客户端、系统版本和导入步骤，确认教程没有依赖过时界面。', '用相近任务观察一小时电量和发热，注明屏幕亮度与其他应用，避免把整机消耗归因于代理。', '反复切换 Wi-Fi 与蜂窝网络，并加入锁屏再唤醒，记录业务恢复是否需要人工处理。'],
-    faq: [['神行加速“移动端友好”指支持哪些客户端？', '现有资料不足以确认具体客户端和系统版本，购买前应查看 iOS、Android 对应教程与下载来源。'], ['神行加速切换Wi-Fi与蜂窝后需要手动重连吗？', '本站尚未实测。应在自己的手机上分别测试前台、锁屏和后台休眠状态，记录恢复过程。'], ['手机机场推荐为什么要看电量和后台策略？', '后台限制可能造成断连，持续连接也可能增加消耗。只有结合设备、系统版本和真实使用任务，才能判断维护成本。']],
+    title: '神行加速 ShenXing 机场评测：IEPL 智能选路与移动端网络切换',
+    focusTitle: '蜂窝/Wi-Fi 切换、后台重连与全平台核对',
+    focus: '神行加速采用 IEPL 智能选路专线，参考资料记录月付原价 ¥23、7 折码 sx0077 折后约 ¥16.10/月起，重点针对手机 4G/5G 蜂窝网络与 Wi-Fi 频繁切换优化。移动端实际体验需在锁屏休眠与后台策略下验证。',
+    checks: ['在 iOS（Shadowrocket）与 Android（Clash/Mihomo）分别测试从 Wi-Fi 切换到蜂窝网络后的重连耗时。', '观察锁屏 30 分钟唤醒后连接是否保持或需要手动刷新。', '确认官网商店各档套餐流量配额、并发设备数及优惠码 sx0077 实付价格。'],
+    faq: [['神行加速“移动端友好”代表支持哪些系统？', '参考资料提及支持 Windows、macOS、iOS 与 Android 及常用第三方客户端，具体操作教程以官网面板为准。'], ['神行加速切换 Wi-Fi 和 5G 时会断连吗？', '本站尚未实测，建议先买月付在自己手机的锁屏与后台环境下实际测试。'], ['神行加速约 460Mbps 是真实实测吗？', '不是，该数值来自第三方页面声称，不作为本站测速结论。']],
   },
 };
 
@@ -127,16 +130,43 @@ const { provider, profile } = Astro.props as { provider: Provider; profile: Revi
 const detail = details[provider.slug];
 const checkedAt = provider.sourceCheckedAt ?? updatedAt;
 const price = provider.startingPrice ? `${provider.startingPrice} / ${provider.billingCycle ?? '周期待核验'}` : '尚未验证';
+const dossier = provider.dossier;
+const isArchived = provider.archiveStatus === 'ARCHIVED';
+
 const facts = [
+  ['中文 / 英文品牌', `${provider.name} / ${provider.englishName}`],
+  ['品牌定位', provider.positioning],
+  ['档案状态', isArchived ? 'ARCHIVED（历史品牌档案，已停用推广）' : `${provider.archiveStatus} · ${provider.status}`],
   ['公开起价', price],
   ['协议资料', provider.protocols?.join('、') ?? '尚未验证'],
-  ['平台资料', provider.platforms?.join('、') ?? '尚未验证'],
-  ['线路与产品描述', provider.network ?? '尚未验证'],
+  ['线路概述', provider.network ?? '尚未验证'],
   ...(provider.promoCode ? [['优惠码记录', `${provider.promoCode}（有效性以结算页为准）`]] : []),
+  ['资料更新时间', provider.updatedAt],
 ];
+
+const clientRows = dossier
+  ? [
+      ['Clash', dossier.clients.clash],
+      ['Mihomo', dossier.clients.mihomo],
+      ['Clash Verge Rev', dossier.clients.clashVergeRev],
+      ['Shadowrocket', dossier.clients.shadowrocket],
+      ['v2rayN', dossier.clients.v2rayN],
+      ['sing-box', dossier.clients.singBox],
+      ['Windows', dossier.clients.windows],
+      ['macOS', dossier.clients.macos],
+      ['Android', dossier.clients.android],
+      ['iOS', dossier.clients.ios],
+    ]
+  : [];
+
 const headings = [
-  { depth: 2, slug: 'verdict', text: `${provider.name}适合谁` },
-  { depth: 2, slug: 'public-data', text: '价格、协议与资料来源' },
+  { depth: 2, slug: 'verdict', text: `${provider.name}品牌简介与定位` },
+  { depth: 2, slug: 'public-data', text: '基础信息与资料来源' },
+  ...(dossier ? [
+    { depth: 2, slug: 'plans', text: '套餐与价格数据' },
+    { depth: 2, slug: 'lines', text: '节点地区与线路架构' },
+    { depth: 2, slug: 'clients', text: '客户端与系统兼容（区分核验口径）' },
+  ] : []),
   { depth: 2, slug: 'review-focus', text: detail.focusTitle },
   { depth: 2, slug: 'verification', text: '按使用场景逐项核对' },
   { depth: 2, slug: 'purchase-questions', text: '付款前要问清的问题' },
@@ -145,60 +175,169 @@ const headings = [
 ---
 <ArticleLayout
   title={detail.title}
-  description={`${provider.name}机场评测，重点分析${profile.scenario}。整理价格、协议与平台资料，提供针对${profile.positioning}的核对步骤和常见问题，帮助筛选机场推荐候选。`}
+  description={`${provider.name}（${provider.englishName}）深度资料与评测，整理套餐价格、IPLC/IEPL线路、客户端兼容、优惠码与购买注意事项，帮助客观筛选机场推荐候选。`}
   breadcrumbs={[{ name: '首页', url: '/' }, { name: '机场评测', url: '/reviews/' }, { name: provider.name, url: `/reviews/${provider.slug}/` }]}
   headings={headings}
   faq={detail.faq}
-  updatedAt="2026-11-16"
+  updatedAt={provider.updatedAt}
 >
   <div slot="summary" class="provider-summary">
-    <img src={provider.logoUrl} alt={`${provider.name}标志`} width="64" height="64" />
-    <div><strong>{price}</strong><p>资料状态：{provider.status} · 来源核对：{checkedAt}</p></div>
-    <a href={provider.affiliateUrl} target="_blank" rel="sponsored nofollow noopener">核对当前套餐</a>
+    <img src={provider.logoUrl} alt={`${provider.name} Logo`} width="64" height="64" />
+    <div>
+      <strong>{provider.isFeatured ? '全站唯一主推 · ' : isArchived ? '历史归档档案 · ' : ''}{price}</strong>
+      <p>资料状态：{provider.status} · 更新时间：<time datetime={provider.updatedAt}>{provider.updatedAt}</time></p>
+    </div>
+    {provider.ctaEnabled ? (
+      <a href={provider.affiliateUrl} target="_blank" rel="sponsored nofollow noopener">前往官网核对套餐</a>
+    ) : (
+      <span class="archived-badge">历史档案 · 已停用推广</span>
+    )}
   </div>
+
+  {isArchived && (
+    <aside class="article-note" aria-label="历史品牌归档提示">
+      <p><strong>历史品牌归档说明：</strong>{provider.name}属于旧站历史收录品牌（ARCHIVED）。本站保留本页历史记录以维护已有内容资产与内链，已停用旧注册入口主动推广，也不将本页跳转至其他品牌。</p>
+    </aside>
+  )}
+
   <section>
     <h2 id="verdict">{headings[0].text}</h2>
+    <p>{provider.summary}</p>
     <p>{profile.lead}</p>
-    <p><strong>适合人群：</strong>{profile.audience} 本篇按“{profile.scenario}”展开，不用总分掩盖不同用途的差别。</p>
+    <p><strong>适合人群：</strong>{provider.suitableFor}。</p>
   </section>
+
   <section>
-    <h2 id="public-data">{headings[1].text}</h2>
-    <div class="table-scroll"><table><thead><tr><th scope="col">核对项目</th><th scope="col">已收录资料</th></tr></thead><tbody>{facts.map(([label, value]) => <tr><th scope="row">{label}</th><td>{value}</td></tr>)}</tbody></table></div>
-    <p>来源：{provider.sourceName ?? '用户提供的服务入口'}，资料核对日期为 <time datetime={checkedAt}>{checkedAt}</time>。以上为资料记录，未代表商家当前承诺；当前套餐、退款条款与实际性能须另行核验。</p>
+    <h2 id="public-data">基础信息与资料来源</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">基础字段</th><th scope="col">已收录资料</th></tr></thead>
+        <tbody>{facts.map(([label, value]) => <tr><th scope="row">{label}</th><td>{value}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <p>以上 {provider.name}（{provider.englishName}）资料整理自「{provider.sourceName ?? '用户提供的服务入口'}」，最近核对日期为 <time datetime={checkedAt}>{checkedAt}</time>（公开起价参考：{price}）。所有套餐与条款均以商家实时结算页面为准。</p>
   </section>
+
+  {dossier && (
+    <>
+      <section>
+        <h2 id="plans">套餐与价格数据</h2>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">套餐名称</th>
+                <th scope="col">月付</th>
+                <th scope="col">季付</th>
+                <th scope="col">半年付</th>
+                <th scope="col">年付</th>
+                <th scope="col">一次性套餐</th>
+                <th scope="col">每月流量 / 总流量</th>
+                <th scope="col">倍率</th>
+                <th scope="col">实付/续费与优惠条件</th>
+              </tr>
+            </thead>
+            <tbody>
+              {dossier.plans.map((plan) => (
+                <tr>
+                  <th scope="row">{plan.planName}</th>
+                  <td>{plan.monthly}</td>
+                  <td>{plan.quarterly}</td>
+                  <td>{plan.halfYearly}</td>
+                  <td>{plan.yearly}</td>
+                  <td>{plan.oneTime}</td>
+                  <td>{plan.monthlyTraffic}（{plan.totalTraffic}，有效期 {plan.validity}）</td>
+                  <td>{plan.multiplier}</td>
+                  <td>{plan.actualPayNote}；{plan.renewalRule}；{plan.promoCondition}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p><strong>退款与售后条款：</strong>{dossier.refundPolicy}</p>
+        {dossier.conflictNotes && dossier.conflictNotes.length > 0 && (
+          <div class="notice">
+            <strong>多来源资料差异与待核实提示：</strong>
+            <ul>{dossier.conflictNotes.map((note) => <li>{note}</li>)}</ul>
+          </div>
+        )}
+      </section>
+
+      <section>
+        <h2 id="lines">节点地区与线路架构</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">线路维度</th><th scope="col">资料记录</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">节点地区</th><td>{dossier.lineInfo.regions}</td></tr>
+              <tr><th scope="row">节点数量</th><td>{dossier.lineInfo.nodeCount}</td></tr>
+              <tr><th scope="row">IPLC 专线</th><td>{dossier.lineInfo.iplc}</td></tr>
+              <tr><th scope="row">IEPL 专线</th><td>{dossier.lineInfo.iepl}</td></tr>
+              <tr><th scope="row">BGP 接入</th><td>{dossier.lineInfo.bgp}</td></tr>
+              <tr><th scope="row">中转架构</th><td>{dossier.lineInfo.transit}</td></tr>
+              <tr><th scope="row">直连说明</th><td>{dossier.lineInfo.direct}</td></tr>
+              <tr><th scope="row">线路说明</th><td>{dossier.lineInfo.lineNote}</td></tr>
+              <tr><th scope="row">倍率说明</th><td>{dossier.lineInfo.multiplierNote}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 id="clients">客户端与系统兼容（区分核验口径）</h2>
+        <p>下表严格区分“品牌公开宣称”“参考资料提及”与“待核实”，未由本站逐端实测安装前不标为已实测确认。</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">客户端 / 系统</th><th scope="col">当前核验口径</th></tr></thead>
+            <tbody>{clientRows.map(([client, status]) => <tr><th scope="row">{client}</th><td>{status}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p><strong>兼容补充说明：</strong>{dossier.clients.note}</p>
+      </section>
+    </>
+  )}
+
   <section>
-    <h2 id="review-focus">{headings[2].text}</h2>
+    <h2 id="review-focus">{detail.focusTitle}</h2>
     <p>{detail.focus}</p>
     <p><strong>本篇关键边界：</strong>{profile.caution}</p>
   </section>
+
   <section>
-    <h2 id="verification">{headings[3].text}</h2>
-    <p>围绕“{profile.scenario}”，建议保留以下记录，再判断是否纳入自己的机场推荐清单。这些是核对方法，本站尚未把它们表述为已完成的测试。</p>
+    <h2 id="verification">按使用场景逐项核对</h2>
+    <p>围绕“{profile.scenario}”，建议保留以下记录，再判断是否纳入自己的候选清单。</p>
     <ol class="verification-list">{profile.evidencePlan.map((item, index) => <li><strong>{item}</strong><p>{detail.checks[index]}</p></li>)}</ol>
   </section>
+
   <section>
-    <h2 id="purchase-questions">{headings[4].text}</h2>
+    <h2 id="purchase-questions">付款前要问清的问题</h2>
     <ul>{profile.decisionQuestions.map((question) => <li>{question}？</li>)}</ul>
-    <p>请在套餐说明、帮助文档或工单回复中找到可保存的答案。{provider.promoCode ? `当前记录有优惠码 ${provider.promoCode}，还要核对适用套餐、续费金额与退款资格。` : `如果这些问题没有明确说明，${provider.name}应继续留在待核验名单。`}</p>
+    <p>请在套餐说明、帮助文档或工单回复中找到可保存的答案。{provider.promoCode ? `当前记录有优惠码 ${provider.promoCode}，还要核对适用套餐、续费金额与退款资格。` : `如果这些问题没有明确说明，应继续保留在待核验名单。`}</p>
   </section>
+
   <section>
-    <h2 id="next-step">{headings[5].text}</h2>
-    <p>{profile.conclusion} 可到<a href="/compare/">机场对比表</a>按价格、协议和平台继续筛选，在<a href="/reviews/">全部机场评测</a>中选择相近需求的候选，再参照<a href="/methodology/">评选与核验方法</a>统一比较条件。</p>
-    <p><a href={provider.affiliateUrl} target="_blank" rel="sponsored nofollow noopener">前往{provider.name}核对当前资料</a>。该入口为联盟链接，本站可能获得佣金；链接关系不改变资料核验状态。</p>
+    <h2 id="next-step">如何继续比较候选</h2>
+    <p>{profile.conclusion} 可到<a href="/compare/">机场对比表</a>按价格、协议和平台继续筛选，在<a href="/reviews/">全部机场评测</a>查看其他 12 家活跃品牌档案，或前往<a href="/reviews/edgenova/">边缘节点重点评测</a>了解全站主推方案。</p>
+    {provider.ctaEnabled ? (
+      <p><a href={provider.affiliateUrl} target="_blank" rel="sponsored nofollow noopener">前往 {provider.name} 官方注册入口核对实时套餐</a>。该入口含联盟参数，本站可能获得佣金；联盟关系不改变资料核验状态。</p>
+    ) : (
+      <p>本品牌已进入历史归档（ARCHIVED），不再提供推广注册链接。如需查找活跃机场服务，请返回<a href="/#ranking">首页品牌资料库</a>。</p>
+    )}
   </section>
 </ArticleLayout>
 
 <style>
-  .provider-summary { display: flex; align-items: center; gap: 1rem; padding: 1.25rem; background: var(--surface-soft, #f1f5f9); }
-  .provider-summary img { flex: 0 0 64px; object-fit: contain; }
-  .provider-summary strong { font-size: 1.15rem; }
+  .provider-summary { display: flex; align-items: center; gap: 1rem; padding: 1.25rem; background: var(--surface-soft, #f1f5f9); border-radius: 12px; }
+  .provider-summary img { flex: 0 0 64px; object-fit: contain; background: #fff; border-radius: 10px; padding: 4px; }
+  .provider-summary strong { font-size: 1.1rem; }
   .provider-summary p { margin: .3rem 0 0; font-size: .9rem; }
-  .provider-summary a { margin-left: auto; white-space: nowrap; font-weight: 700; }
+  .provider-summary a { margin-left: auto; white-space: nowrap; font-weight: 700; padding: 0.6rem 1rem; border-radius: 8px; background: var(--rank-blue, #1766cc); color: #fff; text-decoration: none; }
+  .archived-badge { margin-left: auto; white-space: nowrap; font-size: 0.85rem; font-weight: 700; padding: 0.45rem 0.85rem; border-radius: 8px; background: #e2e8f0; color: #475569; }
   .verification-list li + li { margin-top: 1rem; }
   .verification-list p { margin-top: .35rem; }
   @media (max-width: 600px) {
     .provider-summary { flex-wrap: wrap; padding: 1rem; }
     .provider-summary > div { flex: 1; min-width: 160px; }
-    .provider-summary a { margin-left: 0; }
+    .provider-summary a, .archived-badge { margin-left: 0; }
   }
 </style>

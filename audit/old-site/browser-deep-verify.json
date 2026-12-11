@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "yunjiexian",
+    "startUrl": "https://youxia01.yunjiexianaff.com/#/?code=XSJTV7XT",
+    "finalUrl": "https://rasedgw.yunjie162.lol/#/login",
+    "title": "云界线",
+    "inputs": "email:请输入注册邮箱, password:请输入您的密码, checkbox:remember",
+    "apiErrors": [
+      "404 https://rasedgw.yunjie162.lol/api/v1/passport/comm/config"
+    ],
+    "text": "云界线 身份认证中心 邀请已解锁 快速开通 登录 注册 找回密码 登录账户 欢迎回来 · 请输入您的账号信息 邮箱地址 登录密码 忘记密码？ 7 天内自动登录 立即登录 还没有账号？去注册"
+  },
+  {
+    "slug": "liulianyun",
+    "startUrl": "http://853vip01.liulianyunaff.com/#/?code=cFwn3C3v",
+    "error": "page.goto: Timeout 25000ms exceeded.",
+    "apiErrors": []
+  },
+  {
+    "slug": "edgenova",
+    "startUrl": "https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9",
+    "finalUrl": "https://wevdi4jv.lonka.click/#/register?code=WWiIvxL9",
+    "title": "边缘节点",
+    "inputs": "email:请输入您的邮箱地址, password:请输入密码（至少8位）, password:请再次输入密码, text:如有邀请码请输入, checkbox:agreeTerms",
+    "apiErrors": [
+      "404 https://wevdi4jv.lonka.click/api/v1/passport/comm/config"
+    ],
+    "text": "Create Account 边缘节点 创建新账户 填写邮箱与密码即可开始使用，若带有邀请码会自动填入表单。 邮箱地址 密码 确认密码 邀请码 我已阅读并同意 服务条款 和 隐私政策 创建账户 已有账户？ 立即登录"
+  },
+  {
+    "slug": "jilianyun",
+    "startUrl": "https://vipmjj01.jlyvipaff.com/#/?code=Uc4Y2yl5",
+    "finalUrl": "https://huirsf.jilianat.my/#/home?code=Uc4Y2yl5",
+    "title": "极连云",
+    "inputs": "email:请输入您的邮箱地址, password:请输入密码（至少8位）, password:请再次输入密码, text:如有邀请码请输入, checkbox:agreeTerms",
+    "apiErrors": [
+      "404 https://huirsf.jilianat.my/api/v1/passport/comm/config",
+      "404 https://huirsf.jilianat.my/api/v1/passport/comm/config"
+    ],
+    "text": "极连云 专业的节点会员管理平台 高速稳定 全球节点，极速体验 安全可靠 企业级加密，隐私保护 24/7 支持 专业客服，随时在线 创建账户 注册新的账户 登录 注册 邮箱地址 * 密码 * 确认密码 * 邀请码（可选） 我已阅读并同意 服务条款 和 隐私政策 创建账户 已有账户？ 立即登录"
+  }
+]

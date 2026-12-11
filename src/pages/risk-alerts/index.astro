@@ -1,13 +1,21 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { providers } from '@/data/providers';
+import { providers, archivedProviders, updatedAt } from '@/data/providers';
 const checked = providers.filter((provider) => provider.status !== '尚未验证');
 ---
-<BaseLayout title="机场跑路预警：服务异常、退款与长期套餐风险检查" description="机场跑路预警与风险检查页面，说明域名变更、客服失联、长期异常、退款争议和大额促销等风险信号。没有可靠证据时不会给具体商家贴上跑路标签。">
+<BaseLayout title="机场跑路预警：服务异常、退款、长周期倒挂与历史品牌归档" description="机场跑路预警与风险检查页面，说明域名变更、客服失联、长周期价格倒挂、退款争议等风险信号，并记录12家活跃品牌与3家历史归档品牌状态。" updatedAt={updatedAt}>
   <article class="knowledge-page risk-page">
     <nav class="breadcrumb"><a href="/">首页</a> / 机场跑路预警</nav>
-    <header class="knowledge-hero"><div><h1>机场跑路预警与风险检查</h1><p>这里记录可以核对的异常信息和风险信号，不根据传言给服务商定性。没有公告、持续记录或可靠来源时，只标为“尚未验证”。</p></div><aside><strong>当前原则</strong><p>本站目前没有基于原始证据发布具体服务商“已跑路”的结论。</p></aside></header>
-    <section class="risk-signal-section"><h2>需要提高警惕的信号</h2><div><article><h3>入口和域名频繁变化</h3><p>单次换域名不能证明跑路，但若同时缺少公告、历史入口失效，应保存记录并暂停长期续费。</p></article><article><h3>客服长期失联</h3><p>如果付款、工单和公告渠道同时停止响应，应先停止追加付款，并保留订单与沟通记录。</p></article><article><h3>异常大额促销</h3><p>突然推出超低价多年套餐或“永久套餐”会把更多运营风险转移给用户。</p></article><article><h3>持续大范围不可用</h3><p>需要记录开始时间、影响范围和官方回应。短时故障与长期中断不能混为一谈。</p></article></div></section>
-    <section class="risk-status"><header><h2>本站资料状态</h2><p>“资料已核对”仅表示第三方页面信息已整理，不代表本站确认服务稳定或不会停止运营。</p></header><div>{providers.map((provider) => <a href={`/reviews/${provider.slug}/`}><strong>{provider.name}</strong><span>{provider.status}</span><small>{provider.sourceCheckedAt ? `资料日期 ${provider.sourceCheckedAt}` : '等待进一步核验'}</small></a>)}</div><p>当前有 {checked.length} 家服务存在可引用的第三方公开资料；速度、退款、持续运营和实时可用性仍需单独核验。</p></section>
+    <header class="knowledge-hero"><div><h1>机场跑路预警与风险检查</h1><p>这里记录可以核对的异常信息和风险信号，不根据传言给服务商定性。没有公告、持续记录或可靠来源时，只标为“待核实”。</p></div><aside><strong>当前原则</strong><p>本站不凭主观猜测发布“已跑路”结论，但明确提示长周期预付风险与多口径价格冲突。</p></aside></header>
+    <section class="risk-signal-section"><h2>需要提高警惕的信号</h2><div><article><h3>入口和域名频繁变化</h3><p>单次换域名不能证明跑路，但若同时缺少公告、历史入口失效，应保存记录并暂停长期续费。</p></article><article><h3>客服长期失联</h3><p>如果付款、工单和公告渠道同时停止响应，应先停止追加付款，并保留订单与沟通记录。</p></article><article><h3>异常大额促销与价格倒挂</h3><p>部分品牌存在年付贵于两次半年付等倒挂现象，且“永久套餐”会把更多运营风险转移给用户。</p></article><article><h3>持续大范围不可用</h3><p>需要记录开始时间、影响范围和官方回应。短时故障与长期中断不能混为一谈。</p></article></div></section>
+    <section class="risk-status">
+      <header><h2>12 家活跃品牌资料核验状态</h2><p>“部分核验”或“第三方资料已核对”不代表本站确认服务长期稳定或不会停止运营。</p></header>
+      <div>{providers.map((provider) => <a href={`/reviews/${provider.slug}/`}><strong>{provider.name}</strong><span>{provider.status}</span><small>更新于 {provider.updatedAt}</small></a>)}</div>
+      <p>当前 {checked.length} 家活跃品牌均附带来源与核验日期；实时结算价格、退款与持续可用性仍需购买前核实。</p>
+    </section>
+    <section class="risk-status" style="margin-top: 2rem;">
+      <header><h2>历史品牌归档（ARCHIVED）</h2><p>以下旧站历史品牌已停用注册入口推广，仅保留历史档案页面供检索核对。</p></header>
+      <div>{archivedProviders.map((provider) => <a href={`/reviews/${provider.slug}/`}><strong>{provider.name}</strong><span>ARCHIVED</span><small>历史快照 {provider.updatedAt}</small></a>)}</div>
+    </section>
   </article>
 </BaseLayout>

@@ -1,0 +1,17 @@
+brand,slug,conflict_field,source_a,value_a,source_b,value_b,resolution,status
+边缘节点 EdgeNova,edgenova,限时年付价格,品牌档案V3.0 / jichangssr.vip,¥98/年（45GB/月）,fanqiangjichang.cc,¥89/年,保留¥98/年为主口径并标注¥89/年差异提示，以结账页为准,CONFLICT
+边缘节点 EdgeNova,edgenova,不限时流量包,品牌档案V3.0 / jichangssr.vip,¥100/100GB 与 ¥399/450GB（重置冲突）,fanqiangjichang.cc,¥168/200GB,双口径并列展示并提示结账核实,CONFLICT
+极连云,jilianyun,常规年付价格,品牌档案V3.0,¥183.6 / ¥367 / ¥732 / ¥1468.8,fanqiangjichang.cc / jichangssr.vip,¥172.8 / ¥307.2 / ¥585.6 / ¥1171.2,保留档案口径并标注参考站差异与周期倒挂风险,CONFLICT
+极连云,jilianyun,不限时套餐价格,品牌档案卡片,¥399（600GB 待核实）,品牌档案正文,¥680（重置 ¥612）,标注为待核实冲突项，不擅自合并,PENDING_VERIFY
+光年梯,guangnianti,常规年付价格,品牌档案V3.0,¥160 / ¥320 / ¥667 / ¥1248,fanqiangjichang.cc / jichangssr.vip,¥172.8 / ¥326.4 / ¥652.8 / ¥1248,双口径留档，提醒按结账页实付为准,CONFLICT
+光年梯,guangnianti,支持协议,品牌档案V3.0,VLESS,fanqiangjichang.cc / jichangssr.vip,VLESS / Trojan / Hysteria2,并列展示并提醒以订阅下发为准,CONFLICT
+速界,speedworld,月流量配额,品牌档案V3.0,130GB / 260GB / 550GB / 1000GB,fanqiangjichang.cc / jichangssr.vip,150GB / 300GB / 600GB / 1200GB,以保守配额为主并标注参考站差异,CONFLICT
+速界,speedworld,超速版周期价格,品牌档案V3.0,半年付 ¥270（两次 ¥540）,品牌档案V3.0,年付 ¥560,标注年付倒挂提醒，下单前需自行核算,CONFLICT
+快狸,kuaili,线路架构,品牌档案V3.0,IEPL 专线,fanqiangjichang.cc / jichangssr.vip,BGP 三网优化中转 + 专线备份,双口径留档，标为待官网面板核实,CONFLICT
+快狸,kuaili,iOS 客户端支持,品牌档案V3.0,未列 iOS（仅 Win/Mac/Android）,fanqiangjichang.cc / jichangssr.vip,提及 iOS / Shadowrocket,明确标记 iOS 支持需购买前单独确认,PENDING_VERIFY
+大佬云,dalaoyun,月付起步价,品牌档案V3.0,¥19.99/月（100GB 财云福利版）,fanqiangjichang.cc / jichangssr.vip,原价 ¥23/月（7折 ¥16.10/月起）,主推档案口径并同时展示参考站 7 折口径,CONFLICT
+云界线,yunjiexian,具体月流量与长周期价,fanqiangjichang.cc / jichangssr.vip,仅录原价 ¥22（7折 ¥15.40 起）,官网商店,需登录注册后查看实时档位,明确标注月流量与长周期价格待官网商店核实,PENDING_VERIFY
+环球梯,huanqiuti,具体月流量与长周期价,fanqiangjichang.cc / jichangssr.vip,仅录原价 ¥22（7折 ¥15.40 起）,官网商店,需登录注册后查看实时档位,明确标注待核实，不编造流量数字,PENDING_VERIFY
+闪电鼠,shandianshu,具体月流量与长周期价,fanqiangjichang.cc / jichangssr.vip,仅录原价 ¥22（7折 ¥15.40 起）,官网商店,需登录注册后查看实时档位,明确标注待核实，不编造流量数字,PENDING_VERIFY
+榴莲云,liulianyun,具体月流量与长周期价,fanqiangjichang.cc / jichangssr.vip,仅录原价 ¥24（7折 ¥16.80 起）,官网商店,需登录注册后查看实时档位,明确标注待核实，并提示 HTTP 入口特性,PENDING_VERIFY
+神行加速,shenxingjiasu,具体月流量与长周期价,fanqiangjichang.cc / jichangssr.vip,仅录原价 ¥23（7折 ¥16.10 起）,官网商店,需登录注册后查看实时档位,明确标注待核实，不编造流量数字,PENDING_VERIFY

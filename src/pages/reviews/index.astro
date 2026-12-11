@@ -1,44 +1,52 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { providers } from '@/data/providers';
+import { providers, archivedProviders, updatedAt } from '@/data/providers';
 import { profileBySlug } from '@/data/reviewProfiles';
 ---
-<BaseLayout title="2026 机场推荐评测大全：15 家机场加速器价格、协议与选择指南" description="2026 机场推荐评测大全，汇总 15 家机场加速器的公开价格、协议、平台支持、线路说明与使用门槛。区分第三方资料、编辑分析和尚未验证的信息，帮助新手对比选择。">
+<BaseLayout title="2026–2027 机场推荐评测大全：12 家活跃品牌档案与历史归档" description="2026–2027 机场评测大全，汇总 12 家活跃机场品牌的完整套餐表、线路架构、客户端兼容与购买注意事项，并保留 3 家旧站历史品牌档案。" updatedAt={updatedAt}>
   <article class="review-index">
     <header class="review-index-hero">
       <div class="review-hero-copy">
-        <h1>2026 机场推荐评测大全：15 家机场加速器深度分析</h1>
-        <p class="review-hero-lede">从价格、协议、客户端支持、线路说明和信息透明度出发，逐一整理常见机场服务。页面不会把宣传材料包装成实测结论，未取得原始证据的项目会明确标注。</p>
+        <h1>2026–2027 机场品牌评测大全：12 家活跃品牌与历史归档</h1>
+        <p class="review-hero-lede">从套餐梯度、协议支持、客户端兼容性、线路架构和资料透明度出发，逐一整理品牌档案。全站仅设边缘节点为唯一主推，其余 11 家活跃品牌平权收录。</p>
         <nav class="review-hero-actions" aria-label="机场评测快捷入口">
-          <a href="#all-reviews">查看全部评测</a>
+          <a href="#all-reviews">查看活跃品牌评测</a>
+          <a href="#archived-reviews">查看历史归档</a>
           <a href="/methodology/">了解评选方法</a>
         </nav>
       </div>
       <aside class="review-hero-summary" aria-label="本页评测范围">
         <strong>本页覆盖</strong>
         <dl>
-          <div><dt>收录服务</dt><dd>15 家</dd></div>
-          <div><dt>重点维度</dt><dd>价格 · 协议 · 平台</dd></div>
-          <div><dt>信息原则</dt><dd>来源与判断分开</dd></div>
+          <div><dt>活跃品牌</dt><dd>{providers.length} 家</dd></div>
+          <div><dt>历史归档</dt><dd>{archivedProviders.length} 家</dd></div>
+          <div><dt>资料更新</dt><dd>{updatedAt}</dd></div>
         </dl>
-        <p>榜单顺序不等于绝对质量承诺，购买前应再次查看商家当前套餐与退款条款。</p>
+        <p>目录顺序不代表性能实测名次，购买前请再次核对商家实时套餐与退款条款。</p>
       </aside>
     </header>
     <div class="review-method-strip">
-      <div><strong>公开资料</strong><span>用于整理价格、协议和平台等候选信息</span></div>
-      <div><strong>编辑分析</strong><span>用于解释选择门槛、适用场景与潜在风险</span></div>
-      <div><strong>验证边界</strong><span>没有原始记录的速度与稳定性不写成实测结果</span></div>
+      <div><strong>公开与参考资料</strong><span>整理套餐、协议、线路与来源口径差异</span></div>
+      <div><strong>编辑分析</strong><span>解释选择门槛、周期倒挂与适用场景</span></div>
+      <div><strong>验证边界</strong><span>未实测的速度、延迟与可用率不写成已测结论</span></div>
     </div>
+
     <section class="review-directory" id="all-reviews" aria-labelledby="review-directory-title">
-      <header><div><h2 id="review-directory-title">全部机场评测</h2><p>按本站机场推荐榜单顺序排列，每家服务均有独立分析页面。</p></div><a href="/compare/">打开机场对比</a></header>
+      <header>
+        <div>
+          <h2 id="review-directory-title">12 家活跃机场品牌评测</h2>
+          <p>重点推荐：边缘节点 EdgeNova；其余 11 家按统一品牌资料库顺序展示。</p>
+        </div>
+        <a href="/compare/">打开机场对比</a>
+      </header>
       <div class="review-list">
         {providers.map((provider) => {
           const profile = profileBySlug[provider.slug];
           return <a class="review-list-item" href={`/reviews/${provider.slug}/`}>
-            <span class="review-rank"><small>排名</small>{provider.rank}</span>
+            <span class="review-rank"><small>{provider.isFeatured ? '主推' : '目录'}</small>{String(provider.rank).padStart(2, '0')}</span>
             <span class="review-logo"><img src={provider.logoUrl} alt={`${provider.name} Logo`} width="76" height="76" loading="lazy" /></span>
             <div class="review-list-copy">
-              <h2>{provider.name} 机场评测</h2>
+              <h3>{provider.name}（{provider.englishName}）</h3>
               <p>{profile.positioning}</p>
               <div class="review-list-meta">
                 <span>{provider.startingPrice ? `${provider.startingPrice}${provider.billingCycle ?? ''}` : '价格待核验'}</span>
@@ -47,6 +55,34 @@ import { profileBySlug } from '@/data/reviewProfiles';
               </div>
             </div>
             <span class="review-read">查看深度评测 <b aria-hidden="true">→</b></span>
+          </a>;
+        })}
+      </div>
+    </section>
+
+    <section class="review-directory" id="archived-reviews" aria-labelledby="archived-directory-title" style="margin-top: 3rem;">
+      <header>
+        <div>
+          <h2 id="archived-directory-title">历史品牌档案（ARCHIVED）</h2>
+          <p>保留旧站瞬云、云图、鲲鹏加速历史档案页以维护资产与内链，已停用旧注册入口主动推广。</p>
+        </div>
+      </header>
+      <div class="review-list">
+        {archivedProviders.map((provider) => {
+          const profile = profileBySlug[provider.slug];
+          return <a class="review-list-item" href={`/reviews/${provider.slug}/`}>
+            <span class="review-rank"><small>归档</small>—</span>
+            <span class="review-logo"><img src={provider.logoUrl} alt={`${provider.name} Logo`} width="76" height="76" loading="lazy" /></span>
+            <div class="review-list-copy">
+              <h3>{provider.name}（历史档案）</h3>
+              <p>{profile.positioning}</p>
+              <div class="review-list-meta">
+                <span>ARCHIVED</span>
+                <span>已停用推广入口</span>
+                <span>快照 {provider.updatedAt}</span>
+              </div>
+            </div>
+            <span class="review-read">查看历史档案 <b aria-hidden="true">→</b></span>
           </a>;
         })}
       </div>

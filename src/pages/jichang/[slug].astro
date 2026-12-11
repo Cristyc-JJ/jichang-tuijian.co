@@ -1,5 +1,5 @@
 ---
-import { providers, type Provider } from '@/data/providers';
+import { allProviders as providers, type Provider } from '@/data/providers';
 
 export function getStaticPaths() {
   return providers.map((provider) => ({ params: { slug: provider.slug }, props: { provider } }));

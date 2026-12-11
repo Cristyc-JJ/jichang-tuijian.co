@@ -1,20 +1,11 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ProviderList from '@/components/ProviderList.astro';
-import CardSwap from '@/components/CardSwap.astro';
-import { providers } from '@/data/providers';
+import { providers, featuredProvider, updatedAt } from '@/data/providers';
 import { guides } from '@/data/guides';
 const guideEntries = Object.entries(guides);
-const startCards = providers.slice(0, 3).map((provider) => ({
-  label: `榜单第 ${provider.rank} 名`,
-  title: provider.name,
-  description: provider.summary,
-  href: provider.affiliateUrl,
-  action: '访问机场官网',
-  image: provider.logoUrl,
-  status: provider.status,
-  external: true,
-}));
+const edgenovaPlans = featuredProvider.dossier?.plans.slice(0, 4) ?? [];
+
 const topics = [
   ['/guides/jichang-vs-vpn/', '机场与 VPN 区别', '先理解服务形态、客户端和信任模型。'],
   ['/guides/clash-getting-started/', 'Clash 新手入门', '从订阅导入到基础连接的完整步骤。'],
@@ -24,71 +15,70 @@ const topics = [
   ['/guides/refund-and-risk/', '退款与跑路风险', '识别长期套餐、退款和运营中断风险。']
 ];
 
-// FAQ 结构化数据
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
     {
       '@type': 'Question',
-      name: '什么是机场推荐？',
+      name: '2026–2027 机场推荐应该如何筛选？',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: '机场推荐是指对提供代理服务的机场加速器进行评测和推荐。我们对比15款机场的价格、协议（V2Ray、Trojan、Shadowsocks等）、线路类型（IEPL、IPLC专线）和平台支持，帮助用户选择稳定、便宜、高速的机场服务。'
+        text: '先确定常用设备（Windows、macOS、Android 或 iOS）、月度流量需求和预算上限，再核对套餐价格、协议兼容（V2Ray、VLESS、Trojan、Shadowsocks）和线路资料。首次购买建议先选择月付或体验小包，在自己的网络环境下验证后再决定是否续费。'
       }
     },
     {
       '@type': 'Question',
-      name: '如何选择稳定的机场？',
+      name: '为什么首页重点推荐边缘节点 EdgeNova？',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: '优先检查常用网络下的连接成功率、延迟波动、丢包和故障恢复。IEPL/IPLC 只是线路资料，不能自动证明稳定。建议短周期购买并在多个晚高峰验证。'
+        text: '边缘节点 EdgeNova 是本站当前唯一主推品牌，公开资料涵盖 ¥15 体验月付、¥22 标准月付、¥98 限时年付及不限时流量包，标注全线 IPLC 与 1x 倍率。其余 11 家品牌均收入普通品牌资料库，展示顺序不代表性能实测排名。'
       }
     },
     {
       '@type': 'Question',
-      name: '便宜机场推荐有哪些？',
+      name: '便宜机场推荐有哪些注意事项？',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: '可以在机场对比页按公开起价筛选，再核对有效流量、节点倍率、客户端费用和计费周期。历史起价不等于当前结算价格，首次购买宜用短周期验证。'
+        text: '可以在机场对比页按公开起价筛选，再核对有效流量、节点倍率、重置规则和优惠码条件。部分品牌存在不同来源的价格口径差异或长周期倒挂，下单前应以官网实时结算页为准。'
       }
     },
     {
       '@type': 'Question',
-      name: '机场和VPN有什么区别？',
+      name: '机场和传统 VPN 有什么区别？',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: '机场通常提供节点订阅，需要兼容的代理客户端；传统 VPN 通常由服务商提供统一应用与隧道连接。速度和隐私取决于具体线路、协议、客户端与运营方，不能按产品类别直接判定。'
+        text: '机场通常提供节点订阅，需配合 Clash Verge Rev、Mihomo、Shadowrocket 或 v2rayN 等客户端使用；传统 VPN 通常提供官方统一应用。隐私与稳定性取决于具体运营方、协议、线路和客户端维护，不能仅凭类别下结论。'
       }
     },
     {
       '@type': 'Question',
-      name: '机场推荐排行榜如何排序？',
+      name: '品牌资料库的排序代表速度排名吗？',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: '我们的机场推荐排行榜综合考虑：价格性价比、线路类型（IEPL/IPLC）、支持协议、平台兼容性、节点数量、第三方口碑等因素。排序基于编辑判断，不等于速度实测排名。所有数据来源均标注清楚。'
+        text: '不代表。品牌资料库中的 12 家活跃品牌按编辑目录顺序展示，未在同条件、同运营商和同时段下完成全量测速对比。所有第三方宣传数据与待核实字段均在详情页单独标注。'
       }
     }
   ]
 };
 
-// 首页面包屑
 const breadcrumbs = [
   { name: '首页', url: '/' },
-  { name: '机场推荐排行榜', url: '/#ranking' }
+  { name: '2026–2027 机场推荐', url: '/#ranking' }
 ];
 ---
 <BaseLayout
-  title="2026机场推荐｜机场推荐排行榜：稳定机场、便宜机场、高速机场怎么选（11月更新）"
-  description="2026年11月最新机场推荐排行榜，精选15款稳定机场加速器推荐，对比机场价格、协议、IEPL/IPLC专线和平台支持。提供机场推荐指南、Clash教程与机场连接排查，帮助选择适合的稳定便宜机场。"
+  title="2026–2027机场推荐｜边缘节点重点推荐与12家机场品牌资料库（12月更新）"
+  description="2026–2027年12月机场推荐门户，全站唯一主推边缘节点 EdgeNova，并完整收录12家活跃机场品牌档案、套餐价格、IPLC/IEPL线路与客户端兼容资料，提供机场对比与Clash教程。"
   structuredData={faqSchema}
   breadcrumbs={breadcrumbs}
+  updatedAt={updatedAt}
 >
   <section class="nimbus-cover">
     <img
       class="nimbus-cover-photo"
       src="https://i.ibb.co/20wKPN2S/ab39b4e139670150d290ce25ca3f21f6.jpg"
-      alt="2026机场推荐排行榜 - 稳定机场、便宜机场、高速机场加速器推荐"
+      alt="2026–2027机场推荐 - 边缘节点重点推荐与机场品牌资料库"
       width="1920"
       height="1080"
       fetchpriority="high"
@@ -97,39 +87,130 @@ const breadcrumbs = [
     <div class="nimbus-cover-bg" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="nimbus-cover-inner">
       <div class="nimbus-cover-copy">
-        <p data-hero-reveal><span></span>2026 年 11 月更新</p>
-        <h1 data-hero-reveal><span>2026 机场推荐排行榜：</span><span>稳定机场、便宜机场、高速机场怎么选</span></h1>
-        <div class="nimbus-cover-answer" data-hero-reveal>2026年11月更新的机场推荐排行榜，精选15款机场加速器推荐。对比稳定机场的价格、IEPL/IPLC专线、V2Ray/Trojan协议与平台支持，帮助判断便宜机场和高速机场应如何选择。</div>
-        <div class="rank-hero-actions" data-hero-reveal><a class="rank-primary" href="#ranking">开始查看榜单</a><a href="/guides/jichang-vs-vpn/">第一次使用</a></div>
-        <dl class="nimbus-stats" data-hero-reveal><div><dt>{providers.length}</dt><dd>款服务</dd></div><div><dt>{guideEntries.length}</dt><dd>篇教程</dd></div><div><dt>0</dt><dd>条虚构实测</dd></div></dl>
+        <p data-hero-reveal><span></span>{updatedAt} 资料更新</p>
+        <h1 data-hero-reveal><span>2026–2027 机场推荐：</span><span>边缘节点重点介绍与 12 家品牌资料库</span></h1>
+        <div class="nimbus-cover-answer" data-hero-reveal>全站唯一主推边缘节点 EdgeNova，并整理 12 家活跃机场品牌与 3 家历史归档档案的套餐价格、IPLC/IEPL 线路、协议与客户端支持。所有参考资料与待核实字段分开标注，不虚构实测数据。</div>
+        <div class="rank-hero-actions" data-hero-reveal><a class="rank-primary" href="#featured-edgenova">查看边缘节点介绍</a><a href="/compare/">进入套餐对比</a></div>
+        <dl class="nimbus-stats" data-hero-reveal><div><dt>{providers.length}</dt><dd>家活跃品牌</dd></div><div><dt>{guideEntries.length}</dt><dd>篇客户端与科普</dd></div><div><dt>0</dt><dd>条虚构实测</dd></div></dl>
       </div>
     </div>
   </section>
-  <section class="start-section swap-section">
-    <div class="swap-section-copy" data-reveal>
-      <p>机场推荐 · 重点候选</p>
-      <h2>2026 稳定机场推荐前三名</h2>
-      <div class="swap-section-lead">
-        <p>EdgeNova、光年梯与极连云是当前机场推荐榜单中的三款重点稳定机场推荐候选。右侧集中展示这些机场推荐的公开起价、支持协议、适用平台与 IEPL/IPLC 专线信息，便于先筛选，再进入完整机场推荐排行榜逐项比较。</p>
-        <p>机场推荐顺序属于编辑整理，不等于速度实测排名。价格和服务参数来自第三方公开资料，购买前仍应在商家页面确认当前套餐。建议优先选择月付等短周期试用，验证稳定性后再考虑长期套餐。</p>
+
+  <section class="start-section featured-brand-section" id="featured-edgenova" aria-labelledby="featured-title">
+    <div class="featured-brand-grid">
+      <div class="featured-brand-main" data-reveal>
+        <div class="featured-brand-head">
+          <img src={featuredProvider.logoUrl} alt={`${featuredProvider.name} Logo`} width="68" height="68" loading="eager" />
+          <div>
+            <p class="featured-kicker">全站唯一主推品牌 · 重点推荐</p>
+            <h2 id="featured-title">2026–2027机场推荐｜边缘节点重点介绍</h2>
+          </div>
+        </div>
+        <p class="featured-lead">{featuredProvider.summary}</p>
+        <div class="featured-specs">
+          <div><strong>线路资料</strong><span>{featuredProvider.dossier?.lineInfo.iplc} · {featuredProvider.dossier?.lineInfo.multiplierNote}</span></div>
+          <div><strong>节点覆盖</strong><span>{featuredProvider.dossier?.lineInfo.regions}</span></div>
+          <div><strong>客户端兼容</strong><span>Clash、Mihomo、Clash Verge Rev、Shadowrocket、v2rayN（参考资料提及），支持 Windows / macOS / iOS / Android</span></div>
+          <div><strong>购买注意事项</strong><span>{featuredProvider.dossier?.refundPolicy} AI 工具访问建议避开香港节点；限时年付与不限时包在参考站存在不同口径，下单请以官网结算页为准。</span></div>
+        </div>
+        <div class="swap-section-actions">
+          <a class="rank-primary" href={featuredProvider.affiliateUrl} target="_blank" rel="sponsored nofollow noopener">前往边缘节点官方注册</a>
+          <a href={`/reviews/${featuredProvider.slug}/`}>阅读边缘节点独立评测</a>
+        </div>
       </div>
-      <dl class="swap-section-facts">
-        <div><dt>3 款</dt><dd>重点机场推荐</dd></div>
-        <div><dt>15 款</dt><dd>完整机场收录</dd></div>
-        <div><dt>2026-11-03</dt><dd>资料核对</dd></div>
-      </dl>
-      <div class="swap-section-actions"><a class="rank-primary" href="#ranking">查看完整机场推荐榜单</a><a href="/methodology/">了解机场推荐排序说明</a></div>
+
+      <aside class="featured-brand-plans" data-reveal aria-label="边缘节点已核实套餐摘要">
+        <h3>边缘节点已核实套餐参考</h3>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>套餐</th><th>周期/价格</th><th>流量</th><th>倍率</th></tr>
+            </thead>
+            <tbody>
+              {edgenovaPlans.map((plan) => (
+                <tr>
+                  <td>{plan.planName}</td>
+                  <td>{plan.monthly !== '—' ? `月付 ${plan.monthly}` : plan.yearly !== '—' ? `年付 ${plan.yearly}` : plan.oneTime}</td>
+                  <td>{plan.monthlyTraffic}</td>
+                  <td>{plan.multiplier}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="featured-plan-note">优惠码参考：<code>{featuredProvider.promoCode}</code>（体验小包不参加）。数据更新时间：<time datetime={featuredProvider.updatedAt}>{featuredProvider.updatedAt}</time>。</p>
+      </aside>
     </div>
-    <CardSwap items={startCards} delay={4000} cardDistance={52} verticalDistance={38} depth={80} skewAmount={4} visibleCards={3} cardRadius={18} speed={0.7} dim={0.5} autoplay pauseOnHover draggable />
   </section>
+
   <section class="rank-section" id="ranking">
     <header class="rank-section-head">
-      <div><p>2026 年 11 月更新</p><h2>2026 机场推荐排行榜 - 稳定机场加速器推荐</h2><span class="rank-section-summary">完整收录 15 款稳定机场加速器推荐，集中比较机场公开价格、V2Ray/Trojan/Shadowsocks 支持协议、IEPL/IPLC 专线类型和适用平台。帮助查找稳定机场推荐、便宜机场推荐、高速机场推荐的候选服务。榜单不把第三方宣传数据当作本站实测。</span></div>
+      <div>
+        <p>{updatedAt} 更新 · 品牌目录</p>
+        <h2>重点推荐：边缘节点｜机场品牌资料库（12 家）</h2>
+        <span class="rank-section-summary">全站仅设边缘节点为唯一主推；其余 11 家品牌均按统一目录顺序收录于品牌资料库，不设第二、第三推荐位，目录顺序不代表速度或稳定性排名。</span>
+      </div>
+      <div class="rank-head-links">
+        <a href="/compare/">打开套餐比较表</a>
+        <a href="/reviews/">查看全部评测</a>
+      </div>
     </header>
-    <ProviderList providers={providers} /><p class="no-results" data-no-results hidden>没有找到对应机场服务。</p>
+    <ProviderList providers={providers} />
+    <p class="no-results" data-no-results hidden>没有找到对应机场服务。</p>
   </section>
-  <section class="choice-section" id="choose"><header data-reveal><p>机场推荐选择逻辑</p><h2>选择稳定机场不只看价格，先看使用条件</h2></header><div class="choice-grid"><article data-reveal><strong>新手机场推荐</strong><h3>先确认客户端支持</h3><p>检查 Windows、macOS、Android 或 iOS 是否有可理解的机场教程，再购买短周期套餐测试。</p><a href="/guides/clash-getting-started/">查看 Clash 机场入门</a></article><article data-reveal><strong>流媒体机场推荐</strong><h3>按日期验证解锁可用性</h3><p>流媒体解锁状态会变化。一次成功不能证明长期可用，也不能代表所有机场节点。</p><a href="/guides/streaming-and-ai/">查看机场解锁验证方法</a></article><article data-reveal><strong>游戏机场推荐</strong><h3>关注延迟和丢包率</h3><p>带宽数字不能替代延迟、抖动、路由和晚高峰稳定性测试。选择低延迟 IEPL 专线机场。</p><a href="/guides/speed-and-latency/">理解机场速度指标</a></article><article data-reveal><strong>办公机场推荐</strong><h3>评估中断风险</h3><p>普通机场不等于企业专线。关键业务需要备用连接和合规评估。</p><a href="/guides/cross-border-work/">阅读机场办公指南</a></article></div></section>
-  <section class="rank-section topic-section" id="topics"><header class="rank-section-head"><div><p>机场推荐教程中心</p><h2>从机场选购前判断，到机场连接失败排查</h2></div><a href="/guides/">浏览全部机场教程</a></header><div class="topic-list">{topics.map(([href, title, description]) => <a href={href} data-reveal><div><h3>{title}</h3><p>{description}</p></div><b>阅读</b></a>)}</div></section>
-  <section class="trust-section"><div data-reveal><p>机场推荐编辑原则</p><h2>商家信息、编辑判断与机场实测结果分开写</h2></div><div class="trust-points"><p data-reveal><strong>尚未验证标注</strong>缺少可靠证据的机场价格、节点、速度、退款或解锁信息，不推测、不补写。</p><p data-reveal><strong>联盟关系透明</strong>机场推荐的联盟关系在页面和按钮附近说明，外链使用 sponsored 与 nofollow 属性。</p><p data-reveal><strong>风险明确说明</strong>不承诺机场绝对安全、永久稳定、100% 匿名或永不跑路。</p></div></section>
-  <section class="rank-section homepage-faq" aria-labelledby="home-faq"><h2 id="home-faq">机场推荐常见问题</h2><div class="reading-faq">{faqSchema.mainEntity.map(item => <details><summary>{item.name}</summary><p>{item.acceptedAnswer.text}</p></details>)}</div><p><a href="/topics/">按预算、设备与用途查找 30 个机场推荐专题</a></p></section>
+
+  <section class="choice-section" id="choose">
+    <header data-reveal><p>机场推荐选择逻辑</p><h2>选择稳定机场不只看价格，先看使用条件</h2></header>
+    <div class="choice-grid">
+      <article data-reveal><strong>新手机场推荐</strong><h3>先确认客户端支持</h3><p>检查 Windows、macOS、Android 或 iOS 是否有可理解的机场教程，再购买短周期套餐测试。</p><a href="/guides/clash-getting-started/">查看 Clash 机场入门</a></article>
+      <article data-reveal><strong>流媒体机场推荐</strong><h3>按日期验证解锁可用性</h3><p>流媒体解锁状态会变化。一次成功不能证明长期可用，也不能代表所有机场节点。</p><a href="/guides/streaming-and-ai/">查看机场解锁验证方法</a></article>
+      <article data-reveal><strong>游戏机场推荐</strong><h3>关注延迟和丢包率</h3><p>带宽数字不能替代延迟、抖动、路由和晚高峰稳定性测试。</p><a href="/guides/speed-and-latency/">理解机场速度指标</a></article>
+      <article data-reveal><strong>办公机场推荐</strong><h3>评估中断风险</h3><p>普通机场不等于企业专线。关键业务需要备用连接和合规评估。</p><a href="/guides/cross-border-work/">阅读机场办公指南</a></article>
+    </div>
+  </section>
+
+  <section class="rank-section topic-section" id="topics">
+    <header class="rank-section-head"><div><p>最新文章与教程中心</p><h2>从机场选购前判断，到客户端配置与排障</h2></div><a href="/guides/">浏览全部教程</a></header>
+    <div class="topic-list">{topics.map(([href, title, description]) => <a href={href} data-reveal><div><h3>{title}</h3><p>{description}</p></div><b>阅读</b></a>)}</div>
+  </section>
+
+  <section class="trust-section">
+    <div data-reveal><p>机场推荐编辑原则</p><h2>商家信息、编辑判断与机场实测结果分开写</h2></div>
+    <div class="trust-points">
+      <p data-reveal><strong>待核实明确标注</strong>缺少可靠证据的速度、延迟、可用率或退款条款，不推测、不补写。</p>
+      <p data-reveal><strong>联盟关系透明</strong>品牌入口包含推广参数，已在页面和按钮附近说明，外链使用 sponsored 与 nofollow 属性。</p>
+      <p data-reveal><strong>历史档案保留</strong>瞬云、云图、鲲鹏加速等历史品牌保留归档页面，不删除有价值的旧站内容，也不再主动推广。</p>
+    </div>
+  </section>
+
+  <section class="rank-section homepage-faq" aria-labelledby="home-faq">
+    <h2 id="home-faq">机场推荐常见问题</h2>
+    <div class="reading-faq">{faqSchema.mainEntity.map(item => <details><summary>{item.name}</summary><p>{item.acceptedAnswer.text}</p></details>)}</div>
+    <p><a href="/topics/">按预算、设备与用途查找机场推荐专题</a> · <a href="/jichang/">查看完整品牌目录表</a></p>
+  </section>
 </BaseLayout>
+
+<style>
+  .featured-brand-section { padding-inline: max(20px, calc((100vw - var(--rank-max)) / 2)); }
+  .featured-brand-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 28px; align-items: start; background: var(--rank-paper); padding: clamp(22px, 3vw, 34px); border-radius: 20px; box-shadow: 0 20px 52px -40px rgba(15, 39, 72, 0.45); border: 1px solid rgba(23, 102, 204, 0.14); }
+  .featured-brand-main, .featured-brand-plans { min-width: 0; }
+  .featured-brand-plans .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .featured-brand-head { display: flex; align-items: center; gap: 16px; }
+  .featured-brand-head img { width: 68px; height: 68px; object-fit: contain; border-radius: 14px; background: #fff; padding: 6px; border: 1px solid rgba(15, 39, 72, 0.08); flex-shrink: 0; }
+  .featured-kicker { margin: 0 0 4px; font-size: 0.78rem; font-weight: 800; color: var(--rank-blue); }
+  .featured-brand-head h2 { margin: 0; font-size: clamp(1.35rem, 2.2vw, 1.85rem); line-height: 1.25; }
+  .featured-lead { margin: 14px 0 0; font-size: 0.94rem; line-height: 1.7; color: var(--rank-text); }
+  .featured-specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 18px 0; }
+  .featured-specs > div { padding: 11px 13px; border-radius: 10px; background: var(--rank-soft); font-size: 0.8rem; line-height: 1.5; }
+  .featured-specs strong { display: block; color: var(--rank-ink); margin-bottom: 3px; }
+  .featured-specs span { color: var(--rank-text); }
+  .featured-brand-plans { background: var(--rank-soft); padding: 18px; border-radius: 14px; }
+  .featured-brand-plans h3 { margin: 0 0 12px; font-size: 1rem; }
+  .featured-brand-plans table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+  .featured-brand-plans th, .featured-brand-plans td { padding: 7px 8px; text-align: left; border-bottom: 1px solid rgba(15, 39, 72, 0.08); }
+  .featured-plan-note { margin: 10px 0 0; font-size: 0.75rem; color: var(--rank-muted); }
+  .rank-head-links { display: flex; gap: 12px; flex-wrap: wrap; }
+  .rank-head-links a { font-size: 0.85rem; font-weight: 700; color: var(--rank-blue); text-decoration: none; }
+  @media (max-width: 960px) { .featured-brand-grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 600px) { .featured-specs { grid-template-columns: minmax(0, 1fr); } .featured-brand-head { flex-direction: column; align-items: flex-start; } }
+</style>

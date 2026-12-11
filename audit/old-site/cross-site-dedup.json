@@ -1,0 +1,122 @@
+{
+  "selfPages": 101,
+  "siblings": [
+    {
+      "name": "airportpro.pro",
+      "status": "SCANNED",
+      "pages": 77,
+      "dupTitlesCount": 0,
+      "dupH1sCount": 1,
+      "dupParasCount": 0,
+      "dupTitles": [],
+      "dupH1s": [
+        {
+          "text": "隐私政策",
+          "selfUrl": "/privacy/",
+          "sibUrl": "/privacy/"
+        }
+      ],
+      "dupParas": []
+    },
+    {
+      "name": "jichangvalue.blog",
+      "status": "SCANNED",
+      "pages": 72,
+      "dupTitlesCount": 0,
+      "dupH1sCount": 2,
+      "dupParasCount": 0,
+      "dupTitles": [],
+      "dupH1s": [
+        {
+          "text": "免责声明",
+          "selfUrl": "/disclaimer/",
+          "sibUrl": "/disclaimer/"
+        },
+        {
+          "text": "隐私政策",
+          "selfUrl": "/privacy/",
+          "sibUrl": "/privacy/"
+        }
+      ],
+      "dupParas": []
+    },
+    {
+      "name": "jiedianlab.cc",
+      "status": "SCANNED",
+      "pages": 56,
+      "dupTitlesCount": 0,
+      "dupH1sCount": 1,
+      "dupParasCount": 0,
+      "dupTitles": [],
+      "dupH1s": [
+        {
+          "text": "隐私政策",
+          "selfUrl": "/privacy/",
+          "sibUrl": "/privacy/"
+        }
+      ],
+      "dupParas": []
+    },
+    {
+      "name": "tizipro.top",
+      "status": "SCANNED",
+      "pages": 99,
+      "dupTitlesCount": 0,
+      "dupH1sCount": 2,
+      "dupParasCount": 0,
+      "dupTitles": [],
+      "dupH1s": [
+        {
+          "text": "免责声明",
+          "selfUrl": "/disclaimer/",
+          "sibUrl": "/disclaimer/"
+        },
+        {
+          "text": "隐私政策",
+          "selfUrl": "/privacy/",
+          "sibUrl": "/privacy/"
+        }
+      ],
+      "dupParas": []
+    },
+    {
+      "name": "vpnrank.blog",
+      "status": "SCANNED",
+      "pages": 65,
+      "dupTitlesCount": 0,
+      "dupH1sCount": 2,
+      "dupParasCount": 0,
+      "dupTitles": [],
+      "dupH1s": [
+        {
+          "text": "免责声明",
+          "selfUrl": "/disclaimer/",
+          "sibUrl": "/disclaimer/"
+        },
+        {
+          "text": "隐私政策",
+          "selfUrl": "/privacy/",
+          "sibUrl": "/privacy/"
+        }
+      ],
+      "dupParas": []
+    },
+    {
+      "name": "2027jichangtuijian.blog",
+      "status": "SCANNED",
+      "pages": 75,
+      "dupTitlesCount": 0,
+      "dupH1sCount": 1,
+      "dupParasCount": 0,
+      "dupTitles": [],
+      "dupH1s": [
+        {
+          "text": "隐私政策",
+          "selfUrl": "/privacy/",
+          "sibUrl": "/privacy/"
+        }
+      ],
+      "dupParas": []
+    }
+  ]
+}

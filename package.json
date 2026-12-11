@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build",
-    "postbuild": "node scripts/generate-sitemaps.mjs",
+    "postbuild": "node scripts/generate-sitemaps.mjs && npx pagefind --site dist",
     "preview": "astro preview",
     "check": "astro check",
     "audit:site": "node scripts/audit-built-site.mjs",
@@ -20,6 +20,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "latest",
+    "pagefind": "^1.6.0",
+    "playwright": "^1.66.0",
     "typescript": "latest"
   }
 }

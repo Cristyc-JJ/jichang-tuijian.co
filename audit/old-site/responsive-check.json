@@ -1,0 +1,657 @@
+{
+  "baseUrl": "http://127.0.0.1:59256",
+  "widths": [
+    320,
+    360,
+    375,
+    390,
+    414,
+    430,
+    768,
+    1024,
+    1280,
+    1440
+  ],
+  "routes": [
+    "/",
+    "/jichang/",
+    "/compare/",
+    "/reviews/edgenova/",
+    "/reviews/yunjiexian/",
+    "/reviews/shunyun/",
+    "/guides/2026-2027-airport-guide/"
+  ],
+  "issues": [],
+  "checks": [
+    {
+      "width": 320,
+      "route": "/",
+      "overflow": 0,
+      "scrollW": 320,
+      "innerW": 320,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 320,
+      "route": "/jichang/",
+      "overflow": 0,
+      "scrollW": 320,
+      "innerW": 320,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 320,
+      "route": "/compare/",
+      "overflow": 0,
+      "scrollW": 320,
+      "innerW": 320,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 320,
+      "route": "/reviews/edgenova/",
+      "overflow": 0,
+      "scrollW": 320,
+      "innerW": 320,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 320,
+      "route": "/reviews/yunjiexian/",
+      "overflow": 0,
+      "scrollW": 320,
+      "innerW": 320,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 320,
+      "route": "/reviews/shunyun/",
+      "overflow": 0,
+      "scrollW": 320,
+      "innerW": 320,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 320,
+      "route": "/guides/2026-2027-airport-guide/",
+      "overflow": 0,
+      "scrollW": 320,
+      "innerW": 320,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 360,
+      "route": "/",
+      "overflow": 0,
+      "scrollW": 360,
+      "innerW": 360,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 360,
+      "route": "/jichang/",
+      "overflow": 0,
+      "scrollW": 360,
+      "innerW": 360,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 360,
+      "route": "/compare/",
+      "overflow": 0,
+      "scrollW": 360,
+      "innerW": 360,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 360,
+      "route": "/reviews/edgenova/",
+      "overflow": 0,
+      "scrollW": 360,
+      "innerW": 360,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 360,
+      "route": "/reviews/yunjiexian/",
+      "overflow": 0,
+      "scrollW": 360,
+      "innerW": 360,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 360,
+      "route": "/reviews/shunyun/",
+      "overflow": 0,
+      "scrollW": 360,
+      "innerW": 360,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 360,
+      "route": "/guides/2026-2027-airport-guide/",
+      "overflow": 0,
+      "scrollW": 360,
+      "innerW": 360,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 375,
+      "route": "/",
+      "overflow": 0,
+      "scrollW": 375,
+      "innerW": 375,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 375,
+      "route": "/jichang/",
+      "overflow": 0,
+      "scrollW": 375,
+      "innerW": 375,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 375,
+      "route": "/compare/",
+      "overflow": 0,
+      "scrollW": 375,
+      "innerW": 375,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 375,
+      "route": "/reviews/edgenova/",
+      "overflow": 0,
+      "scrollW": 375,
+      "innerW": 375,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 375,
+      "route": "/reviews/yunjiexian/",
+      "overflow": 0,
+      "scrollW": 375,
+      "innerW": 375,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 375,
+      "route": "/reviews/shunyun/",
+      "overflow": 0,
+      "scrollW": 375,
+      "innerW": 375,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 375,
+      "route": "/guides/2026-2027-airport-guide/",
+      "overflow": 0,
+      "scrollW": 375,
+      "innerW": 375,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 390,
+      "route": "/",
+      "overflow": 0,
+      "scrollW": 390,
+      "innerW": 390,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 390,
+      "route": "/jichang/",
+      "overflow": 0,
+      "scrollW": 390,
+      "innerW": 390,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 390,
+      "route": "/compare/",
+      "overflow": 0,
+      "scrollW": 390,
+      "innerW": 390,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 390,
+      "route": "/reviews/edgenova/",
+      "overflow": 0,
+      "scrollW": 390,
+      "innerW": 390,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 390,
+      "route": "/reviews/yunjiexian/",
+      "overflow": 0,
+      "scrollW": 390,
+      "innerW": 390,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 390,
+      "route": "/reviews/shunyun/",
+      "overflow": 0,
+      "scrollW": 390,
+      "innerW": 390,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 390,
+      "route": "/guides/2026-2027-airport-guide/",
+      "overflow": 0,
+      "scrollW": 390,
+      "innerW": 390,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 414,
+      "route": "/",
+      "overflow": 0,
+      "scrollW": 414,
+      "innerW": 414,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 414,
+      "route": "/jichang/",
+      "overflow": 0,
+      "scrollW": 414,
+      "innerW": 414,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 414,
+      "route": "/compare/",
+      "overflow": 0,
+      "scrollW": 414,
+      "innerW": 414,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 414,
+      "route": "/reviews/edgenova/",
+      "overflow": 0,
+      "scrollW": 414,
+      "innerW": 414,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 414,
+      "route": "/reviews/yunjiexian/",
+      "overflow": 0,
+      "scrollW": 414,
+      "innerW": 414,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 414,
+      "route": "/reviews/shunyun/",
+      "overflow": 0,
+      "scrollW": 414,
+      "innerW": 414,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 414,
+      "route": "/guides/2026-2027-airport-guide/",
+      "overflow": 0,
+      "scrollW": 414,
+      "innerW": 414,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 430,
+      "route": "/",
+      "overflow": 0,
+      "scrollW": 430,
+      "innerW": 430,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 430,
+      "route": "/jichang/",
+      "overflow": 0,
+      "scrollW": 430,
+      "innerW": 430,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 430,
+      "route": "/compare/",
+      "overflow": 0,
+      "scrollW": 430,
+      "innerW": 430,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 430,
+      "route": "/reviews/edgenova/",
+      "overflow": 0,
+      "scrollW": 430,
+      "innerW": 430,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 430,
+      "route": "/reviews/yunjiexian/",
+      "overflow": 0,
+      "scrollW": 430,
+      "innerW": 430,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 430,
+      "route": "/reviews/shunyun/",
+      "overflow": 0,
+      "scrollW": 430,
+      "innerW": 430,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 430,
+      "route": "/guides/2026-2027-airport-guide/",
+      "overflow": 0,
+      "scrollW": 430,
+      "innerW": 430,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 768,
+      "route": "/",
+      "overflow": 0,
+      "scrollW": 768,
+      "innerW": 768,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 768,
+      "route": "/jichang/",
+      "overflow": 0,
+      "scrollW": 768,
+      "innerW": 768,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 768,
+      "route": "/compare/",
+      "overflow": 0,
+      "scrollW": 768,
+      "innerW": 768,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 768,
+      "route": "/reviews/edgenova/",
+      "overflow": 0,
+      "scrollW": 768,
+      "innerW": 768,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 768,
+      "route": "/reviews/yunjiexian/",
+      "overflow": 0,
+      "scrollW": 768,
+      "innerW": 768,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 768,
+      "route": "/reviews/shunyun/",
+      "overflow": 0,
+      "scrollW": 768,
+      "innerW": 768,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 768,
+      "route": "/guides/2026-2027-airport-guide/",
+      "overflow": 0,
+      "scrollW": 768,
+      "innerW": 768,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 1024,
+      "route": "/",
+      "overflow": 0,
+      "scrollW": 1024,
+      "innerW": 1024,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 1024,
+      "route": "/jichang/",
+      "overflow": 0,
+      "scrollW": 1024,
+      "innerW": 1024,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 1024,
+      "route": "/compare/",
+      "overflow": 0,
+      "scrollW": 1024,
+      "innerW": 1024,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 1024,
+      "route": "/reviews/edgenova/",
+      "overflow": 0,
+      "scrollW": 1024,
+      "innerW": 1024,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 1024,
+      "route": "/reviews/yunjiexian/",
+      "overflow": 0,
+      "scrollW": 1024,
+      "innerW": 1024,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 1024,
+      "route": "/reviews/shunyun/",
+      "overflow": 0,
+      "scrollW": 1024,
+      "innerW": 1024,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 1024,
+      "route": "/guides/2026-2027-airport-guide/",
+      "overflow": 0,
+      "scrollW": 1024,
+      "innerW": 1024,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 1280,
+      "route": "/",
+      "overflow": 0,
+      "scrollW": 1280,
+      "innerW": 1280,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 1280,
+      "route": "/jichang/",
+      "overflow": 0,
+      "scrollW": 1280,
+      "innerW": 1280,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 1280,
+      "route": "/compare/",
+      "overflow": 0,
+      "scrollW": 1280,
+      "innerW": 1280,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 1280,
+      "route": "/reviews/edgenova/",
+      "overflow": 0,
+      "scrollW": 1280,
+      "innerW": 1280,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 1280,
+      "route": "/reviews/yunjiexian/",
+      "overflow": 0,
+      "scrollW": 1280,
+      "innerW": 1280,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 1280,
+      "route": "/reviews/shunyun/",
+      "overflow": 0,
+      "scrollW": 1280,
+      "innerW": 1280,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 1280,
+      "route": "/guides/2026-2027-airport-guide/",
+      "overflow": 0,
+      "scrollW": 1280,
+      "innerW": 1280,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 1440,
+      "route": "/",
+      "overflow": 0,
+      "scrollW": 1440,
+      "innerW": 1440,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 1440,
+      "route": "/jichang/",
+      "overflow": 0,
+      "scrollW": 1440,
+      "innerW": 1440,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 1440,
+      "route": "/compare/",
+      "overflow": 0,
+      "scrollW": 1440,
+      "innerW": 1440,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 1440,
+      "route": "/reviews/edgenova/",
+      "overflow": 0,
+      "scrollW": 1440,
+      "innerW": 1440,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 1440,
+      "route": "/reviews/yunjiexian/",
+      "overflow": 0,
+      "scrollW": 1440,
+      "innerW": 1440,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 1440,
+      "route": "/reviews/shunyun/",
+      "overflow": 0,
+      "scrollW": 1440,
+      "innerW": 1440,
+      "brokenImgs": [],
+      "h1Count": 1
+    },
+    {
+      "width": 1440,
+      "route": "/guides/2026-2027-airport-guide/",
+      "overflow": 0,
+      "scrollW": 1440,
+      "innerW": 1440,
+      "brokenImgs": [],
+      "h1Count": 1
+    }
+  ]
+}

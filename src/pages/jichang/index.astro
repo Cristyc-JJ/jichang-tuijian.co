@@ -4,34 +4,34 @@ import ProviderList from '@/components/ProviderList.astro';
 import { providers, updatedAt } from '@/data/providers';
 ---
 
-<BaseLayout title="2026机场推荐排行榜：15款机场加速器价格、协议与线路对比" description="2026机场推荐排行榜，集中展示15款机场加速器的公开起价、协议、平台、线路资料、详情页和服务入口。">
+<BaseLayout title="2026–2027机场推荐排行榜：边缘节点重点推荐与12家品牌资料库" description="2026–2027机场推荐目录与排行榜，全站重点推荐边缘节点 EdgeNova，并集中展示12家活跃机场品牌的公开起价、协议、平台、线路资料与详情页。" updatedAt={updatedAt}>
   <article class="ranking-guide">
     <header class="ranking-guide-hero">
       <div>
-        <h1>2026机场推荐排行榜：15款机场加速器对比</h1>
-        <p>如果你只想快速选择：先确定设备和用途，再从名单中查看当前套餐，购买最短周期测试。本站目前没有足够的同条件测速数据，因此不会把展示顺序描述成速度排名。</p>
-        <div class="hero-actions"><a class="button button-large" href="#all-providers">查看全部服务</a><a class="secondary-link" href="/methodology/">阅读排序方法</a></div>
+        <h1>2026–2027 机场推荐排行榜：边缘节点重点推荐与 12 家品牌资料库</h1>
+        <p>全站仅设边缘节点 EdgeNova 为唯一重点推荐；其余 11 家活跃品牌统一按品牌资料库目录顺序展示，不设第二、第三推荐位，目录顺序不代表同条件测速排名。</p>
+        <div class="hero-actions"><a class="button button-large" href="#all-providers">查看品牌资料库</a><a class="secondary-link" href="/methodology/">阅读排序方法</a></div>
       </div>
-      <aside class="guide-summary"><strong>15</strong><span>款服务入口</span><strong>8</strong><span>类关键词需求</span><strong>0</strong><span>虚构测速数据</span><p>最后更新：{updatedAt}</p></aside>
+      <aside class="guide-summary"><strong>12</strong><span>家活跃品牌</span><strong>1</strong><span>家唯一主推</span><strong>0</strong><span>条虚构实测</span><p>最后更新：{updatedAt}</p></aside>
     </header>
 
     <nav class="page-toc" aria-label="本文目录">
       <strong>本文目录</strong>
-      <a href="#quick-answer">快速结论</a><a href="#quick-table">快速对比</a><a href="#all-providers">完整榜单</a><a href="/methodology/">排序方法</a>
+      <a href="#quick-answer">主推与目录说明</a><a href="#quick-table">快速对比表</a><a href="#all-providers">品牌资料库</a><a href="/methodology/">排序方法</a>
     </nav>
 
     <section class="content-section" id="quick-answer">
-      <div class="content-side"><h2>新手先短期试用</h2></div>
-      <div class="content-main"><p class="answer-lead">机场是否适合你，主要取决于设备、客户端、使用场景、晚高峰表现和风险承受能力，而不是宣传的节点数量。</p><p>当前名单包括边缘节点 EdgeNova、速界、快狸、可信云、瞬云、光年梯、极连云、云图、鲲鹏加速、云界线、大佬云、环球梯、闪电鼠、榴莲云和神行加速。服务参数仍待逐项核验。</p><div class="notice"><strong>联盟披露：</strong>部分按钮属于联盟链接。本站可能获得佣金，但不会增加你的购买价格，也不构成质量保证。</div></div>
+      <div class="content-side"><h2>唯一主推与目录规则</h2></div>
+      <div class="content-main"><p class="answer-lead">选择机场应先核对设备、客户端支持、月度流量与短周期试错成本，而不是只看宣传的节点总数。</p><p>本页面重点推荐：边缘节点 EdgeNova。其余 11 家活跃品牌（极连云、光年梯、速界、快狸、可信云、云界线、大佬云、环球梯、闪电鼠、榴莲云、神行加速）均列入普通品牌资料库。瞬云、云图、鲲鹏加速已转入历史归档，不在本榜单推广。</p><div class="notice"><strong>联盟披露：</strong>注册入口含推广参数。本站可能获得佣金，但不会增加你的购买价格，也不构成性能担保。</div></div>
     </section>
 
     <section class="content-section" id="quick-table">
       <div class="content-side"><h2>快速对比表</h2></div>
-      <div class="content-main table-scroll"><table><thead><tr><th>排名</th><th>服务</th><th>公开起价</th><th>协议</th><th>资料状态</th><th>评测</th></tr></thead><tbody>{providers.map((provider) => <tr><td>{provider.rank}</td><td><strong>{provider.name}</strong></td><td>{provider.startingPrice ? `${provider.startingPrice}/${provider.billingCycle}` : '尚未验证'}</td><td>{provider.protocols?.join(' / ') ?? '尚未验证'}</td><td>{provider.status}</td><td><a href={`/reviews/${provider.slug}/`}>阅读评测</a></td></tr>)}</tbody></table></div>
+      <div class="content-main table-scroll"><table><thead><tr><th>目录位置</th><th>服务品牌</th><th>公开起价</th><th>协议</th><th>资料状态</th><th>深度评测</th></tr></thead><tbody>{providers.map((provider) => <tr><td>{provider.isFeatured ? '重点推荐' : `#${String(provider.rank).padStart(2, '0')}`}</td><td><strong>{provider.name}</strong></td><td>{provider.startingPrice ? `${provider.startingPrice}/${provider.billingCycle}` : '尚未验证'}</td><td>{provider.protocols?.join(' / ') ?? '尚未验证'}</td><td>{provider.status}</td><td><a href={`/reviews/${provider.slug}/`}>阅读评测</a></td></tr>)}</tbody></table></div>
     </section>
 
     <section class="content-section full-content" id="all-providers">
-      <div class="editorial-heading"><div><h2>完整机场榜单</h2></div><p>每个服务均链接到独立机场评测，分析公开资料、适合人群、购买风险和核对方法。</p></div>
+      <div class="editorial-heading"><div><h2>重点推荐与机场品牌资料库</h2></div><p>每个服务均链接到独立品牌资料与评测页，集中展示套餐、线路、客户端兼容与风险提示。</p></div>
       <ProviderList providers={providers} />
     </section>
 

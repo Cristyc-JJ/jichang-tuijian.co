@@ -4,32 +4,34 @@ import TiltedCard from '@/components/TiltedCard.astro';
 interface Props { providers: Provider[]; limit?: number; }
 const { providers, limit } = Astro.props;
 const visible = limit ? providers.slice(0, limit) : providers;
-const featured = visible.slice(0, 3);
-const remaining = visible.slice(3);
+const featured = visible.filter((p) => p.isFeatured);
+const directory = visible.filter((p) => !p.isFeatured);
 ---
 
 <div class="provider-ranking" data-provider-board>
-  <div class="provider-card-grid">
-    {featured.map((provider) => <TiltedCard provider={provider} />)}
-  </div>
+  {featured.length > 0 && (
+    <div class="provider-featured-wrap" aria-label="全站唯一主推品牌">
+      {featured.map((provider) => <TiltedCard provider={provider} />)}
+    </div>
+  )}
 
-  {remaining.length > 0 && (
-    <div class="provider-ranking-list" aria-label="机场推荐榜单第 4 名及以后">
-      {remaining.map((provider) => (
+  {directory.length > 0 && (
+    <div class="provider-ranking-list" aria-label="机场品牌资料库（按目录顺序展示）">
+      {directory.map((provider) => (
         <article class="provider-ranking-row" data-provider={provider.name.toLowerCase()} data-reveal>
-          <strong class="provider-row-rank">#{provider.rank}</strong>
+          <strong class="provider-row-rank">#{String(provider.rank).padStart(2, '0')}</strong>
           <div class="provider-row-identity">
             <span class="provider-row-logo">
-              <img src={provider.logoUrl} alt={`${provider.name} Logo`} width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-provider-logo />
-              <b data-logo-fallback hidden>机场</b>
+              <img src={provider.logoUrl} alt={`${provider.name} Logo`} width="40" height="40" loading="lazy" decoding="async" data-provider-logo />
+              <b data-logo-fallback hidden>{provider.englishName.slice(0, 2).toUpperCase()}</b>
             </span>
-            <div><h3><a href={`/reviews/${provider.slug}/`}>{provider.name}</a></h3><p>{provider.suitableFor}</p></div>
+            <div><h3><a href={`/reviews/${provider.slug}/`}>{provider.name}</a></h3><p>{provider.positioning}</p></div>
           </div>
-          <div class="provider-row-state"><b>{provider.startingPrice ? `${provider.startingPrice} / ${provider.billingCycle}` : provider.status}</b><span>{provider.protocols?.join(' · ') ?? '协议尚未验证'}</span></div>
+          <div class="provider-row-state"><b>{provider.startingPrice ? `${provider.startingPrice} / ${provider.billingCycle}` : provider.status}</b><span>{provider.protocols?.join(' · ') ?? '协议待核验'}</span></div>
           <p class="provider-row-summary">{provider.network ?? provider.summary}{provider.promoCode ? ` · 优惠码 ${provider.promoCode}` : ''}</p>
           <div class="provider-row-actions">
             <a href={`/reviews/${provider.slug}/`}>评测</a>
-            <a href={provider.affiliateUrl} target="_blank" rel="sponsored nofollow noopener">官网</a>
+            {provider.ctaEnabled && <a href={provider.affiliateUrl} target="_blank" rel="sponsored nofollow noopener">官网</a>}
           </div>
         </article>
       ))}
@@ -38,7 +40,7 @@ const remaining = visible.slice(3);
 </div>
 
 <style>
-  .provider-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .provider-featured-wrap{display:grid;grid-template-columns:1fr;gap:16px}
   .provider-ranking-list{margin-top:16px;overflow:hidden;border-radius:16px;background:var(--rank-paper)}
   .provider-ranking-row{min-height:82px;padding:13px 16px;display:grid;grid-template-columns:40px minmax(210px,1.2fr) minmax(160px,.7fr) minmax(220px,1fr) auto;align-items:center;gap:14px;background:var(--rank-paper);color:var(--rank-ink)}
   .provider-ranking-row:nth-child(even){background:var(--rank-soft)}
@@ -47,8 +49,7 @@ const remaining = visible.slice(3);
   .provider-row-state{display:grid;gap:4px}.provider-row-state b{width:max-content;color:var(--rank-ink);font-size:.78rem}.provider-row-state span{color:var(--rank-muted);font-size:.7rem;line-height:1.35}
   .provider-row-summary{margin:0;color:var(--rank-text);font-size:.74rem;line-height:1.45}
   .provider-row-actions{display:flex;align-items:center;gap:7px}.provider-row-actions a{min-width:52px;min-height:34px;padding:0 10px;display:grid;place-items:center;border-radius:8px;background:var(--rank-blue);color:#fff;font-size:.75rem;font-weight:800;text-decoration:none}.provider-row-actions a:last-child{background:var(--rank-soft);color:var(--rank-ink)}.provider-ranking-row:nth-child(even) .provider-row-actions a:last-child{background:var(--rank-paper)}.provider-row-actions a:hover{background:var(--rank-blue-dark);color:#fff}
-  @media(max-width:1020px){.provider-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:1100px){.provider-ranking-row{grid-template-columns:38px minmax(190px,1fr) minmax(145px,.65fr) auto}.provider-row-summary{display:none}}
   @media(max-width:760px){.provider-ranking-row{grid-template-columns:34px minmax(0,1fr) auto;gap:10px}.provider-row-state{display:none}.provider-row-actions{grid-column:2/-1}.provider-row-actions a{min-width:76px}.provider-row-identity p{white-space:normal}}
-  @media(max-width:650px){.provider-card-grid{grid-template-columns:1fr;gap:12px}.provider-ranking-list{margin-top:12px;border-radius:12px}.provider-ranking-row{padding:12px}.provider-row-logo{width:36px;height:36px;flex-basis:36px}}
+  @media(max-width:650px){.provider-ranking-list{margin-top:12px;border-radius:12px}.provider-ranking-row{padding:12px}.provider-row-logo{width:36px;height:36px;flex-basis:36px}}
 </style>

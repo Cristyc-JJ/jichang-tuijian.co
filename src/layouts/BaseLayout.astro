@@ -4,6 +4,7 @@ import '@/styles/modern.css';
 import '@/styles/typography-fix.css';
 import '@/styles/reading.css';
 import { seoTopics } from '@/data/seoTopics';
+import { providers } from '@/data/providers';
 
 interface Props { title: string; description: string; canonical?: string; noindex?: boolean; structuredData?: Record<string, unknown> | Record<string, unknown>[]; breadcrumbs?: Array<{ name: string; url: string }>; article?: boolean; updatedAt?: string; }
 const { title, description, canonical = Astro.url.pathname, noindex = false, structuredData, breadcrumbs, article = false, updatedAt } = Astro.props;
@@ -113,6 +114,13 @@ if (breadcrumbs && breadcrumbs.length > 0) {
     <form method="dialog"><button aria-label="关闭搜索">关闭</button></form><label for="site-search">搜索本站内容</label>
     <input id="site-search" data-search-input type="search" placeholder="输入机场推荐、稳定机场、便宜机场、Clash、V2Ray……" autocomplete="off" />
     <div data-search-results>
+      <a href="/#featured-edgenova" data-search-item="边缘节点 EdgeNova 主推 重点推荐 IPLC 1x">全站唯一主推：边缘节点 EdgeNova</a>
+      {providers.map(p => <a href={`/reviews/${p.slug}/`} data-search-item={`${p.name} ${p.englishName} ${p.protocols?.join(' ') ?? ''} ${p.network ?? ''} 评测`}>{p.name}（{p.englishName}）品牌资料与评测</a>)}
+      <a href="/guides/2026-2027-airport-guide/" data-search-item="2026 2027 机场推荐 完整指南 选购">2026–2027 机场推荐完整指南</a>
+      <a href="/guides/clash-verge-rev-guide/" data-search-item="Clash Verge Rev 订阅 教程 TUN">Clash Verge Rev 机场订阅教程</a>
+      <a href="/guides/mihomo-config-guide/" data-search-item="Mihomo Clash Meta 配置 教程">Mihomo 机场配置教程</a>
+      <a href="/guides/multiplier-calculation/" data-search-item="机场 倍率 计算 1x 2x 流量">机场倍率计算方法</a>
+      <a href="/guides/subscription-expired-fix/" data-search-item="机场 订阅 失效 更新失败 排查">机场订阅失效怎么办</a>
       <a href="/topics/" data-search-item="机场 推荐 需求 专题 长尾">按需求查找机场推荐专题</a>
       {seoTopics.map(topic => <a href={`/topics/${topic.slug}/`} data-search-item={`${topic.keyword} ${topic.category} ${topic.title}`}>{topic.title}</a>)}
       <a href="/#ranking" data-search-item="机场 推荐 排行 榜单 加速器 稳定 便宜 高速">机场推荐排行榜</a>
