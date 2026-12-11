@@ -1,10 +1,20 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ProviderList from '@/components/ProviderList.astro';
-import { providers, featuredProvider, updatedAt } from '@/data/providers';
+import CardSwap from '@/components/CardSwap.astro';
+import { providers, updatedAt } from '@/data/providers';
 import { guides } from '@/data/guides';
 const guideEntries = Object.entries(guides);
-const edgenovaPlans = featuredProvider.dossier?.plans.slice(0, 4) ?? [];
+const startCards = providers.slice(0, 3).map((provider) => ({
+  label: provider.isFeatured ? '重点推荐：边缘节点' : `品牌目录 #${String(provider.rank).padStart(2, '0')}`,
+  title: provider.name,
+  description: provider.summary,
+  href: provider.affiliateUrl,
+  action: '访问机场官网',
+  image: provider.logoUrl,
+  status: provider.status,
+  external: true,
+}));
 
 const topics = [
   ['/guides/jichang-vs-vpn/', '机场与 VPN 区别', '先理解服务形态、客户端和信任模型。'],
@@ -96,51 +106,22 @@ const breadcrumbs = [
     </div>
   </section>
 
-  <section class="start-section featured-brand-section" id="featured-edgenova" aria-labelledby="featured-title">
-    <div class="featured-brand-grid">
-      <div class="featured-brand-main" data-reveal>
-        <div class="featured-brand-head">
-          <img src={featuredProvider.logoUrl} alt={`${featuredProvider.name} Logo`} width="68" height="68" loading="eager" />
-          <div>
-            <p class="featured-kicker">全站唯一主推品牌 · 重点推荐</p>
-            <h2 id="featured-title">2026–2027机场推荐｜边缘节点重点介绍</h2>
-          </div>
-        </div>
-        <p class="featured-lead">{featuredProvider.summary}</p>
-        <div class="featured-specs">
-          <div><strong>线路资料</strong><span>{featuredProvider.dossier?.lineInfo.iplc} · {featuredProvider.dossier?.lineInfo.multiplierNote}</span></div>
-          <div><strong>节点覆盖</strong><span>{featuredProvider.dossier?.lineInfo.regions}</span></div>
-          <div><strong>客户端兼容</strong><span>Clash、Mihomo、Clash Verge Rev、Shadowrocket、v2rayN（参考资料提及），支持 Windows / macOS / iOS / Android</span></div>
-          <div><strong>购买注意事项</strong><span>{featuredProvider.dossier?.refundPolicy} AI 工具访问建议避开香港节点；限时年付与不限时包在参考站存在不同口径，下单请以官网结算页为准。</span></div>
-        </div>
-        <div class="swap-section-actions">
-          <a class="rank-primary" href={featuredProvider.affiliateUrl} target="_blank" rel="sponsored nofollow noopener">前往边缘节点官方注册</a>
-          <a href={`/reviews/${featuredProvider.slug}/`}>阅读边缘节点独立评测</a>
-        </div>
+  <section class="start-section swap-section" id="featured-edgenova">
+    <div class="swap-section-copy" data-reveal>
+      <p>机场推荐 · 重点候选</p>
+      <h2>2026–2027 稳定机场推荐｜边缘节点重点介绍</h2>
+      <div class="swap-section-lead">
+        <p>全站唯一主推边缘节点 EdgeNova，右侧同时保留边缘节点、极连云与光年梯三张卡片展示，集中呈现公开起价、支持协议、适用平台与 IPLC/IEPL 专线信息，便于先筛选，再进入完整机场品牌资料库逐项比较。</p>
+        <p>展示顺序属于编辑整理，不等于速度实测排名。价格和服务参数来自第三方公开资料与品牌档案，购买前仍应在商家页面确认当前套餐。建议优先选择月付等短周期试用。</p>
       </div>
-
-      <aside class="featured-brand-plans" data-reveal aria-label="边缘节点已核实套餐摘要">
-        <h3>边缘节点已核实套餐参考</h3>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr><th>套餐</th><th>周期/价格</th><th>流量</th><th>倍率</th></tr>
-            </thead>
-            <tbody>
-              {edgenovaPlans.map((plan) => (
-                <tr>
-                  <td>{plan.planName}</td>
-                  <td>{plan.monthly !== '—' ? `月付 ${plan.monthly}` : plan.yearly !== '—' ? `年付 ${plan.yearly}` : plan.oneTime}</td>
-                  <td>{plan.monthlyTraffic}</td>
-                  <td>{plan.multiplier}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p class="featured-plan-note">优惠码参考：<code>{featuredProvider.promoCode}</code>（体验小包不参加）。数据更新时间：<time datetime={featuredProvider.updatedAt}>{featuredProvider.updatedAt}</time>。</p>
-      </aside>
+      <dl class="swap-section-facts">
+        <div><dt>3 款</dt><dd>卡片快速预览</dd></div>
+        <div><dt>{providers.length} 款</dt><dd>活跃品牌收录</dd></div>
+        <div><dt>{updatedAt}</dt><dd>资料核对</dd></div>
+      </dl>
+      <div class="swap-section-actions"><a class="rank-primary" href="#ranking">查看完整机场资料库</a><a href="/reviews/edgenova/">边缘节点独立评测</a></div>
     </div>
+    <CardSwap items={startCards} delay={4000} cardDistance={52} verticalDistance={38} depth={80} skewAmount={4} visibleCards={3} cardRadius={18} speed={0.7} dim={0.5} autoplay pauseOnHover draggable />
   </section>
 
   <section class="rank-section" id="ranking">
@@ -191,24 +172,7 @@ const breadcrumbs = [
 </BaseLayout>
 
 <style>
-  .featured-brand-section { padding-inline: max(20px, calc((100vw - var(--rank-max)) / 2)); }
-  .featured-brand-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 28px; align-items: start; background: var(--rank-paper); padding: clamp(22px, 3vw, 34px); border-radius: 20px; box-shadow: 0 20px 52px -40px rgba(15, 39, 72, 0.45); border: 1px solid rgba(23, 102, 204, 0.14); }
-  .featured-brand-main, .featured-brand-plans { min-width: 0; }
-  .featured-brand-plans .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .featured-brand-head { display: flex; align-items: center; gap: 16px; }
-  .featured-brand-head img { width: 68px; height: 68px; object-fit: contain; border-radius: 14px; background: #fff; padding: 6px; border: 1px solid rgba(15, 39, 72, 0.08); flex-shrink: 0; }
-  .featured-kicker { margin: 0 0 4px; font-size: 0.78rem; font-weight: 800; color: var(--rank-blue); }
-  .featured-brand-head h2 { margin: 0; font-size: clamp(1.35rem, 2.2vw, 1.85rem); line-height: 1.25; }
-  .featured-lead { margin: 14px 0 0; font-size: 0.94rem; line-height: 1.7; color: var(--rank-text); }
-  .featured-specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 18px 0; }
-  .featured-specs > div { padding: 11px 13px; border-radius: 10px; background: var(--rank-soft); font-size: 0.8rem; line-height: 1.5; }
-  .featured-specs strong { display: block; color: var(--rank-ink); margin-bottom: 3px; }
-  .featured-specs span { color: var(--rank-text); }
-  .featured-brand-plans { background: var(--rank-soft); padding: 18px; border-radius: 14px; }
-  .featured-brand-plans h3 { margin: 0 0 12px; font-size: 1rem; }
-  .featured-brand-plans table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
-  .featured-brand-plans th, .featured-brand-plans td { padding: 7px 8px; text-align: left; border-bottom: 1px solid rgba(15, 39, 72, 0.08); }
-  .featured-plan-note { margin: 10px 0 0; font-size: 0.75rem; color: var(--rank-muted); }
+  .swap-section { overflow-x: clip; }
   .rank-head-links { display: flex; gap: 12px; flex-wrap: wrap; }
   .rank-head-links a { font-size: 0.85rem; font-weight: 700; color: var(--rank-blue); text-decoration: none; }
   @media (max-width: 960px) { .featured-brand-grid { grid-template-columns: minmax(0, 1fr); } }
