@@ -4,7 +4,7 @@ import fs from 'node:fs';
 const targets = [
   { num: '01', brand: '边缘节点 EdgeNova', slug: 'edgenova', url: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9' },
   { num: '02', brand: '极连云', slug: 'jilianyun', url: 'https://vipmjj01.jlyvipaff.com/#/?code=Uc4Y2yl5' },
-  { num: '03', brand: '光年梯', slug: 'guangnianti', url: 'https://Rumors.gntaff.com/#/?code=5bgItxnH' },
+  { num: '03', brand: '光年梯', slug: 'guangnianti', url: 'https://gnt001.gntvipaff.cc/#/?code=5bgItxnH' },
   { num: '04', brand: '速界', slug: 'speedworld', url: 'https://wudaogang.speedworldaff.com/#/register?code=HOJbbjuY' },
   { num: '05', brand: '快狸', slug: 'kuaili', url: 'https://yj2081.kuailiaff.com/#/register?code=531W9eSU' },
   { num: '06', brand: '可信云', slug: 'kexinyun', url: 'https://shadow_vps.kosingaff.com/#/register?code=R2ekQaIx' },

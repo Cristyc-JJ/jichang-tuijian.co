@@ -115,7 +115,7 @@ const activeSeed: SeedProvider[] = [
     englishName: 'Lightyear',
     slug: 'guangnianti',
     logoUrl: '/images/brands/guangnianti.webp',
-    affiliateUrl: 'https://Rumors.gntaff.com/#/?code=5bgItxnH',
+    affiliateUrl: 'https://gnt001.gntvipaff.cc/#/?code=5bgItxnH',
     ctaEnabled: true,
     isFeatured: false,
     archiveStatus: 'ACTIVE',
